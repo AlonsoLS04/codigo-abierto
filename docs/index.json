@@ -1,5 +1,19 @@
 [
   {
+    "numero": "012",
+    "fecha": "2026-11-09",
+    "titulo": "El efecto dominó de Nvidia: Riesgo geopolítico y corporativo",
+    "resumen": "Nvidia enfrenta una crisis de confianza tras la apertura de una investigación sobre la relación de su CEO, Jensen Huang, con una presunta espía china. Esta situación no…",
+    "tip": {
+      "titulo": "Calculando crecimiento compuesto",
+      "herramienta": "Python",
+      "codigo": "def cagr(inicio, final, periodos):\n    return ((final / inicio) ** (1 / periodos)) - 1\n\n# Ejemplo: Crecimiento de ventas anual\nventas_inicio = 1000\nventas_final = 1500\nanios = 3\nprint(f'{cagr(ventas_inicio, ventas_final, anios):.2%}')",
+      "cuerpo": "Usa el CAGR para evaluar el rendimiento real de métricas de negocio a largo plazo, eliminando la volatilidad de los periodos intermedios."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/012.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/012.html"
+  },
+  {
     "numero": "011",
     "fecha": "2026-11-02",
     "titulo": "El laberinto de la IA: ¿Productividad o espejismo?",

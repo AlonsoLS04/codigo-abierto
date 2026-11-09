@@ -289,6 +289,24 @@ footer{border-top:1px solid var(--line);}
       <article class="snip rev" style="transition-delay:0ms">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip · edición #012</p>
+            <h3>Calculando crecimiento compuesto</h3>
+          </div>
+          <span class="chip">Python</span>
+        </header>
+        <pre><code><span class="kw">def</span> <span class="fn">cagr</span>(inicio, final, periodos):
+    <span class="kw">return</span> ((final / inicio) ** (<span class="nm">1</span> / periodos)) - <span class="nm">1</span>
+
+<span class="cm"># Ejemplo: Crecimiento de ventas anual</span>
+ventas_inicio = <span class="nm">1000</span>
+ventas_final = <span class="nm">1500</span>
+anios = <span class="nm">3</span>
+<span class="fn">print</span>(f<span class="str">&#x27;{cagr(ventas_inicio, ventas_final, anios):.2%}&#x27;</span>)</code></pre>
+        <p class="snip-pie">Usa el CAGR para evaluar el rendimiento real de métricas de negocio a largo plazo, eliminando la volatilidad de los periodos intermedios. <a href="ediciones/012.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
+      </article>
+      <article class="snip rev" style="transition-delay:100ms">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip · edición #011</p>
             <h3>Limpieza eficiente con Pandas</h3>
           </div>
@@ -302,7 +320,7 @@ df<span class="str">[&#x27;valor&#x27;]</span> = df<span class="str">[&#x27;valo
 df<span class="str">[&#x27;categoria&#x27;]</span> = df<span class="str">[&#x27;categoria&#x27;]</span>.<span class="fn">astype</span>(<span class="str">&#x27;category&#x27;</span>)</code></pre>
         <p class="snip-pie">Utilizar el tipo &#x27;category&#x27; en columnas con pocos valores únicos reduce drásticamente el uso de RAM en datasets grandes. Haz esto siempre antes de procesar modelos de ML. <a href="ediciones/011.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
       </article>
-      <article class="snip rev" style="transition-delay:100ms">
+      <article class="snip rev" style="transition-delay:200ms">
         <header class="snip-top">
           <div style="min-width:0">
             <p class="snip-lbl">Tip · edición #010</p>
@@ -317,23 +335,6 @@ data = np.<span class="fn">array</span>(<span class="str">[1, 2, 3, 4]</span>)
 resultado = data * <span class="nm">2</span>
 <span class="cm"># Es órdenes de magnitud más rápido en grandes datasets</span></code></pre>
         <p class="snip-pie">Utiliza siempre bibliotecas como NumPy para operaciones matemáticas sobre arrays en lugar de iterar con bucles; la diferencia en tiempo de ejecución es crítica para el análisis de datos a gran escala. <a href="ediciones/010.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
-      </article>
-      <article class="snip rev" style="transition-delay:200ms">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip · edición #009</p>
-            <h3>Validación rápida de Data Drift</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
-<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
-<span class="cm"># Si el modelo clasifica bien entre train y test,</span>
-<span class="cm"># significa que hay un drift significativo entre ambos datasets.</span>
-clf = <span class="fn">RandomForestClassifier</span>().<span class="fn">fit</span>(X_combined, y_labels)
-score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<span class="nm">5</span>).<span class="fn">mean</span>()
-<span class="fn">print</span>(f<span class="str">&#x27;AUC Score: {score}&#x27;</span>)</code></pre>
-        <p class="snip-pie">Utiliza un clasificador para intentar distinguir entre tus datos de entrenamiento y los de producción; si el AUC es superior a 0.7, tus datos han cambiado y el modelo requiere reentrenamiento. <a href="ediciones/009.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
       </article></div>
     </div>
   </section>
@@ -346,6 +347,16 @@ score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<s
       </div>
       <ul class="lista">
       <li class="rev" style="transition-delay:0ms">
+        <a href="ediciones/012.html">
+          <div class="meta"><span class="n">#012</span><span class="f">9 de noviembre, 2026</span></div>
+          <div style="min-width:0">
+            <h3>El efecto dominó de Nvidia: Riesgo geopolítico y corporativo</h3>
+            <p>Nvidia enfrenta una crisis de confianza tras la apertura de una investigación sobre la relación de su CEO, Jensen Huang, con una presunta espía china. Esta situación no…</p>
+            <span class="flecha">Leer edición →</span>
+          </div>
+        </a>
+      </li>
+      <li class="rev" style="transition-delay:70ms">
         <a href="ediciones/011.html">
           <div class="meta"><span class="n">#011</span><span class="f">2 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -355,7 +366,7 @@ score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<s
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:70ms">
+      <li class="rev" style="transition-delay:140ms">
         <a href="ediciones/010.html">
           <div class="meta"><span class="n">#010</span><span class="f">12 de octubre, 2026</span></div>
           <div style="min-width:0">
@@ -365,7 +376,7 @@ score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<s
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:140ms">
+      <li class="rev" style="transition-delay:210ms">
         <a href="ediciones/009.html">
           <div class="meta"><span class="n">#009</span><span class="f">28 de septiembre, 2026</span></div>
           <div style="min-width:0">
@@ -375,7 +386,7 @@ score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<s
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:210ms">
+      <li class="rev" style="transition-delay:280ms">
         <a href="ediciones/008.html">
           <div class="meta"><span class="n">#008</span><span class="f">21 de septiembre, 2026</span></div>
           <div style="min-width:0">
@@ -385,7 +396,7 @@ score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<s
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:280ms">
+      <li class="rev" style="transition-delay:350ms">
         <a href="ediciones/007.html">
           <div class="meta"><span class="n">#007</span><span class="f">14 de septiembre, 2026</span></div>
           <div style="min-width:0">
@@ -395,7 +406,7 @@ score = <span class="fn">cross_val_score</span>(clf, X_combined, y_labels, cv=<s
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:350ms">
+      <li class="rev" style="transition-delay:420ms">
         <a href="ediciones/006.html">
           <div class="meta"><span class="n">#006</span><span class="f">7 de septiembre, 2026</span></div>
           <div style="min-width:0">

@@ -1,0 +1,82 @@
+{
+  "numero": "012",
+  "fecha": "2026-11-09",
+  "titulo": "El efecto dominó de Nvidia: Riesgo geopolítico y corporativo",
+  "portada": {
+    "titulo": "El efecto dominó de Nvidia: Riesgo geopolítico y corporativo",
+    "cuerpo": "Nvidia enfrenta una crisis de confianza tras la apertura de una investigación sobre la relación de su CEO, Jensen Huang, con una presunta espía china. Esta situación no solo ha golpeado la acción de la compañía, sino que complica sus esfuerzos de lobby para relajar las restricciones de exportación de chips hacia China, un mercado crítico para sus ingresos.\n\nLa controversia ha escalado al punto de que Huang ha cancelado su participación en cumbres tecnológicas clave, como la de ElevenLabs. La incertidumbre sobre su liderazgo y la viabilidad de sus operaciones en Asia proyectan una sombra sobre toda la cadena de suministro de IA global.",
+    "angulo_latam": "Para las empresas tecnológicas en Latinoamérica que dependen de la infraestructura de Nvidia para escalar sus servicios de IA, este conflicto aumenta la incertidumbre sobre el suministro de hardware y posibles alzas de costos, obligando a diversificar proveedores de cómputo.",
+    "enlace": "",
+    "fuente": ""
+  },
+  "ia": [
+    {
+      "titulo": "Anthropic lanza modelos Mythos y Fable 5.2",
+      "cuerpo": "Anthropic presentó sus nuevos modelos Claude Mythos y Fable 5.2, optimizados para tareas técnicas complejas. La compañía asegura mejoras sustanciales en razonamiento, visión y velocidad de generación de código respecto a la versión 5.1.",
+      "angulo_latam": "La mayor eficiencia y velocidad de estos modelos permite a los equipos de desarrollo latinoamericanos reducir costos operativos en el despliegue de aplicaciones de IA, facilitando la adopción de agentes más robustos en entornos locales.",
+      "enlace": "https://www.theverge.com/ai-artificial-intelligence/1030005/anthropic-claude-fable-mythos-5-2",
+      "fuente": "The Verge"
+    },
+    {
+      "titulo": "Meta presenta Muse Ember para agentes autónomos",
+      "cuerpo": "Meta introdujo Muse Ember, un modelo de IA ultra eficiente diseñado específicamente para la ejecución de agentes en segundo plano. Es una apuesta por la computación ligera y la automatización de procesos complejos.",
+      "angulo_latam": "La eficiencia de Ember es ideal para el contexto latinoamericano, donde la optimización de recursos y el despliegue de soluciones de IA en dispositivos con menor capacidad de cómputo es una necesidad para democratizar el acceso.",
+      "enlace": "https://hipertextual.com/inteligencia-artificial/muse-ember-ia-programar-meta/",
+      "fuente": "Hipertextual"
+    }
+  ],
+  "marketing": [
+    {
+      "titulo": "El rol del CMO en plena transformación",
+      "cuerpo": "La posición de Chief Marketing Officer está bajo presión: la IA generativa, el cortoplacismo financiero y cambios en el C-Suite están obligando a redefinir sus responsabilidades, moviéndolas de la creatividad pura hacia la eficiencia operativa.",
+      "angulo_latam": "Los CMOs en Latam deben transicionar a un perfil más técnico. La capacidad de integrar herramientas de IA en el stack de marketing será la diferencia entre quienes lideran el crecimiento y quienes pierden relevancia frente a la competencia global.",
+      "enlace": "https://www.marketingdirecto.com/anunciantes-general/publicaciones/rol-cmo-no-es-era-radiografia-cargo-constante-trepidante-evolucion",
+      "fuente": "Marketing Directo"
+    },
+    {
+      "titulo": "Campañas que desafían el hype de los suplementos",
+      "cuerpo": "Apotek Hjärtat lanzó una campaña audaz con 'gummies' de vitamina C extraída de la orina para cuestionar el consumo excesivo de suplementos y el marketing engañoso que rodea a la industria del bienestar.",
+      "angulo_latam": "Este tipo de marketing 'provocador' es una lección para las marcas locales: la transparencia radical y el cuestionamiento de las tendencias impuestas pueden generar un engagement superior en un mercado latinoamericano saturado de publicidad tradicional.",
+      "enlace": "https://www.marketingdirecto.com/creacion/campanas-de-marketing/gummies-vitamina-c-extraida-orina-campana-alerta-hype-salido-madre-suplementos",
+      "fuente": "Marketing Directo"
+    }
+  ],
+  "datos": [
+    {
+      "titulo": "Priorizando feedback de producto por ingresos en riesgo",
+      "cuerpo": "Un enfoque avanzado utiliza datos de tickets de soporte, reseñas de tiendas y llamadas de ventas integrados en el CRM para calcular el impacto financiero real de los problemas reportados por los usuarios, permitiendo una priorización basada en ingresos.",
+      "angulo_latam": "Las empresas de software (SaaS) en la región suelen priorizar feedback por volumen de peticiones. Cambiar a un modelo basado en 'ingresos en riesgo' permite a los equipos de producto enfocar sus recursos en retener a los clientes más valiosos.",
+      "enlace": "https://towardsdatascience.com/how-to-prioritize-product-feedback-by-revenue-at-risk/",
+      "fuente": "Towards Data Science"
+    },
+    {
+      "titulo": "Regresión cuantílica vs OLS en predicción de precios",
+      "cuerpo": "El análisis demuestra que los modelos de Mínimos Cuadrados Ordinarios (OLS) a menudo fallan en capturar la volatilidad de precios en activos, donde la regresión cuantílica ofrece intervalos de confianza mucho más precisos para la toma de decisiones.",
+      "angulo_latam": "En mercados inmobiliarios o financieros volátiles como los de muchos países de Latam, confiar ciegamente en promedios (OLS) es peligroso; aplicar regresión cuantílica permite gestionar mejor el riesgo y la incertidumbre.",
+      "enlace": "https://towardsdatascience.com/quantile-regression-caught-the-house-price-ols-missed-by-55k/",
+      "fuente": "Towards Data Science"
+    }
+  ],
+  "automatizacion": [
+    {
+      "titulo": "Northern Trust automatiza el onboarding de clientes",
+      "cuerpo": "El banco implementó un agente de IA para gestionar el proceso de incorporación de clientes institucionales en su plataforma, reduciendo la fricción en la recolección de datos y validación de documentos.",
+      "antes_despues": "Gestión manual de expedientes de clientes → Agente de IA que orquesta la recolección y validación de datos.",
+      "ahorro": "",
+      "angulo_latam": "El sector financiero latinoamericano, a menudo lastrado por procesos burocráticos lentos, tiene en la automatización de onboarding una oportunidad clave para mejorar la experiencia del cliente y reducir costos operativos.",
+      "enlace": "https://www.cio.com/article/4245961/northern-trust-streamlines-client-onboarding-with-ai-agent.html",
+      "fuente": "CIO"
+    }
+  ],
+  "tip_analista": {
+    "titulo": "Calculando crecimiento compuesto",
+    "codigo": "def cagr(inicio, final, periodos):\n    return ((final / inicio) ** (1 / periodos)) - 1\n\n# Ejemplo: Crecimiento de ventas anual\nventas_inicio = 1000\nventas_final = 1500\nanios = 3\nprint(f'{cagr(ventas_inicio, ventas_final, anios):.2%}')",
+    "cuerpo": "Usa el CAGR para evaluar el rendimiento real de métricas de negocio a largo plazo, eliminando la volatilidad de los periodos intermedios.",
+    "herramienta": "Python"
+  },
+  "dato": {
+    "cifra": "58%",
+    "contexto": "El porcentaje de CIOs que enfrentan una presión creciente por demostrar ROI en sus inversiones de IA, a pesar de que la mayoría espera que los costos totales aumenten."
+  },
+  "para_llevar": "La era de la experimentación gratuita con IA está terminando; la prioridad ahora es la eficiencia operativa y la medición real de valor. No despliegues agentes sin un marco de gobierno claro: si no puedes auditar cómo deciden, no deberían estar en producción."
+}
