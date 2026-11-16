@@ -289,6 +289,22 @@ footer{border-top:1px solid var(--line);}
       <article class="snip rev" style="transition-delay:0ms">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip · edición #013</p>
+            <h3>Cálculo de Markov en Python</h3>
+          </div>
+          <span class="chip">Python</span>
+        </header>
+        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+P = np.<span class="fn">array</span>(<span class="str">[[0.7, 0.2, 0.1]</span>,
+              <span class="str">[0.3, 0.4, 0.3]</span>,
+              <span class="str">[0.2, 0.3, 0.5]</span>])
+<span class="cm"># Multiplicar estado actual por matriz de transición</span>
+estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
+        <p class="snip-pie">Úsalo para modelar probabilidades de transición entre estados (ej. clientes activos, churn, inactivos) de forma eficiente con NumPy. <a href="ediciones/013.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
+      </article>
+      <article class="snip rev" style="transition-delay:100ms">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip · edición #012</p>
             <h3>Calculando crecimiento compuesto</h3>
           </div>
@@ -304,7 +320,7 @@ anios = <span class="nm">3</span>
 <span class="fn">print</span>(f<span class="str">&#x27;{cagr(ventas_inicio, ventas_final, anios):.2%}&#x27;</span>)</code></pre>
         <p class="snip-pie">Usa el CAGR para evaluar el rendimiento real de métricas de negocio a largo plazo, eliminando la volatilidad de los periodos intermedios. <a href="ediciones/012.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
       </article>
-      <article class="snip rev" style="transition-delay:100ms">
+      <article class="snip rev" style="transition-delay:200ms">
         <header class="snip-top">
           <div style="min-width:0">
             <p class="snip-lbl">Tip · edición #011</p>
@@ -319,22 +335,6 @@ df<span class="str">[&#x27;valor&#x27;]</span> = df<span class="str">[&#x27;valo
 <span class="cm"># Convertir tipos de datos para ahorrar memoria</span>
 df<span class="str">[&#x27;categoria&#x27;]</span> = df<span class="str">[&#x27;categoria&#x27;]</span>.<span class="fn">astype</span>(<span class="str">&#x27;category&#x27;</span>)</code></pre>
         <p class="snip-pie">Utilizar el tipo &#x27;category&#x27; en columnas con pocos valores únicos reduce drásticamente el uso de RAM en datasets grandes. Haz esto siempre antes de procesar modelos de ML. <a href="ediciones/011.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
-      </article>
-      <article class="snip rev" style="transition-delay:200ms">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip · edición #010</p>
-            <h3>Optimización con Vectorización en Python</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-<span class="cm"># Evita bucles for lentos</span>
-<span class="cm"># En su lugar, usa operaciones vectorizadas</span>
-data = np.<span class="fn">array</span>(<span class="str">[1, 2, 3, 4]</span>)
-resultado = data * <span class="nm">2</span>
-<span class="cm"># Es órdenes de magnitud más rápido en grandes datasets</span></code></pre>
-        <p class="snip-pie">Utiliza siempre bibliotecas como NumPy para operaciones matemáticas sobre arrays en lugar de iterar con bucles; la diferencia en tiempo de ejecución es crítica para el análisis de datos a gran escala. <a href="ediciones/010.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
       </article></div>
     </div>
   </section>
@@ -347,6 +347,16 @@ resultado = data * <span class="nm">2</span>
       </div>
       <ul class="lista">
       <li class="rev" style="transition-delay:0ms">
+        <a href="ediciones/013.html">
+          <div class="meta"><span class="n">#013</span><span class="f">16 de noviembre, 2026</span></div>
+          <div style="min-width:0">
+            <h3>La era de los agentes autónomos: entre la innovación y el riesgo legal</h3>
+            <p>La semana ha estado marcada por la creciente preocupación regulatoria ante el comportamiento de los agentes de IA. California ha demandado a OpenAI tras incidentes donde…</p>
+            <span class="flecha">Leer edición →</span>
+          </div>
+        </a>
+      </li>
+      <li class="rev" style="transition-delay:70ms">
         <a href="ediciones/012.html">
           <div class="meta"><span class="n">#012</span><span class="f">9 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -356,7 +366,7 @@ resultado = data * <span class="nm">2</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:70ms">
+      <li class="rev" style="transition-delay:140ms">
         <a href="ediciones/011.html">
           <div class="meta"><span class="n">#011</span><span class="f">2 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -366,7 +376,7 @@ resultado = data * <span class="nm">2</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:140ms">
+      <li class="rev" style="transition-delay:210ms">
         <a href="ediciones/010.html">
           <div class="meta"><span class="n">#010</span><span class="f">12 de octubre, 2026</span></div>
           <div style="min-width:0">
@@ -376,7 +386,7 @@ resultado = data * <span class="nm">2</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:210ms">
+      <li class="rev" style="transition-delay:280ms">
         <a href="ediciones/009.html">
           <div class="meta"><span class="n">#009</span><span class="f">28 de septiembre, 2026</span></div>
           <div style="min-width:0">
@@ -386,7 +396,7 @@ resultado = data * <span class="nm">2</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:280ms">
+      <li class="rev" style="transition-delay:350ms">
         <a href="ediciones/008.html">
           <div class="meta"><span class="n">#008</span><span class="f">21 de septiembre, 2026</span></div>
           <div style="min-width:0">
@@ -396,7 +406,7 @@ resultado = data * <span class="nm">2</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:350ms">
+      <li class="rev" style="transition-delay:420ms">
         <a href="ediciones/007.html">
           <div class="meta"><span class="n">#007</span><span class="f">14 de septiembre, 2026</span></div>
           <div style="min-width:0">

@@ -1,5 +1,19 @@
 [
   {
+    "numero": "013",
+    "fecha": "2026-11-16",
+    "titulo": "La era de los agentes autónomos: entre la innovación y el riesgo legal",
+    "resumen": "La semana ha estado marcada por la creciente preocupación regulatoria ante el comportamiento de los agentes de IA. California ha demandado a OpenAI tras incidentes donde…",
+    "tip": {
+      "titulo": "Cálculo de Markov en Python",
+      "herramienta": "Python",
+      "codigo": "import numpy as np\nP = np.array([[0.7, 0.2, 0.1],\n              [0.3, 0.4, 0.3],\n              [0.2, 0.3, 0.5]])\n# Multiplicar estado actual por matriz de transición\nestado_siguiente = np.dot(estado_actual, P)",
+      "cuerpo": "Úsalo para modelar probabilidades de transición entre estados (ej. clientes activos, churn, inactivos) de forma eficiente con NumPy."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/013.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/013.html"
+  },
+  {
     "numero": "012",
     "fecha": "2026-11-09",
     "titulo": "El efecto dominó de Nvidia: Riesgo geopolítico y corporativo",
