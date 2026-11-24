@@ -1,5 +1,19 @@
 [
   {
+    "numero": "014",
+    "fecha": "2026-11-23",
+    "titulo": "El regreso de Jensen Huang: una lección de resiliencia y poder político",
+    "resumen": "En un giro digno de un thriller corporativo, Jensen Huang ha sido restituido como CEO de Nvidia apenas 11 días después de su renuncia forzada por un escándalo de…",
+    "tip": {
+      "titulo": "Calcula el sesgo de selección",
+      "herramienta": "Python",
+      "codigo": "import statsmodels.api as sm\n# Ajuste de modelo Tobit para datos truncados\nmodel = sm.Tobit(y, X)\nresults = model.fit()\nprint(results.summary()) # Identifica el sesgo real en salarios",
+      "cuerpo": "Usa regresiones truncadas o Tobit cuando tus datos de análisis tengan límites (como salarios máximos o ventas mínimas) para evitar subestimar los efectos reales."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/014.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/014.html"
+  },
+  {
     "numero": "013",
     "fecha": "2026-11-16",
     "titulo": "La era de los agentes autónomos: entre la innovación y el riesgo legal",

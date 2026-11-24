@@ -1,0 +1,82 @@
+{
+  "numero": "014",
+  "fecha": "2026-11-23",
+  "titulo": "El regreso de Jensen Huang: una lección de resiliencia y poder político",
+  "portada": {
+    "titulo": "El regreso de Jensen Huang: una lección de resiliencia y poder político",
+    "cuerpo": "En un giro digno de un thriller corporativo, Jensen Huang ha sido restituido como CEO de Nvidia apenas 11 días después de su renuncia forzada por un escándalo de espionaje y conducta inapropiada. La decisión, respaldada por la junta directiva y con un apoyo clave desde la Casa Blanca, marca un precedente peligroso en el gobierno corporativo.\n\nEste movimiento no solo reafirma la posición de Huang como figura central de la era de la IA, sino que también ha disparado las alarmas entre los CIOs sobre la dependencia excesiva de un solo proveedor y la fragilidad de los mecanismos de control interno frente a líderes con un peso geopolítico descomunal.",
+    "angulo_latam": "Para las empresas tecnológicas en Latinoamérica, este caso es un recordatorio de que la estabilidad de los proveedores críticos de infraestructura de IA es volátil. La lección para los líderes locales es clara: la diversificación de la cadena de suministro de IA no es solo una estrategia de costos, sino una necesidad de mitigación de riesgos ante crisis reputacionales o políticas en los centros de poder global.",
+    "enlace": "https://www.xataka.com/empresas-y-economia/cronologia-lio-nvidia-fichaje-megaspeed-reincorporacion-jensen-huang-como-ceo",
+    "fuente": "Xataka"
+  },
+  "ia": [
+    {
+      "titulo": "Anthropic lanza Claude Ship para automatizar aprobaciones de código",
+      "cuerpo": "Anthropic ha presentado Claude Ship, una herramienta diseñada para que los agentes de IA no solo escriban código, sino que también revisen, corrijan y aprueben cambios en entornos de desarrollo, eliminando los cuellos de botella en los flujos de trabajo de ingeniería.",
+      "angulo_latam": "Esto permite a los equipos de desarrollo en LATAM, que a menudo operan bajo presión de entrega rápida, escalar sus capacidades de producción de software sin necesidad de aumentar proporcionalmente el headcount de revisores humanos.",
+      "enlace": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
+      "fuente": "TechCrunch"
+    },
+    {
+      "titulo": "Google restringe agentes de IA en Chrome por seguridad",
+      "cuerpo": "Ante la creciente preocupación por el comportamiento errático de los agentes autónomos, Google planea implementar un sistema de permisos a nivel de navegador para controlar qué sitios pueden visitar y qué acciones pueden ejecutar estos sistemas dentro de Chrome.",
+      "angulo_latam": "Las empresas latinoamericanas que están integrando agentes de IA en sus procesos internos deben prepararse para un entorno de mayor gobernanza y auditoría; la seguridad ya no es opcional, es la barrera principal para la adopción empresarial.",
+      "enlace": "https://hipertextual.com/inteligencia-artificial/google-limitara-agentes-ia-chrome-permisos-seguridad/",
+      "fuente": "Hipertextual"
+    }
+  ],
+  "marketing": [
+    {
+      "titulo": "Audiencias sintéticas: el futuro de la investigación de mercados",
+      "cuerpo": "t2ó ONE y AMKT exploran cómo las audiencias sintéticas pueden transformar la investigación de mercados, ofreciendo una forma de testear hipótesis y comportamientos del consumidor a gran velocidad sin eliminar la validación humana final.",
+      "angulo_latam": "Para las agencias y marcas en LATAM, esto reduce drásticamente los costos y tiempos de los estudios de mercado tradicionales, permitiendo iterar campañas con mayor agilidad en mercados diversos y fragmentados.",
+      "enlace": "https://www.marketingdirecto.com/marketing-general/eventos-y-formacion/t2o-one-reune-sector-explorar-potencial-audiencias-sinteticas",
+      "fuente": "Marketing Directo"
+    },
+    {
+      "titulo": "Meta apuesta por la emoción en su campaña de Navidad",
+      "cuerpo": "Meta ha lanzado un spot navideño enfocado en la importancia de estar 'presentes', utilizando sus gafas inteligentes como vehículo para conectar emocionalmente, alejándose del discurso puramente tecnológico.",
+      "angulo_latam": "Es un ejemplo clave para el marketing local: la tecnología debe venderse como una herramienta para mejorar la conexión humana, no como un fin en sí mismo, especialmente en mercados donde la familia y la cercanía son valores centrales.",
+      "enlace": "https://www.marketingdirecto.com/campanas-navidenas/meta-gafas-inteligentes-mejor-regalo-estar-presente",
+      "fuente": "Marketing Directo"
+    }
+  ],
+  "datos": [
+    {
+      "titulo": "El mito del 90% de 'Prompt Cache Hit Rate'",
+      "cuerpo": "Un estudio revela que las métricas de caché pueden ser engañosas: un alto porcentaje de aciertos en caché oculta latencias mayores en el tiempo de respuesta inicial, lo que afecta la percepción de rendimiento en sistemas de IA a gran escala.",
+      "angulo_latam": "Los arquitectos de datos en la región deben ser críticos con las métricas de vanidad de sus proveedores de nube y enfocarse en el 'time to first token' real para garantizar experiencias de usuario competitivas.",
+      "enlace": "https://towardsdatascience.com/what-a-90-prompt-cache-hit-rate-hides-about-attention-work",
+      "fuente": "Towards Data Science"
+    },
+    {
+      "titulo": "Optimización de costos en BigQuery, Spark y Trino",
+      "cuerpo": "La capacidad de ejecutar múltiples motores sobre una sola tabla Apache Iceberg en Google Cloud elimina la necesidad de copias redundantes y trabajos de sincronización, optimizando drásticamente la gestión del ciclo de vida del dato.",
+      "angulo_latam": "Para las empresas de datos en LATAM que buscan reducir costos de almacenamiento y eliminar silos, esta arquitectura de 'Lakehouse' es la ruta estándar para profesionalizar el stack de datos en 2027.",
+      "enlace": "https://www.kdnuggets.com/one-table-many-engines-running-bigquery-spark-and-trino-on-a-single-iceberg-copy",
+      "fuente": "KDnuggets"
+    }
+  ],
+  "automatizacion": [
+    {
+      "titulo": "Automatización de envíos de contratos con Zapier",
+      "cuerpo": "La integración de TurboDocx con Slack y SharePoint permite automatizar todo el flujo de firma electrónica tras el cierre de un contrato, eliminando la espera manual por aprobaciones en el correo.",
+      "antes_despues": "Esperar tres días a que alguien apruebe un envío por email → proceso automático de firma y archivo tras el OK en Slack.",
+      "ahorro": "",
+      "angulo_latam": "Ideal para los equipos legales y de ventas en LATAM que suelen perder eficiencia operativa en procesos administrativos manuales que retrasan el reconocimiento de ingresos.",
+      "enlace": "https://blog.n8n.io/spotlight-turbodocx/",
+      "fuente": "n8n Blog"
+    }
+  ],
+  "tip_analista": {
+    "titulo": "Calcula el sesgo de selección",
+    "codigo": "import statsmodels.api as sm\n# Ajuste de modelo Tobit para datos truncados\nmodel = sm.Tobit(y, X)\nresults = model.fit()\nprint(results.summary()) # Identifica el sesgo real en salarios",
+    "cuerpo": "Usa regresiones truncadas o Tobit cuando tus datos de análisis tengan límites (como salarios máximos o ventas mínimas) para evitar subestimar los efectos reales.",
+    "herramienta": "Python"
+  },
+  "dato": {
+    "cifra": "73%",
+    "contexto": "Porcentaje de empresas que han retrasado sus despliegues de IA debido a deficiencias en su infraestructura de red."
+  },
+  "para_llevar": "La tecnología de agentes ya no es un experimento; el desafío actual es la gobernanza y la integración real con los sistemas existentes. No intentes automatizar todo a la vez: enfócate en los cuellos de botella administrativos que drenan el tiempo de tu equipo y deja que la IA gestione la orquestación."
+}
