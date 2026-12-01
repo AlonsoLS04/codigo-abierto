@@ -1,0 +1,82 @@
+{
+  "numero": "015",
+  "fecha": "2026-11-30",
+  "titulo": "La carrera armamentista de la IA llega a la infraestructura crítica",
+  "portada": {
+    "titulo": "La carrera armamentista de la IA llega a la infraestructura crítica",
+    "cuerpo": "La semana ha estado marcada por una creciente preocupación sobre la seguridad y el control de la inteligencia artificial. Mientras OpenAI y Anthropic piden límites a la superinteligencia, incidentes como el ciberataque 'IA-enabled' al departamento de pensiones del Reino Unido y el descubrimiento de un ataque teórico contra estándares poscuánticos por parte de Claude, revelan que la tecnología ya está siendo utilizada para vulnerar los fundamentos de nuestra seguridad digital.\n\nSimultáneamente, gigantes como Amazon están intensificando su apuesta por chips propios para competir con Nvidia, buscando soberanía tecnológica en un mercado donde la dependencia de un solo proveedor se ha vuelto un riesgo sistémico. La industria ya no solo debate sobre modelos de lenguaje, sino sobre la resiliencia de la infraestructura que sostiene la economía global frente a agentes autónomos y amenazas emergentes.",
+    "angulo_latam": "Para los profesionales en Latam, esto subraya la necesidad urgente de auditar la seguridad de sus proveedores de nube. La dependencia tecnológica de EE.UU. nos hace vulnerables a fallas en la cadena de suministro global; es momento de diversificar y priorizar arquitecturas de datos que no dependan exclusivamente de un solo vendor.",
+    "enlace": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
+    "fuente": "TechCrunch"
+  },
+  "ia": [
+    {
+      "titulo": "El fin de la ofimática tradicional: Amazon entra al ruedo con IA",
+      "cuerpo": "Amazon ha presentado sus propias alternativas a la suite de ofimática de Microsoft y Google, integrando IA generativa desde el núcleo. El movimiento busca democratizar herramientas de productividad que no solo editan texto, sino que ejecutan tareas complejas.",
+      "angulo_latam": "En Latam, donde la adopción de herramientas SaaS es alta, la entrada de Amazon podría forzar una guerra de precios agresiva, beneficiando a las PYMES que buscan alternativas a los costos crecientes de las licencias de Microsoft 365.",
+      "enlace": "https://www.xataka.com/aplicaciones/microsoft-google-llevan-anos-dominando-ofimatica-amazon-acaba-presentar-sus-propias-alternativas-gran-apuesta-ia",
+      "fuente": "Xataka"
+    },
+    {
+      "titulo": "Claude descubre vulnerabilidades en criptografía",
+      "cuerpo": "Anthropic reveló que su modelo Claude logró identificar un ataque teórico contra los fundamentos de dos estándares de criptografía poscuántica. Este hito demuestra que la IA ya es capaz de realizar investigación científica avanzada, incluso cuestionando la seguridad que protegía al internet del futuro.",
+      "angulo_latam": "Esto es una alerta roja para los CISO y equipos de infraestructura en Latam: la transición hacia estándares poscuánticos no debe esperar a que las computadoras cuánticas existan; la IA ya está acortando los tiempos de vulnerabilidad.",
+      "enlace": "https://www.xataka.com/robotica-e-ia/anthropic-ha-desvelado-su-hallazgo-claude-ha-descubierto-ataque-teorico-fundamentos-dos-estandares-poscuanticos",
+      "fuente": "Xataka"
+    }
+  ],
+  "marketing": [
+    {
+      "titulo": "La IA como tercera en discordia en agencias",
+      "cuerpo": "La relación entre agencias y clientes está cambiando drásticamente: en solo un año, la proporción de agencias que incluyen proyectos de IA en al menos el 10% de su portafolio subió del 38% al 62%.",
+      "angulo_latam": "Las agencias locales en Latam que aún cobran por 'horas hombre' en tareas automatizables están en peligro de extinción. El valor ahora reside en la orquestación de estas herramientas, no en la ejecución manual.",
+      "enlace": "https://www.marketingdirecto.com/anunciantes-general/publicaciones/asi-cambia-relacion-agencias-clientes-cuando-ia-es-tercera-discordia",
+      "fuente": "Marketing Directo"
+    },
+    {
+      "titulo": "Likes no siempre significan votos",
+      "cuerpo": "Un análisis de Metricool sobre las recientes elecciones en España confirma que la popularidad en redes sociales (seguidores) no tiene una correlación directa con los resultados reales en las urnas.",
+      "angulo_latam": "Un recordatorio vital para los estrategas de marketing político y comercial en la región: el 'vanity metric' de los seguidores es una ilusión. La conversión real sigue dependiendo de la movilización de bases, no de la viralidad en redes.",
+      "enlace": "https://www.marketingdirecto.com/actualidad/likes-traducen-votos-vox-lidera-eguidores-pp-elecciones",
+      "fuente": "Marketing Directo"
+    }
+  ],
+  "datos": [
+    {
+      "titulo": "El nuevo rol del científico de datos en 2026",
+      "cuerpo": "El perfil del científico de datos ha mutado: ya no se trata solo de construir modelos desde cero, sino de orquestar agentes, gestionar el ciclo de vida de modelos y asegurar la gobernanza de datos en entornos altamente automatizados.",
+      "angulo_latam": "Los profesionales de datos en la región deben dejar de enfocarse únicamente en el 'coding' básico y empezar a especializarse en arquitectura de agentes y MLOps, donde está la escasez de talento real.",
+      "enlace": "https://www.kdnuggets.com/the-roadmap-to-becoming-a-data-scientist-in-2026-the-role-has-changed",
+      "fuente": "KDnuggets"
+    },
+    {
+      "titulo": "Por qué los promedios ganaron a los modelos complejos",
+      "cuerpo": "En un caso de estudio sobre tráfico de Wikipedia, un modelo simple de promedio semanal superó a modelos estadísticos complejos como SARIMAX y LightGBM. La lección es que la simplicidad suele vencer a la sobre-ingeniería.",
+      "angulo_latam": "Es un recordatorio para los equipos de BI en Latam: antes de implementar modelos de IA costosos, validen siempre contra un baseline simple. A menudo, el 'business value' está en la limpieza de datos, no en el modelo.",
+      "enlace": "",
+      "fuente": ""
+    }
+  ],
+  "automatizacion": [
+    {
+      "titulo": "Automatización en el sector inmobiliario",
+      "cuerpo": "Panoramic Properties, una empresa de gestión inmobiliaria, logró identificar errores en sus flujos de arrendamiento mediante la implementación de flujos automatizados, evitando errores humanos críticos en la gestión de contratos.",
+      "antes_despues": "Gestión manual de campos de arrendamiento en Excel → Flujo automatizado que valida la integridad de los datos en tiempo real.",
+      "ahorro": "",
+      "angulo_latam": "Las empresas inmobiliarias en Latam manejan volúmenes masivos de documentos. Implementar capas de validación automatizada no es lujo, es la única forma de escalar sin inflar los equipos administrativos.",
+      "enlace": "https://zapier.com/blog/panoramic-properties-next-gen-zaps",
+      "fuente": "The Zapier Blog"
+    }
+  ],
+  "tip_analista": {
+    "titulo": "Detección rápida de sesgo en modelos",
+    "codigo": "import numpy as np\nfrom scipy import stats\ndef check_memorization(scores_a, scores_b):\n    z_score, _ = stats.ttest_ind(scores_a, scores_b)\n    return abs(z_score) > 3 # Alerta si el sesgo es significativo\n# Usar para comparar resultados de benchmark vs test aleatorio",
+    "cuerpo": "Utiliza esta prueba estadística simple para identificar si tu LLM está memorizando las respuestas del benchmark en lugar de razonar. Si el Z-score supera 3, tu modelo está 'haciendo trampa'.",
+    "herramienta": "Python"
+  },
+  "dato": {
+    "cifra": "62%",
+    "contexto": "Porcentaje de agencias que ya incluyen proyectos de IA en al menos el 10% de su portafolio de clientes."
+  },
+  "para_llevar": "La tecnología está dejando de ser un fin para convertirse en infraestructura invisible. Deja de buscar la última herramienta de moda y empieza a auditar qué procesos de tu negocio son 'token-free' y cuáles realmente requieren IA. La ventaja competitiva hoy no es usar IA, es saber dónde no usarla para no quemar presupuesto en ineficiencias."
+}

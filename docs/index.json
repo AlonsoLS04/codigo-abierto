@@ -1,5 +1,19 @@
 [
   {
+    "numero": "015",
+    "fecha": "2026-11-30",
+    "titulo": "La carrera armamentista de la IA llega a la infraestructura crítica",
+    "resumen": "La semana ha estado marcada por una creciente preocupación sobre la seguridad y el control de la inteligencia artificial. Mientras OpenAI y Anthropic piden límites a la…",
+    "tip": {
+      "titulo": "Detección rápida de sesgo en modelos",
+      "herramienta": "Python",
+      "codigo": "import numpy as np\nfrom scipy import stats\ndef check_memorization(scores_a, scores_b):\n    z_score, _ = stats.ttest_ind(scores_a, scores_b)\n    return abs(z_score) > 3 # Alerta si el sesgo es significativo\n# Usar para comparar resultados de benchmark vs test aleatorio",
+      "cuerpo": "Utiliza esta prueba estadística simple para identificar si tu LLM está memorizando las respuestas del benchmark en lugar de razonar. Si el Z-score supera 3, tu modelo está 'haciendo trampa'."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/015.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/015.html"
+  },
+  {
     "numero": "014",
     "fecha": "2026-11-23",
     "titulo": "El regreso de Jensen Huang: una lección de resiliencia y poder político",

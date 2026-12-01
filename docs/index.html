@@ -289,6 +289,22 @@ footer{border-top:1px solid var(--line);}
       <article class="snip rev" style="transition-delay:0ms">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip · edición #015</p>
+            <h3>Detección rápida de sesgo en modelos</h3>
+          </div>
+          <span class="chip">Python</span>
+        </header>
+        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
+<span class="kw">def</span> <span class="fn">check_memorization</span>(scores_a, scores_b):
+    z_score, _ = stats.<span class="fn">ttest_ind</span>(scores_a, scores_b)
+    <span class="kw">return</span> <span class="fn">abs</span>(z_score) &gt; <span class="nm">3</span> <span class="cm"># Alerta si el sesgo es significativo</span>
+<span class="cm"># Usar para comparar resultados de benchmark vs test aleatorio</span></code></pre>
+        <p class="snip-pie">Utiliza esta prueba estadística simple para identificar si tu LLM está memorizando las respuestas del benchmark en lugar de razonar. Si el Z-score supera 3, tu modelo está &#x27;haciendo trampa&#x27;. <a href="ediciones/015.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
+      </article>
+      <article class="snip rev" style="transition-delay:100ms">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip · edición #014</p>
             <h3>Calcula el sesgo de selección</h3>
           </div>
@@ -301,7 +317,7 @@ results = model.<span class="fn">fit</span>()
 <span class="fn">print</span>(results.<span class="fn">summary</span>()) <span class="cm"># Identifica el sesgo real en salarios</span></code></pre>
         <p class="snip-pie">Usa regresiones truncadas o Tobit cuando tus datos de análisis tengan límites (como salarios máximos o ventas mínimas) para evitar subestimar los efectos reales. <a href="ediciones/014.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
       </article>
-      <article class="snip rev" style="transition-delay:100ms">
+      <article class="snip rev" style="transition-delay:200ms">
         <header class="snip-top">
           <div style="min-width:0">
             <p class="snip-lbl">Tip · edición #013</p>
@@ -316,24 +332,6 @@ P = np.<span class="fn">array</span>(<span class="str">[[0.7, 0.2, 0.1]</span>,
 <span class="cm"># Multiplicar estado actual por matriz de transición</span>
 estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
         <p class="snip-pie">Úsalo para modelar probabilidades de transición entre estados (ej. clientes activos, churn, inactivos) de forma eficiente con NumPy. <a href="ediciones/013.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
-      </article>
-      <article class="snip rev" style="transition-delay:200ms">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip · edición #012</p>
-            <h3>Calculando crecimiento compuesto</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">def</span> <span class="fn">cagr</span>(inicio, final, periodos):
-    <span class="kw">return</span> ((final / inicio) ** (<span class="nm">1</span> / periodos)) - <span class="nm">1</span>
-
-<span class="cm"># Ejemplo: Crecimiento de ventas anual</span>
-ventas_inicio = <span class="nm">1000</span>
-ventas_final = <span class="nm">1500</span>
-anios = <span class="nm">3</span>
-<span class="fn">print</span>(f<span class="str">&#x27;{cagr(ventas_inicio, ventas_final, anios):.2%}&#x27;</span>)</code></pre>
-        <p class="snip-pie">Usa el CAGR para evaluar el rendimiento real de métricas de negocio a largo plazo, eliminando la volatilidad de los periodos intermedios. <a href="ediciones/012.html" style="color:var(--azul);text-decoration:none">Ver edición →</a></p>
       </article></div>
     </div>
   </section>
@@ -346,6 +344,16 @@ anios = <span class="nm">3</span>
       </div>
       <ul class="lista">
       <li class="rev" style="transition-delay:0ms">
+        <a href="ediciones/015.html">
+          <div class="meta"><span class="n">#015</span><span class="f">30 de noviembre, 2026</span></div>
+          <div style="min-width:0">
+            <h3>La carrera armamentista de la IA llega a la infraestructura crítica</h3>
+            <p>La semana ha estado marcada por una creciente preocupación sobre la seguridad y el control de la inteligencia artificial. Mientras OpenAI y Anthropic piden límites a la…</p>
+            <span class="flecha">Leer edición →</span>
+          </div>
+        </a>
+      </li>
+      <li class="rev" style="transition-delay:70ms">
         <a href="ediciones/014.html">
           <div class="meta"><span class="n">#014</span><span class="f">23 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -355,7 +363,7 @@ anios = <span class="nm">3</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:70ms">
+      <li class="rev" style="transition-delay:140ms">
         <a href="ediciones/013.html">
           <div class="meta"><span class="n">#013</span><span class="f">16 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -365,7 +373,7 @@ anios = <span class="nm">3</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:140ms">
+      <li class="rev" style="transition-delay:210ms">
         <a href="ediciones/012.html">
           <div class="meta"><span class="n">#012</span><span class="f">9 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -375,7 +383,7 @@ anios = <span class="nm">3</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:210ms">
+      <li class="rev" style="transition-delay:280ms">
         <a href="ediciones/011.html">
           <div class="meta"><span class="n">#011</span><span class="f">2 de noviembre, 2026</span></div>
           <div style="min-width:0">
@@ -385,7 +393,7 @@ anios = <span class="nm">3</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:280ms">
+      <li class="rev" style="transition-delay:350ms">
         <a href="ediciones/010.html">
           <div class="meta"><span class="n">#010</span><span class="f">12 de octubre, 2026</span></div>
           <div style="min-width:0">
@@ -395,7 +403,7 @@ anios = <span class="nm">3</span>
           </div>
         </a>
       </li>
-      <li class="rev" style="transition-delay:350ms">
+      <li class="rev" style="transition-delay:420ms">
         <a href="ediciones/009.html">
           <div class="meta"><span class="n">#009</span><span class="f">28 de septiembre, 2026</span></div>
           <div style="min-width:0">
