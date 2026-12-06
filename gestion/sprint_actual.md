@@ -78,11 +78,8 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 - **2026-12-06 · Pedido del PO (dentro de HU-5.4, sin cambio de puntos):** el correo llega **siempre el lunes a las
   7:00 (Lima)**. La edición se arma el domingo a las 12:00 y Buttondown la programa para el lunes a las 7:00; el cron
   del lunes queda como respaldo. El envío automático está activo (`BUTTONDOWN_MODO=enviar`, creada por el PO).
-- **2026-12-06 · Cambio de alcance aprobado por el PO (ajustes de portada, HU-6.2, PR #54, 1 pt):** "Últimas ediciones",
+- **2026-12-06 · Cambio de alcance aprobado por el PO (ajustes de portada, HU-6.2 #59, PR #54, 1 pt; sprint en 45):** "Últimas ediciones",
   número visible "Edición #15", sin rótulo "Newsletter semanal", logo con "Abierto" en lila y favicon "CA_".
-
-- **2026-12-06 · Cambio de alcance aprobado por el PO:** HU-6.2 (#59, 1 pt, «Últimas ediciones» y número #15) entra
-  al sprint: **45 puntos**.
 - **2026-12-06 · Nota del Scrum Master:** el sprint empezaba el lunes 7, pero casi todo el trabajo se hizo el 6.
   El PO decide si se cierra antes (martes 8, tras validar la edición del lunes) y el Sprint 2 se adelanta.
 
@@ -97,7 +94,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 | 2026-12-06 | Tablero creado por el PO y ordenado por el workflow de DT-8 (PR #31); PR #26 en `main`. Cambio de alcance: HU-6.1, DT-7 y DT-8 entran al sprint (30 pts) | Validar la edición del lunes 7; PR #8, #27 y #25 | — |
 
 | 2026-12-06 | PR #8, #27, #25, #44, #45, #50, #52 y #53 en `main`. DT-9 hecha y token viejo borrado. Suscripción activa con Buttondown; el PO recibió la edición especial. Issues #55 a #59 para la épica 5 y HU-6.2. Épica 8 (LATAM) aprobada para el Sprint 2 | T9 (validar el lunes), T10 (PR #54) | — |
-| 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`) , PR #61 (HU-4.2: LinkedIn y GitHub) y PR #54 (HU-6.2) en `main` con OK del PO; #21 cerrado | T9 (martes 8) y T11 (cierre) | — |
+| 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`), PR #61 (HU-4.2: LinkedIn y GitHub) y PR #54 (HU-6.2) en `main` con OK del PO; #21 cerrado | T9 (martes 8) y T11 (cierre) | — |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
