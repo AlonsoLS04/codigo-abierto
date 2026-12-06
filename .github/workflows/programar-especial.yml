@@ -1,0 +1,44 @@
+# TEMPORAL: programa la edición especial (borrador) para el 2026-12-06 11:00 Lima, a pedido del PO.
+name: Programar edición especial
+
+on:
+  push:
+    branches: [chore/programar-especial]
+
+permissions:
+  contents: read
+
+jobs:
+  programar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Programar el borrador
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          H = {"Authorization": "Token " + os.environ["BUTTONDOWN_API_KEY"], "Content-Type": "application/json",
+               "X-Buttondown-Live-Dangerously": "true"}
+          def api(metodo, url, datos=None):
+              req = urllib.request.Request(url, method=metodo, headers=H,
+                                           data=json.dumps(datos).encode() if datos else None)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.loads(r.read() or b"{}")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:400]
+          st, lista = api("GET", "https://api.buttondown.com/v1/emails?status=draft")
+          print("listar:", st)
+          emails = lista.get("results", []) if isinstance(lista, dict) else []
+          especial = [e for e in emails if e.get("subject", "").startswith("Edición especial")]
+          print("borradores:", [(e["id"], e["subject"], e.get("status")) for e in emails])
+          if len(especial) != 1:
+              raise SystemExit(f"Se esperaba 1 borrador especial, hay {len(especial)}")
+          e = especial[0]
+          st, r = api("PATCH", f"https://api.buttondown.com/v1/emails/{e['id']}",
+                      {"status": "scheduled", "publish_date": "2026-12-06T16:00:00Z"})
+          print("programar:", st, r if st >= 300 else {k: r.get(k) for k in ("subject", "status", "publish_date")})
+          if st >= 300:
+              raise SystemExit(1)
+          PY
