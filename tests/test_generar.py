@@ -289,7 +289,10 @@ def test_render_correo_compacto_y_seguro():
     html = generar.render_correo(_edicion(), "016", "2026-12-07")
     assert "Gran noticia" in html and "Edición <span" in html
     assert "&lt;con&gt;" in html and "<con>" not in html          # escapa el texto de Gemini
-    assert html.count("Título &lt;con&gt; signos") == 4            # máximo 2 por sección
+    assert html.count("Título &lt;con&gt; signos") == 3            # una por sección con noticias
+    assert "Hay 2 noticias más en la web." in html                 # el resto, en la web
+    assert 'href="https://a.com"' not in html                      # todo lleva a nuestra web
+    assert 'href="https://alonsols04.github.io/codigo-abierto/ediciones/016.html"' in html
     assert "print(1)" not in html                                  # el código queda en la web
     assert "{{ unsubscribe_url }}" in html
     assert "<script" not in html and "<style" not in html
@@ -383,3 +386,30 @@ def test_enviar_antes_de_las_7_programa_para_el_lunes(tmp_path, monkeypatch):
     assert generar.enviar_correo(ahora=domingo) == "programado"
     assert llamadas[0]["status"] == "scheduled"
     assert llamadas[0]["publish_date"] == "2026-12-07T12:00:00Z"      # 7:00 de Lima
+
+
+def test_correo_especial_lleva_a_su_pagina():
+    html = generar.render_correo(_edicion(), "especial", "2026-12-06", especial=True)
+    assert "Edición especial" in html
+    assert 'href="https://alonsols04.github.io/codigo-abierto/ediciones/especial-2026-12-06.html"' in html
+
+
+def test_publicar_especial_aparece_en_portada_y_archivo_sin_tocar_el_indice(tmp_path, monkeypatch):
+    ed = tmp_path / "ediciones"
+    ed.mkdir()
+    indice = [{"numero": "015", "fecha": "2026-11-30", "titulo": "Lunes normal", "resumen": "r"}]
+    (tmp_path / "index.json").write_text(json.dumps(indice), encoding="utf-8")
+    monkeypatch.setattr(generar, "DIR_DOCS", tmp_path)
+    monkeypatch.setattr(generar, "DIR_EDICIONES", ed)
+    monkeypatch.setattr(generar, "ARCHIVO_INDEX", tmp_path / "index.json")
+    monkeypatch.setattr(generar, "ARCHIVO_ESPECIALES", tmp_path / "especiales.json")
+    assert generar.publicar_especial(_edicion(), "2026-12-06") == "especial-2026-12-06"
+    pagina = (ed / "especial-2026-12-06.html").read_text(encoding="utf-8")
+    assert "Edición especial, 6 de diciembre, 2026" in pagina and "Gran noticia" in pagina
+    portada = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'href="ediciones/especial-2026-12-06.html"' in portada and "Edición especial" in portada
+    assert portada.index("especial-2026-12-06") < portada.index("ediciones/015.html")   # la más reciente arriba
+    assert 'href="ediciones/especial-2026-12-06.html"' in (tmp_path / "archivo.html").read_text(encoding="utf-8")
+    # index.json no cambia: la numeración y el envío del lunes siguen igual
+    assert json.loads((tmp_path / "index.json").read_text()) == indice
+    assert generar.siguiente_numero(generar.cargar_indice()) == 16

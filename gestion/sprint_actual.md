@@ -72,6 +72,11 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 - **2026-12-06 · Pedido del PO (dentro de HU-5.4, sin cambio de puntos):** el correo llega **siempre el lunes a las
   7:00 (Lima)**. La edición se arma el domingo a las 12:00 y Buttondown la programa para el lunes a las 7:00; el cron
   del lunes queda como respaldo. El envío automático está activo (`BUTTONDOWN_MODO=enviar`, creada por el PO).
+- **2026-12-06 · Pedido del PO tras recibir la edición especial (dentro de HU-5.5, sin cambio de puntos):** el correo
+  muestra una sola noticia por sección, en una columna alineada a la izquierda, y todos sus enlaces llevan a la web.
+  Las ediciones especiales se publican en el sitio (`docs/ediciones/especial-AAAA-MM-DD.html`, listadas en
+  `docs/especiales.json`, aparte de `index.json` para no mover la numeración) y aparecen en la portada y el archivo.
+  La del 6 de diciembre se publica con sus textos completos recuperados desde Actions.
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |

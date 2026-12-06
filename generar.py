@@ -30,6 +30,7 @@ RAIZ = Path(__file__).parent
 DIR_DOCS = RAIZ / "docs"
 DIR_EDICIONES = DIR_DOCS / "ediciones"
 ARCHIVO_INDEX = DIR_DOCS / "index.json"
+ARCHIVO_ESPECIALES = DIR_DOCS / "especiales.json"   # ediciones fuera del calendario
 
 URL_BASE = "https://alonsols04.github.io/codigo-abierto"
 
@@ -323,6 +324,24 @@ def cargar_indice():
         except json.JSONDecodeError:
             print("[aviso] index.json ilegible; se reinicia el historial.")
     return []
+
+def cargar_especiales():
+    if ARCHIVO_ESPECIALES.exists():
+        try:
+            return json.loads(ARCHIVO_ESPECIALES.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            print("[aviso] especiales.json ilegible; se ignora.")
+    return []
+
+def indice_publico(indice):
+    """Ediciones de los lunes + especiales, de la más reciente a la más antigua, para la
+    portada y el archivo. Las especiales van aparte de index.json para no mover la
+    numeración, la regla de una edición por semana ni el envío del lunes."""
+    especiales = [dict(e, especial=True) for e in cargar_especiales()]
+    return sorted(indice + especiales, key=lambda e: e.get("fecha", ""), reverse=True)
+
+def etiqueta_corta(e):
+    return "Especial" if e.get("especial") else e["numero"]
 
 def semana_ya_publicada(indice, hoy):
     """True si el historial ya tiene una edición en la misma semana ISO que hoy.
@@ -1035,7 +1054,7 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
         <a href="ediciones/{esc(e['numero'])}.html">
           <time datetime="{esc(e['fecha'])}">{esc(fecha_corta(e['fecha']))}</time>
           <div style="min-width:0">
-            <span class="n">Edición {esc(e['numero'])}</span>
+            <span class="n">{"Edición especial" if e.get("especial") else "Edición " + esc(e['numero'])}</span>
             <h3>{esc(e['titulo'])}</h3>
             {resumen}
           </div>
@@ -1071,7 +1090,7 @@ def render_archivo(indice):
             f"""
           <li>
             <a href="ediciones/{esc(e['numero'])}.html">
-              <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+              <div class="meta"><span class="n">{"Especial" if e.get("especial") else "#" + esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
               <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
             </a>
           </li>"""
@@ -1124,7 +1143,7 @@ def html_semana(indice):
     e = indice[0]
     return f"""
       <a class="semana" href="ediciones/{esc(e['numero'])}.html">
-        <span class="meta"><span>Esta semana</span><span><span class="n">{esc(e['numero'])}</span> {esc(fecha_legible(e['fecha']))}</span></span>
+        <span class="meta"><span>Esta semana</span><span><span class="n">{esc(etiqueta_corta(e))}</span> {esc(fecha_legible(e['fecha']))}</span></span>
         <h2>{esc(e['titulo'])}</h2>
         <p>{esc(e['resumen'])}</p>
         <span class="ir">Leer la edición</span>
@@ -1329,7 +1348,7 @@ def html_seccion_historias(titulo, etiqueta, historias, alt=False):
     </div>
   </section>"""
 
-def render_edicion(c, numero_str, fecha_iso, indice):
+def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
     portada = c["portada"]
     tip = c.get("tip_analista", {}) or {}
     dato = c.get("dato", {}) or {}
@@ -1411,7 +1430,8 @@ def render_edicion(c, numero_str, fecha_iso, indice):
     </div>
   </section>"""
 
-    titulo_pagina = f"Edición #{numero_str} — {portada.get('titulo','')} | Código Abierto"
+    titulo_pagina = (f"Edición especial — {portada.get('titulo','')} | Código Abierto" if especial
+                     else f"Edición #{numero_str} — {portada.get('titulo','')} | Código Abierto")
     descripcion = resumen_corto(portada.get("cuerpo"), 150)
 
     return (
@@ -1426,7 +1446,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
   <section class="hero">
     <div class="hero-in" style="display:block;max-width:860px;padding:64px 20px">
       <div>
-        <p class="kicker">Edición {esc(numero_str)}, {esc(fecha_legible(fecha_iso))}</p>
+        <p class="kicker">{"Edición especial" if especial else "Edición " + esc(numero_str)}, {esc(fecha_legible(fecha_iso))}</p>
         <h1 style="font-size:var(--t-6xl);margin-top:18px;max-width:22ch">{esc(portada.get('titulo'))}</h1>
       </div>
     </div>
@@ -1495,32 +1515,40 @@ def _frase(texto, limite):
 def _primer_parrafo(texto, limite=230):
     return resumen_corto((texto or "").split("\n\n")[0], limite=limite)
 
+def id_especial(fecha_iso):
+    """Nombre de archivo de una edición especial: ediciones/especial-AAAA-MM-DD.html."""
+    return f"especial-{fecha_iso}"
+
 def render_correo(c, numero_str, fecha_iso, especial=False):
     """Correo compacto de la edición, según la maqueta aprobada por el PO.
-    especial=True: edición fuera del calendario, sin página en la web. Los titulares
-    enlazan a su fuente y el botón lleva a la portada."""
-    url = f"{URL_BASE}/" if especial else f"{URL_BASE}/ediciones/{numero_str}.html"
+    Una sola noticia por sección (pedido del PO, 2026-12-06): el resto se lee en la web,
+    así que todos los enlaces llevan a la página de la edición.
+    especial=True: edición fuera del calendario, con su propia página en la web."""
+    url = (f"{URL_BASE}/ediciones/{id_especial(fecha_iso)}.html" if especial
+           else f"{URL_BASE}/ediciones/{numero_str}.html")
     portada = c.get("portada", {}) or {}
     titulo = esc(portada.get("titulo") or c.get("titulo", ""))
-    def fuente(h):
-        if not (especial and h.get("fuente")):
-            return ""
-        return (f'<br><span style="font-family:{F_UI};font-size:12px;color:{C_SUAVE}">'
-                f'{esc(h["fuente"])}</span>')
-    filas = ""
+    filas, total = "", 0
     for clave, nombre in SECCIONES_CORREO:
-        for h in (c.get(clave) or [])[:2]:
-            filas += f"""
-<tr><td style="padding:9px 0;border-bottom:1px solid {C_LINEA};width:118px;vertical-align:top;font-family:{F_UI};font-size:12px;font-weight:600;color:{C_LILA}">{esc(nombre)}</td>
-<td style="padding:9px 0 9px 12px;border-bottom:1px solid {C_LINEA};vertical-align:top"><a href="{esc((h.get('enlace') or url) if especial else url)}" style="font-family:{F_TITULO};font-size:15px;font-weight:600;line-height:1.3;color:{C_TEXTO};text-decoration:none">{esc(h.get('titulo', ''))}</a>{fuente(h)}</td></tr>"""
+        historias = c.get(clave) or []
+        total += len(historias)
+        if not historias:
+            continue
+        h = historias[0]
+        fuente = (f'<p style="margin:4px 0 0;font-family:{F_UI};font-size:12px;color:{C_SUAVE}">{esc(h["fuente"])}</p>'
+                  if h.get("fuente") else "")
+        filas += f"""
+<tr><td style="padding:12px 0;border-bottom:1px solid {C_LINEA};text-align:left">
+<p style="margin:0 0 4px;font-family:{F_UI};font-size:12px;font-weight:600;color:{C_LILA}">{esc(nombre)}</p>
+<a href="{esc(url)}" style="font-family:{F_TITULO};font-size:16px;font-weight:600;line-height:1.3;color:{C_TEXTO};text-decoration:none">{esc(h.get('titulo', ''))}</a>{fuente}</td></tr>"""
+    resto = total - sum(1 for clave, _ in SECCIONES_CORREO if c.get(clave))
+    mas = (f'<p style="margin:10px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">'
+           f'{"Hay " + str(resto) + (" noticias más" if resto != 1 else " noticia más") + " en la web." if resto > 0 else "La edición completa está en la web."} '
+           f'<a href="{esc(url)}" style="color:{C_MOSTAZA}">Leerlas</a></p>') if filas else ""
     dato, tip = c.get("dato") or {}, c.get("tip_analista") or {}
     tarjetas = ""
-    if especial:
-        tip_texto = (f'<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">'
-                     f'{esc(_frase(tip.get("cuerpo", ""), 150))}</p>')
-    else:
-        tip_texto = (f'<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">'
-                     f'El código, listo para copiar, está en la web. <a href="{esc(url)}" style="color:{C_MOSTAZA}">Ver el código</a></p>')
+    tip_texto = (f'<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">'
+                 f'El código, listo para copiar, está en la web. <a href="{esc(url)}" style="color:{C_MOSTAZA}">Ver el código</a></p>')
     if dato.get("cifra") or tip.get("titulo"):
         celda = (f'style="width:50%;vertical-align:top;background:{C_CARD};border:1px solid {C_LINEA};'
                  f'border-radius:10px;padding:14px 16px"')
@@ -1547,7 +1575,7 @@ def render_correo(c, numero_str, fecha_iso, especial=False):
                 else f'Edición <span style="color:{C_LILA}">{esc(numero_str)}</span>')
     kicker = (f'<p style="margin:0 0 10px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_MOSTAZA}">'
               f'Fuera de calendario: lo más importante de esta semana, antes del lunes</p>') if especial else ""
-    boton = "Visitar Código Abierto" if especial else "Leer la edición completa"
+    boton = "Leer la edición completa"
     return _fijar_color_enlaces(f"""<div style="display:none;max-height:0;overflow:hidden;opacity:0">{previa}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C_BG}"><tr><td align="center" style="padding:20px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:{C_BG};border:1px solid {C_LINEA};border-radius:12px">
@@ -1560,15 +1588,16 @@ def render_correo(c, numero_str, fecha_iso, especial=False):
 {kicker}<h1 style="margin:0;font-family:{F_TITULO};font-size:25px;font-weight:700;line-height:1.15;color:{C_TEXTO}">{titulo}</h1>
 <p style="margin:10px 0 0;font-family:{F_UI};font-size:15px;line-height:1.5;color:{C_CLARO}">{esc(_frase(portada.get("cuerpo", ""), 240))}</p>
 {latam}
-<p style="margin:22px 0 6px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_SUAVE}">Las noticias de la semana</p>
+<p style="margin:22px 0 6px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_SUAVE}">Una noticia de cada sección</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid {C_LINEA}">{filas}</table>
+{mas}
 {tarjetas}
 {cita}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr><td style="background:{C_MOSTAZA};border-radius:10px">
 <a href="{esc(url)}" style="display:inline-block;padding:12px 20px;font-family:{F_UI};font-size:15px;font-weight:600;color:{C_SOBRE_MOSTAZA};text-decoration:none">{boton}</a></td></tr></table>
 </td></tr>
 <tr><td style="padding:12px 28px 16px;border-top:1px solid {C_LINEA};font-family:{F_UI};font-size:12px;line-height:1.5;color:{C_SUAVE}">
-Te llega cada lunes porque te suscribiste a Código Abierto. <a href="{{{{ unsubscribe_url }}}}" style="color:{C_MOSTAZA}">Darme de baja</a> o <a href="{esc(url)}" style="color:{C_MOSTAZA}">{"visitar la web" if especial else "verla en la web"}</a>.
+Te llega cada lunes porque te suscribiste a Código Abierto. <a href="{{{{ unsubscribe_url }}}}" style="color:{C_MOSTAZA}">Darme de baja</a> o <a href="{esc(url)}" style="color:{C_MOSTAZA}">verla en la web</a>.
 </td></tr>
 </table></td></tr></table>""")
 
@@ -1637,10 +1666,35 @@ def enviar_correo(hoy=None, ahora=None):
         else "guardada como borrador en Buttondown (modo prueba)."))
     return e["correo"]
 
+def publicar_especial(c, fecha_iso):
+    """Publica una edición especial en la web: ediciones/especial-AAAA-MM-DD.json y .html,
+    su entrada en especiales.json, y la portada y el archivo de nuevo (pedido del PO:
+    el botón del correo debe llevar a la edición). No toca index.json ni la numeración."""
+    ide = id_especial(fecha_iso)
+    portada = c.get("portada") or {}
+    datos = {"numero": ide, "fecha": fecha_iso, "titulo": portada.get("titulo", ""), "especial": True,
+             **{k: c.get(k) for k in ("portada", "ia", "marketing", "datos", "automatizacion",
+                                       "tip_analista", "dato", "para_llevar")}}
+    DIR_EDICIONES.mkdir(parents=True, exist_ok=True)
+    (DIR_EDICIONES / f"{ide}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
+    especiales = [e for e in cargar_especiales() if e["numero"] != ide]
+    especiales.insert(0, {"numero": ide, "fecha": fecha_iso, "titulo": datos["titulo"],
+                          "resumen": resumen_corto(portada.get("cuerpo", "")),
+                          "url_html": f"{URL_BASE}/ediciones/{ide}.html"})
+    ARCHIVO_ESPECIALES.write_text(json.dumps(especiales, ensure_ascii=False, indent=2), encoding="utf-8")
+    indice = cargar_indice()
+    (DIR_EDICIONES / f"{ide}.html").write_text(
+        render_edicion(datos, ide, fecha_iso, indice, especial=True), encoding="utf-8")
+    (DIR_DOCS / "index.html").write_text(render_landing(indice_publico(indice)), encoding="utf-8")
+    (DIR_DOCS / "archivo.html").write_text(render_archivo(indice_publico(indice)), encoding="utf-8")
+    print(f"Edición especial publicada en la web: ediciones/{ide}.html")
+    return ide
+
 def enviar_especial(hoy=None):
     """Edición especial fuera del calendario (pedido del PO, 2026-12-06): noticias de esta
-    semana con Gemini, SOLO como borrador en Buttondown. No publica en la web, no toca
-    docs/ ni la numeración, así que la edición del lunes sale como siempre."""
+    semana con Gemini. La publica en la web (publicar_especial) y la deja SOLO como borrador
+    en Buttondown. No toca index.json ni la numeración: la edición del lunes sale como siempre.
+    Quien la lance debe hacer commit de docs/ para que se vea en el sitio."""
     clave = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
     if not clave:
         raise SystemExit("Falta el secreto BUTTONDOWN_API_KEY.")
@@ -1649,6 +1703,7 @@ def enviar_especial(hoy=None):
     if not noticias:
         raise SystemExit("No se pudieron recolectar noticias.")
     c = validar_enlaces(generar_contenido(noticias), noticias)
+    publicar_especial(c, hoy.isoformat())
     html_correo = render_correo(c, "especial", hoy.isoformat(), especial=True)
     titulo = (c.get("portada") or {}).get("titulo", "Lo más importante de la semana")
     datos = {"subject": f"Edición especial: {titulo}",
@@ -1706,10 +1761,10 @@ def main():
 
     # --- a) Landing (raíz del sitio) ---
     (DIR_DOCS / "index.html").write_text(
-        render_landing(indice_actualizado), encoding="utf-8")
+        render_landing(indice_publico(indice_actualizado)), encoding="utf-8")
     print("Landing publicada: docs/index.html")
     (DIR_DOCS / "archivo.html").write_text(
-        render_archivo(indice_actualizado), encoding="utf-8")
+        render_archivo(indice_publico(indice_actualizado)), encoding="utf-8")
     (DIR_DOCS / "gracias.html").write_text(render_gracias(indice_actualizado), encoding="utf-8")
     escribir_estilos()
 
@@ -1761,8 +1816,8 @@ def regenerar_html():
     sin recolectar noticias ni llamar a Gemini. Uso: python generar.py --solo-html"""
     indice = cargar_indice()
     escribir_estilos()
-    (DIR_DOCS / "index.html").write_text(render_landing(indice), encoding="utf-8")
-    (DIR_DOCS / "archivo.html").write_text(render_archivo(indice), encoding="utf-8")
+    (DIR_DOCS / "index.html").write_text(render_landing(indice_publico(indice)), encoding="utf-8")
+    (DIR_DOCS / "archivo.html").write_text(render_archivo(indice_publico(indice)), encoding="utf-8")
     (DIR_DOCS / "gracias.html").write_text(render_gracias(indice), encoding="utf-8")
     for e in indice:
         ruta_json = DIR_EDICIONES / f"{e['numero']}.json"
@@ -1770,6 +1825,12 @@ def regenerar_html():
             viejo = json.loads(ruta_json.read_text(encoding="utf-8"))
             (DIR_EDICIONES / f"{e['numero']}.html").write_text(
                 render_edicion(viejo, e["numero"], e["fecha"], indice), encoding="utf-8")
+    for e in cargar_especiales():
+        ruta_json = DIR_EDICIONES / f"{e['numero']}.json"
+        if ruta_json.exists():
+            c = json.loads(ruta_json.read_text(encoding="utf-8"))
+            (DIR_EDICIONES / f"{e['numero']}.html").write_text(
+                render_edicion(c, e["numero"], e["fecha"], indice, especial=True), encoding="utf-8")
     print(f"HTML regenerado: {len(indice)} ediciones")
 
 if __name__ == "__main__":
