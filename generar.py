@@ -43,7 +43,7 @@ API_BUTTONDOWN = "https://api.buttondown.com/v1/emails"
 
 # Tus redes (HU-4.2: solo LinkedIn y GitHub; una red con "#" no se muestra)
 REDES = [
-    ("LinkedIn", "#"),
+    ("LinkedIn", "https://www.linkedin.com/in/alonsollaja"),
     ("GitHub", "https://github.com/alonsols04"),
 ]
 
