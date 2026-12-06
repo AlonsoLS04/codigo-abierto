@@ -3,7 +3,8 @@
 CÓDIGO ABIERTO — Generador semanal (sitio estático completo)
 
 Publica en docs/ un sitio autónomo en GitHub Pages:
-  docs/index.html            -> LANDING (hero, temas, tips, ediciones, sobre mí)
+  docs/index.html            -> LANDING (hero, temas, tips, últimas ediciones, sobre mí)
+  docs/archivo.html          -> archivo de todas las ediciones agrupado por mes
   docs/ediciones/NNN.html    -> cada edición, archivada para siempre
   docs/ediciones/NNN.json    -> contenido completo en JSON
   docs/index.json            -> historial ligero de todas las ediciones
@@ -13,6 +14,7 @@ Sin frameworks, sin build, sin dependencias de terceros para servir.
 
 import os
 import re
+import sys
 import time
 import json
 import html
@@ -73,6 +75,8 @@ FEEDS_AUTOMATIZACION = [
 MAX_ITEMS_AUTOMATIZACION = 12
 
 MAX_ITEMS_POR_FEED = 8
+# Cuántas ediciones se muestran en la portada; el resto vive en archivo.html
+EDICIONES_EN_PORTADA = 4
 # Modelos de Gemini en orden; el resto son respaldo. Se pueden cambiar sin tocar
 # el código con la variable GEMINI_MODEL (lista separada por comas, como en el
 # bot de Vuelto). "gemini-3-flash" salió de la lista: Gemini responde 404 (BUG-2).
@@ -513,6 +517,15 @@ a{color:inherit;}
   padding:9px 18px;font-size:14px;font-weight:500;color:var(--muted);
   text-decoration:none;transition:.25s;}
 .btn-borde:hover{border-color:var(--violeta);color:var(--fg);}
+/* Areas tactiles de al menos 44px */
+.btn-borde{display:inline-flex;align-items:center;min-height:44px;}
+.marca{display:inline-flex;align-items:center;min-height:44px;}
+.nav-top>a:not(.btn-borde){display:inline-flex;align-items:center;min-height:44px;padding:0;}
+.redes a{display:inline-flex;align-items:center;min-height:44px;}
+.leer{display:inline-flex !important;align-items:center;min-height:44px;}
+.nav-top{display:flex;align-items:center;gap:18px;}
+.nav-top>a:not(.btn-borde){font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:10px 0;}
+.nav-top>a:not(.btn-borde):hover{color:var(--fg);}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
@@ -577,10 +590,41 @@ section{scroll-margin-top:24px;}
 .lista a:hover{background:rgba(38,35,56,.5);}
 .meta{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
 .meta .n{color:var(--violeta);}
-@media(min-width:640px){.meta .f{display:block;margin-top:4px;}}
+.meta .f{margin-left:10px;}
+@media(min-width:640px){.meta .f{display:block;margin:4px 0 0;}}
 .lista h3{font-size:20px;font-weight:600;}
 .lista p{font-size:14.5px;color:var(--muted);margin:9px 0 0;}
 .flecha{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--azul);}
+/* Movil: resumen a 2 lineas para que cada fila sea corta */
+@media(max-width:639px){
+  .lista h3{font-size:17px;line-height:1.25;}
+  .lista p{font-size:14px;margin-top:6px;}
+  .lista p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+}
+.ver-todas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:28px;}
+.ver-todas p{margin:0;font-size:14px;color:var(--muted);}
+.btn-borde.grande{padding:12px 22px;min-height:44px;color:var(--fg);}
+
+/* Archivo por mes */
+.archivo{margin-top:40px;border-top:1px solid var(--line);}
+.mes{border-bottom:1px solid var(--line);}
+.mes summary{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:56px;padding:14px 4px;cursor:pointer;list-style:none;
+  font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;}
+.mes summary::-webkit-details-marker{display:none;}
+.mes summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-size:18px;
+  color:var(--violeta);}
+.mes[open] summary::after{content:"−";}
+.mes summary .cuenta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  font-weight:400;color:var(--muted);}
+.mes summary:hover{color:var(--violeta);}
+.lista.compacta{margin:0 0 18px;border-top:0;}
+.lista.compacta li:last-child{border-bottom:0;}
+.lista.compacta a{padding:14px 4px;gap:4px;}
+@media(min-width:640px){.lista.compacta a{grid-template-columns:9.5rem minmax(0,1fr);gap:32px;padding:16px 10px;}}
+.lista.compacta h3{font-size:16.5px;font-weight:500;line-height:1.35;}
+@media(min-width:640px){.lista.compacta .meta .f{display:inline;margin:0 0 0 8px;}}
 .vacio{margin-top:40px;border:1px solid var(--line);background:var(--card);
   border-radius:18px;padding:30px;text-align:center;color:var(--muted);}
 
@@ -669,7 +713,10 @@ footer{border-top:1px solid var(--line);}
   .cifra{padding:28px 20px;}
   .bloque{padding:64px 0;}
   .hero-in{padding:64px 16px;}
-  .lista a{padding:22px 4px;}
+  .lista a{padding:14px 4px;gap:4px;}
+  .lista.compacta a{padding:8px 4px;gap:2px;}
+  .lista.compacta h3{font-size:15.5px;}
+  .top{padding:16px 16px;}
 }
 .rev{opacity:0;transform:translateY(24px);
   transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
@@ -858,12 +905,12 @@ def html_snippets(indice):
       </article>"""
     return salida
 
-def html_lista_ediciones(indice):
+def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
     if not indice:
         return ('<div class="vacio rev">La primera edición se publica el próximo lunes. '
                 'Suscríbete para no perdértela.</div>')
     filas = ""
-    for i, e in enumerate(indice):
+    for i, e in enumerate(indice[:limite]):
         filas += f"""
       <li class="rev" style="transition-delay:{min(i,6)*70}ms">
         <a href="ediciones/{esc(e['numero'])}.html">
@@ -871,11 +918,85 @@ def html_lista_ediciones(indice):
           <div style="min-width:0">
             <h3>{esc(e['titulo'])}</h3>
             <p>{esc(e['resumen'])}</p>
-            <span class="flecha">Leer edición →</span>
           </div>
         </a>
       </li>"""
-    return f'<ul class="lista">{filas}</ul>'
+    ver_todas = ""
+    if len(indice) > limite:
+        ver_todas = f"""
+      <div class="ver-todas rev">
+        <p>Mostrando las {limite} más recientes de {len(indice)} ediciones.</p>
+        <a class="btn-borde grande" href="archivo.html">Ver todas las ediciones ({len(indice)}) →</a>
+      </div>"""
+    return f'<ul class="lista">{filas}</ul>{ver_todas}'
+
+def agrupar_por_mes(indice):
+    """[(\"Noviembre 2026\", [ediciones...]), ...] del mes más reciente al más antiguo."""
+    grupos = []
+    for e in sorted(indice, key=lambda x: (x.get("fecha", ""), x["numero"]), reverse=True):
+        try:
+            d = datetime.date.fromisoformat(e["fecha"])
+            nombre = f"{MESES[d.month-1].capitalize()} {d.year}"
+        except Exception:
+            nombre = "Sin fecha"
+        if grupos and grupos[-1][0] == nombre:
+            grupos[-1][1].append(e)
+        else:
+            grupos.append((nombre, [e]))
+    return grupos
+
+def render_archivo(indice):
+    bloques = ""
+    for i, (mes, eds) in enumerate(agrupar_por_mes(indice)):
+        filas = "".join(
+            f"""
+          <li>
+            <a href="ediciones/{esc(e['numero'])}.html">
+              <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+              <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
+            </a>
+          </li>"""
+            for e in eds
+        )
+        n = len(eds)
+        bloques += f"""
+      <details class="mes"{" open" if i == 0 else ""}>
+        <summary>{esc(mes)}<span class="cuenta">{n} edici{"ón" if n == 1 else "ones"}</span></summary>
+        <ul class="lista compacta">{filas}</ul>
+      </details>"""
+    if not bloques:
+        bloques = '<div class="vacio">Todavía no hay ediciones publicadas.</div>'
+    return (
+        cabeza(
+            "Archivo de ediciones | Código Abierto",
+            "Todas las ediciones de Código Abierto, la newsletter semanal de IA, datos "
+            "y marketing para LATAM, agrupadas por mes.",
+            f"{URL_BASE}/archivo.html",
+        )
+        + f"""
+<header class="top">
+  <a class="marca" href="./">Código<span class="grad"> Abierto</span></a>
+  <a class="btn-borde" href="./">← Inicio</a>
+</header>
+
+<main>
+  <section class="bloque" style="padding:48px 0 72px">
+    <div class="wrap-sm">
+      <p class="kicker" style="letter-spacing:.2em">Archivo</p>
+      <h1 class="h2" style="margin-top:14px">Todas las ediciones</h1>
+      <p class="sub">{len(indice)} ediciones publicadas, agrupadas por mes. Toca un mes para verlo.</p>
+      <div class="archivo">{bloques}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="copy"><p>© {datetime.date.today().year} Código Abierto. Hecho desde LATAM.</p></div>
+</footer>
+"""
+        + pie_scripts()
+    )
 
 def render_landing(indice):
     redes = "".join(
@@ -903,7 +1024,10 @@ def render_landing(indice):
         + f"""
 <header class="top">
   <a class="marca" href="./">Código<span class="grad"> Abierto</span></a>
-  <a class="btn-borde" href="#suscribirse">Suscribirme</a>
+  <nav class="nav-top" aria-label="Principal">
+    <a href="archivo.html">Archivo</a>
+    <a class="btn-borde" href="#suscribirse">Suscribirme</a>
+  </nav>
 </header>
 
 <main>
@@ -945,7 +1069,7 @@ def render_landing(indice):
     <div class="wrap">
       <div class="rev">
         <h2 class="h2">Ediciones recientes</h2>
-        <p class="sub">Las últimas entregas publicadas cada lunes. El archivo queda disponible siempre.</p>
+        <p class="sub">Las últimas entregas publicadas cada lunes. Las anteriores están en el <a href="archivo.html" style="color:var(--azul)">archivo</a>.</p>
       </div>
       {html_lista_ediciones(indice)}
     </div>
@@ -1117,7 +1241,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
       <div class="rev">
         <p class="kicker">Para llevar</p>
         <p class="llevar">{esc(c['para_llevar'])}</p>
-        <p style="margin-top:36px"><a class="btn-borde" href="../#ediciones">← Volver al listado</a></p>
+        <p style="margin-top:36px"><a class="btn-borde" href="../archivo.html">← Todas las ediciones</a></p>
       </div>
     </div>
   </section>"""
@@ -1130,7 +1254,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
         + f"""
 <header class="top">
   <a class="marca" href="../">Código<span class="grad"> Abierto</span></a>
-  <a class="btn-borde" href="../#ediciones">← Volver al listado</a>
+  <a class="btn-borde" href="../archivo.html">← Todas las ediciones</a>
 </header>
 
 <main>
@@ -1229,6 +1353,8 @@ def main():
     (DIR_DOCS / "index.html").write_text(
         render_landing(indice_actualizado), encoding="utf-8")
     print("Landing publicada: docs/index.html")
+    (DIR_DOCS / "archivo.html").write_text(
+        render_archivo(indice_actualizado), encoding="utf-8")
 
     # --- b) Página de esta edición ---
     (DIR_EDICIONES / f"{numero_str}.html").write_text(
@@ -1273,5 +1399,22 @@ def main():
 
     print(f"Edición #{numero_str} publicada · historial: {len(indice_actualizado)} ediciones")
 
+def regenerar_html():
+    """Reconstruye landing, archivo y ediciones desde los JSON existentes,
+    sin recolectar noticias ni llamar a Gemini. Uso: python generar.py --solo-html"""
+    indice = cargar_indice()
+    (DIR_DOCS / "index.html").write_text(render_landing(indice), encoding="utf-8")
+    (DIR_DOCS / "archivo.html").write_text(render_archivo(indice), encoding="utf-8")
+    for e in indice:
+        ruta_json = DIR_EDICIONES / f"{e['numero']}.json"
+        if ruta_json.exists():
+            viejo = json.loads(ruta_json.read_text(encoding="utf-8"))
+            (DIR_EDICIONES / f"{e['numero']}.html").write_text(
+                render_edicion(viejo, e["numero"], e["fecha"], indice), encoding="utf-8")
+    print(f"HTML regenerado: {len(indice)} ediciones")
+
 if __name__ == "__main__":
-    main()
+    if "--solo-html" in sys.argv:
+        regenerar_html()
+    else:
+        main()

@@ -48,6 +48,15 @@ a{color:inherit;}
   padding:9px 18px;font-size:14px;font-weight:500;color:var(--muted);
   text-decoration:none;transition:.25s;}
 .btn-borde:hover{border-color:var(--violeta);color:var(--fg);}
+/* Areas tactiles de al menos 44px */
+.btn-borde{display:inline-flex;align-items:center;min-height:44px;}
+.marca{display:inline-flex;align-items:center;min-height:44px;}
+.nav-top>a:not(.btn-borde){display:inline-flex;align-items:center;min-height:44px;padding:0;}
+.redes a{display:inline-flex;align-items:center;min-height:44px;}
+.leer{display:inline-flex !important;align-items:center;min-height:44px;}
+.nav-top{display:flex;align-items:center;gap:18px;}
+.nav-top>a:not(.btn-borde){font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:10px 0;}
+.nav-top>a:not(.btn-borde):hover{color:var(--fg);}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
@@ -112,10 +121,41 @@ section{scroll-margin-top:24px;}
 .lista a:hover{background:rgba(38,35,56,.5);}
 .meta{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
 .meta .n{color:var(--violeta);}
-@media(min-width:640px){.meta .f{display:block;margin-top:4px;}}
+.meta .f{margin-left:10px;}
+@media(min-width:640px){.meta .f{display:block;margin:4px 0 0;}}
 .lista h3{font-size:20px;font-weight:600;}
 .lista p{font-size:14.5px;color:var(--muted);margin:9px 0 0;}
 .flecha{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--azul);}
+/* Movil: resumen a 2 lineas para que cada fila sea corta */
+@media(max-width:639px){
+  .lista h3{font-size:17px;line-height:1.25;}
+  .lista p{font-size:14px;margin-top:6px;}
+  .lista p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+}
+.ver-todas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:28px;}
+.ver-todas p{margin:0;font-size:14px;color:var(--muted);}
+.btn-borde.grande{padding:12px 22px;min-height:44px;color:var(--fg);}
+
+/* Archivo por mes */
+.archivo{margin-top:40px;border-top:1px solid var(--line);}
+.mes{border-bottom:1px solid var(--line);}
+.mes summary{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:56px;padding:14px 4px;cursor:pointer;list-style:none;
+  font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;}
+.mes summary::-webkit-details-marker{display:none;}
+.mes summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-size:18px;
+  color:var(--violeta);}
+.mes[open] summary::after{content:"−";}
+.mes summary .cuenta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  font-weight:400;color:var(--muted);}
+.mes summary:hover{color:var(--violeta);}
+.lista.compacta{margin:0 0 18px;border-top:0;}
+.lista.compacta li:last-child{border-bottom:0;}
+.lista.compacta a{padding:14px 4px;gap:4px;}
+@media(min-width:640px){.lista.compacta a{grid-template-columns:9.5rem minmax(0,1fr);gap:32px;padding:16px 10px;}}
+.lista.compacta h3{font-size:16.5px;font-weight:500;line-height:1.35;}
+@media(min-width:640px){.lista.compacta .meta .f{display:inline;margin:0 0 0 8px;}}
 .vacio{margin-top:40px;border:1px solid var(--line);background:var(--card);
   border-radius:18px;padding:30px;text-align:center;color:var(--muted);}
 
@@ -204,7 +244,10 @@ footer{border-top:1px solid var(--line);}
   .cifra{padding:28px 20px;}
   .bloque{padding:64px 0;}
   .hero-in{padding:64px 16px;}
-  .lista a{padding:22px 4px;}
+  .lista a{padding:14px 4px;gap:4px;}
+  .lista.compacta a{padding:8px 4px;gap:2px;}
+  .lista.compacta h3{font-size:15.5px;}
+  .top{padding:16px 16px;}
 }
 .rev{opacity:0;transform:translateY(24px);
   transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
@@ -215,7 +258,7 @@ footer{border-top:1px solid var(--line);}
 <body>
 <header class="top">
   <a class="marca" href="../">Código<span class="grad"> Abierto</span></a>
-  <a class="btn-borde" href="../#ediciones">← Volver al listado</a>
+  <a class="btn-borde" href="../archivo.html">← Todas las ediciones</a>
 </header>
 
 <main>
@@ -423,7 +466,7 @@ results = model.<span class="fn">fit</span>()
       <div class="rev">
         <p class="kicker">Para llevar</p>
         <p class="llevar">La tecnología de agentes ya no es un experimento; el desafío actual es la gobernanza y la integración real con los sistemas existentes. No intentes automatizar todo a la vez: enfócate en los cuellos de botella administrativos que drenan el tiempo de tu equipo y deja que la IA gestione la orquestación.</p>
-        <p style="margin-top:36px"><a class="btn-borde" href="../#ediciones">← Volver al listado</a></p>
+        <p style="margin-top:36px"><a class="btn-borde" href="../archivo.html">← Todas las ediciones</a></p>
       </div>
     </div>
   </section>

@@ -48,6 +48,15 @@ a{color:inherit;}
   padding:9px 18px;font-size:14px;font-weight:500;color:var(--muted);
   text-decoration:none;transition:.25s;}
 .btn-borde:hover{border-color:var(--violeta);color:var(--fg);}
+/* Areas tactiles de al menos 44px */
+.btn-borde{display:inline-flex;align-items:center;min-height:44px;}
+.marca{display:inline-flex;align-items:center;min-height:44px;}
+.nav-top>a:not(.btn-borde){display:inline-flex;align-items:center;min-height:44px;padding:0;}
+.redes a{display:inline-flex;align-items:center;min-height:44px;}
+.leer{display:inline-flex !important;align-items:center;min-height:44px;}
+.nav-top{display:flex;align-items:center;gap:18px;}
+.nav-top>a:not(.btn-borde){font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;padding:10px 0;}
+.nav-top>a:not(.btn-borde):hover{color:var(--fg);}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
@@ -112,10 +121,41 @@ section{scroll-margin-top:24px;}
 .lista a:hover{background:rgba(38,35,56,.5);}
 .meta{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
 .meta .n{color:var(--violeta);}
-@media(min-width:640px){.meta .f{display:block;margin-top:4px;}}
+.meta .f{margin-left:10px;}
+@media(min-width:640px){.meta .f{display:block;margin:4px 0 0;}}
 .lista h3{font-size:20px;font-weight:600;}
 .lista p{font-size:14.5px;color:var(--muted);margin:9px 0 0;}
 .flecha{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;color:var(--azul);}
+/* Movil: resumen a 2 lineas para que cada fila sea corta */
+@media(max-width:639px){
+  .lista h3{font-size:17px;line-height:1.25;}
+  .lista p{font-size:14px;margin-top:6px;}
+  .lista p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+}
+.ver-todas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:28px;}
+.ver-todas p{margin:0;font-size:14px;color:var(--muted);}
+.btn-borde.grande{padding:12px 22px;min-height:44px;color:var(--fg);}
+
+/* Archivo por mes */
+.archivo{margin-top:40px;border-top:1px solid var(--line);}
+.mes{border-bottom:1px solid var(--line);}
+.mes summary{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:56px;padding:14px 4px;cursor:pointer;list-style:none;
+  font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;}
+.mes summary::-webkit-details-marker{display:none;}
+.mes summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-size:18px;
+  color:var(--violeta);}
+.mes[open] summary::after{content:"−";}
+.mes summary .cuenta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  font-weight:400;color:var(--muted);}
+.mes summary:hover{color:var(--violeta);}
+.lista.compacta{margin:0 0 18px;border-top:0;}
+.lista.compacta li:last-child{border-bottom:0;}
+.lista.compacta a{padding:14px 4px;gap:4px;}
+@media(min-width:640px){.lista.compacta a{grid-template-columns:9.5rem minmax(0,1fr);gap:32px;padding:16px 10px;}}
+.lista.compacta h3{font-size:16.5px;font-weight:500;line-height:1.35;}
+@media(min-width:640px){.lista.compacta .meta .f{display:inline;margin:0 0 0 8px;}}
 .vacio{margin-top:40px;border:1px solid var(--line);background:var(--card);
   border-radius:18px;padding:30px;text-align:center;color:var(--muted);}
 
@@ -204,7 +244,10 @@ footer{border-top:1px solid var(--line);}
   .cifra{padding:28px 20px;}
   .bloque{padding:64px 0;}
   .hero-in{padding:64px 16px;}
-  .lista a{padding:22px 4px;}
+  .lista a{padding:14px 4px;gap:4px;}
+  .lista.compacta a{padding:8px 4px;gap:2px;}
+  .lista.compacta h3{font-size:15.5px;}
+  .top{padding:16px 16px;}
 }
 .rev{opacity:0;transform:translateY(24px);
   transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
@@ -215,7 +258,10 @@ footer{border-top:1px solid var(--line);}
 <body>
 <header class="top">
   <a class="marca" href="./">Código<span class="grad"> Abierto</span></a>
-  <a class="btn-borde" href="#suscribirse">Suscribirme</a>
+  <nav class="nav-top" aria-label="Principal">
+    <a href="archivo.html">Archivo</a>
+    <a class="btn-borde" href="#suscribirse">Suscribirme</a>
+  </nav>
 </header>
 
 <main>
@@ -340,7 +386,7 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
     <div class="wrap">
       <div class="rev">
         <h2 class="h2">Ediciones recientes</h2>
-        <p class="sub">Las últimas entregas publicadas cada lunes. El archivo queda disponible siempre.</p>
+        <p class="sub">Las últimas entregas publicadas cada lunes. Las anteriores están en el <a href="archivo.html" style="color:var(--azul)">archivo</a>.</p>
       </div>
       <ul class="lista">
       <li class="rev" style="transition-delay:0ms">
@@ -349,7 +395,6 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
           <div style="min-width:0">
             <h3>La carrera armamentista de la IA llega a la infraestructura crítica</h3>
             <p>La semana ha estado marcada por una creciente preocupación sobre la seguridad y el control de la inteligencia artificial. Mientras OpenAI y Anthropic piden límites a la…</p>
-            <span class="flecha">Leer edición →</span>
           </div>
         </a>
       </li>
@@ -359,7 +404,6 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
           <div style="min-width:0">
             <h3>El regreso de Jensen Huang: una lección de resiliencia y poder político</h3>
             <p>En un giro digno de un thriller corporativo, Jensen Huang ha sido restituido como CEO de Nvidia apenas 11 días después de su renuncia forzada por un escándalo de…</p>
-            <span class="flecha">Leer edición →</span>
           </div>
         </a>
       </li>
@@ -369,7 +413,6 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
           <div style="min-width:0">
             <h3>La era de los agentes autónomos: entre la innovación y el riesgo legal</h3>
             <p>La semana ha estado marcada por la creciente preocupación regulatoria ante el comportamiento de los agentes de IA. California ha demandado a OpenAI tras incidentes donde…</p>
-            <span class="flecha">Leer edición →</span>
           </div>
         </a>
       </li>
@@ -379,120 +422,13 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
           <div style="min-width:0">
             <h3>El efecto dominó de Nvidia: Riesgo geopolítico y corporativo</h3>
             <p>Nvidia enfrenta una crisis de confianza tras la apertura de una investigación sobre la relación de su CEO, Jensen Huang, con una presunta espía china. Esta situación no…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:280ms">
-        <a href="ediciones/011.html">
-          <div class="meta"><span class="n">#011</span><span class="f">2 de noviembre, 2026</span></div>
-          <div style="min-width:0">
-            <h3>El laberinto de la IA: ¿Productividad o espejismo?</h3>
-            <p>Mientras el despliegue de agentes de IA se acelera, los datos de Gartner revelan una realidad incómoda: solo el 3% de las organizaciones están logrando objetivos reales…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:350ms">
-        <a href="ediciones/010.html">
-          <div class="meta"><span class="n">#010</span><span class="f">12 de octubre, 2026</span></div>
-          <div style="min-width:0">
-            <h3>Meta entra en la liga de los &#x27;frontier models&#x27; con Muse Wonder</h3>
-            <p>Meta ha lanzado Muse Wonder y Muse Wonder Full, sus modelos de IA más potentes hasta la fecha, diseñados para cerrar la brecha técnica con competidores como Claude y…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/009.html">
-          <div class="meta"><span class="n">#009</span><span class="f">28 de septiembre, 2026</span></div>
-          <div style="min-width:0">
-            <h3>La era de los agentes autónomos: entre la innovación y el caos</h3>
-            <p>La industria tecnológica está en plena transición hacia los agentes autónomos, con Meta lanzando su plataforma empresarial y Shopify integrando agentes en sus procesos…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/008.html">
-          <div class="meta"><span class="n">#008</span><span class="f">21 de septiembre, 2026</span></div>
-          <div style="min-width:0">
-            <h3>El fin de la contabilidad manual y el despertar de los agentes autónomos</h3>
-            <p>Esta semana marca un punto de inflexión en la automatización operativa. El lanzamiento de Tabby, una herramienta diseñada para hacer obsoleta la contabilidad manual…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/007.html">
-          <div class="meta"><span class="n">#007</span><span class="f">14 de septiembre, 2026</span></div>
-          <div style="min-width:0">
-            <h3>La nueva era de Siri: ¿Apple finalmente domina la IA?</h3>
-            <p>Apple ha lanzado oficialmente iOS 27 y macOS 27, marcando un antes y un después para Siri. La integración de &#x27;Siri AI&#x27; promete una experiencia de usuario más coherente y…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/006.html">
-          <div class="meta"><span class="n">#006</span><span class="f">7 de septiembre, 2026</span></div>
-          <div style="min-width:0">
-            <h3>NVIDIA adquiere Hugging Face: el nuevo mapa de la IA abierta</h3>
-            <p>NVIDIA ha confirmado la adquisición de Hugging Face por 13.000 millones de dólares, una cifra astronómica que consolida al fabricante de chips como el dueño de facto del…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/005.html">
-          <div class="meta"><span class="n">#005</span><span class="f">31 de agosto, 2026</span></div>
-          <div style="min-width:0">
-            <h3>El fin de una era en Apple: Tim Cook cede el mando</h3>
-            <p>Tras 15 años transformando a Apple en una potencia global, Tim Cook ha dejado oficialmente el cargo de CEO. John Ternus, veterano en hardware y construcción de producto,…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/004.html">
-          <div class="meta"><span class="n">#004</span><span class="f">24 de agosto, 2026</span></div>
-          <div style="min-width:0">
-            <h3>Sam Altman admite que la IA no está transformando la economía tan rápido como esperaba</h3>
-            <p>El CEO de OpenAI ha reconocido recientemente que subestimó la inercia del sistema económico global. A pesar del hype y la capacidad técnica de modelos como GPT-4, la…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/003.html">
-          <div class="meta"><span class="n">#003</span><span class="f">17 de agosto, 2026</span></div>
-          <div style="min-width:0">
-            <h3>Stripe apuesta 7.000 millones a la fragmentación de la IA</h3>
-            <p>Stripe ha acordado la adquisición de OpenRouter por más de 7.000 millones de dólares, una cifra que pulveriza su valoración previa de 1.300 millones. La tesis detrás del…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/002.html">
-          <div class="meta"><span class="n">#002</span><span class="f">10 de agosto, 2026</span></div>
-          <div style="min-width:0">
-            <h3>El fin de la supervisión: Anthropic acelera el paso</h3>
-            <p>Anthropic ha decidido activar el &#x27;modo automático&#x27; de Claude Code por defecto, reduciendo drásticamente la intervención humana en el desarrollo de software. Esta medida…</p>
-            <span class="flecha">Leer edición →</span>
-          </div>
-        </a>
-      </li>
-      <li class="rev" style="transition-delay:420ms">
-        <a href="ediciones/001.html">
-          <div class="meta"><span class="n">#001</span><span class="f">9 de agosto, 2026</span></div>
-          <div style="min-width:0">
-            <h3>México, el epicentro de la manufactura global de IA</h3>
-            <p>Mientras la guerra tecnológica mundial se intensifica, México ha emergido como el segundo mayor hub de fabricación para Inteligencia Artificial, solo por detrás de…</p>
-            <span class="flecha">Leer edición →</span>
           </div>
         </a>
       </li></ul>
+      <div class="ver-todas rev">
+        <p>Mostrando las 4 más recientes de 15 ediciones.</p>
+        <a class="btn-borde grande" href="archivo.html">Ver todas las ediciones (15) →</a>
+      </div>
     </div>
   </section>
 
