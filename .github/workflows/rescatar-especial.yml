@@ -1,0 +1,46 @@
+name: Rescatar edición especial (temporal)
+on:
+  push:
+    branches: [chore/rescatar-especial]
+permissions:
+  contents: read
+jobs:
+  rescatar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests feedparser
+      - name: Textos completos para la página web de la edición especial
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, re, generar
+          enviados = [
+            "https://www.xataka.com/opinion/openai-tiene-mala-pinta",
+            "https://www.analyticsvidhya.com/blog/2026/12/open-weight-llm-architectures/",
+            "https://www.kdnuggets.com/10-github-repositories-to-master-sql-for-data-science",
+            "https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/",
+            "https://blog.n8n.io/how-we-sped-up-product-research-4x-with-our-own-n8n-agent/",
+            "https://zapier.com/blog/proof-next-gen-zaps",
+            "https://www.marketingdirecto.com/anunciantes-general/publicaciones/creativos-ya-trabaja-con-ia-pero-teme-perder-creatividad",
+            "https://www.marketingdirecto.com/digital-general/digital/inteligencia-artificial-compras-navidenas-marcas",
+          ]
+          norm = lambda u: (u or "").split("?")[0].rstrip("/")
+          todas = generar.recolectar_noticias()
+          elegidas = [n for n in todas if norm(n["enlace"]) in {norm(u) for u in enviados}]
+          portada = [n for n in todas if re.search(r"cript|encript|crypt|Anthropic", n["titulo"] + " " + n["resumen"], re.I)]
+          print("ENCONTRADAS", len(elegidas), "de", len(enviados))
+          for n in portada: print("PORTADA?", n["fuente"], "|", n["titulo"], "|", n["enlace"])
+          vistos, lista = set(), []
+          for n in portada + elegidas:
+              if n["enlace"] not in vistos:
+                  vistos.add(n["enlace"]); lista.append(n)
+          c = generar.validar_enlaces(generar.generar_contenido(lista), lista)
+          print("===JSON-INICIO===")
+          print(json.dumps({"noticias": lista, "contenido": c}, ensure_ascii=False))
+          print("===JSON-FIN===")
+          PY
