@@ -2,7 +2,10 @@ name: Código Abierto Semanal
 
 on:
   schedule:
-    # Lunes 12:30 UTC = 7:30 AM hora de Lima (UTC-5). GitHub suele arrancarlo con horas de retraso.
+    # Domingo 17:00 UTC = 12:00 de Lima: se arma la edición del lunes y Buttondown la
+    # programa para el lunes a las 7:00 (hora fija, aunque GitHub arranque tarde).
+    - cron: "0 17 * * 0"
+    # Respaldo: lunes 12:30 UTC = 7:30 de Lima, por si el domingo falló (se envía al publicar).
     - cron: "30 12 * * 1"
     # Reintento del martes (BUG-2): solo publica si la semana aún no tiene edición.
     - cron: "30 12 * * 2"
