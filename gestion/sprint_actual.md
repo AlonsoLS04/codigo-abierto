@@ -72,6 +72,8 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 - **2026-12-06 · Pedido del PO (dentro de HU-5.4, sin cambio de puntos):** el correo llega **siempre el lunes a las
   7:00 (Lima)**. La edición se arma el domingo a las 12:00 y Buttondown la programa para el lunes a las 7:00; el cron
   del lunes queda como respaldo. El envío automático está activo (`BUTTONDOWN_MODO=enviar`, creada por el PO).
+- **2026-12-06 · Cambio de alcance aprobado por el PO (ajustes de portada, HU-6.2, PR #54, 1 pt):** "Últimas ediciones",
+  número visible "Edición #15", sin rótulo "Newsletter semanal", logo con "Abierto" en lila y favicon "CA_".
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |
