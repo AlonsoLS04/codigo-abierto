@@ -1064,7 +1064,7 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
     if len(indice) > limite:
         pie = f"""
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver los {len(indice)} lunes</a>
+        <a class="btn-borde grande" href="archivo.html">Ver los {sum(1 for e in indice if not e.get("especial"))} lunes</a>
       </div>"""
     return f'<ol class="lunes">{filas}</ol>{pie}'
 
