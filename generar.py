@@ -345,6 +345,13 @@ def num(numero):
     except (TypeError, ValueError):
         return str(numero)
 
+HORA_ENVIO = datetime.time(7, 0)   # el correo llega los lunes a esta hora de Lima (pedido del PO)
+
+def fecha_de_edicion(hoy):
+    """La edición siempre lleva la fecha del lunes. Si se genera el domingo (cron de la
+    víspera), es la edición del lunes siguiente."""
+    return hoy + datetime.timedelta(days=1) if hoy.weekday() == 6 else hoy
+
 def siguiente_numero(indice):
     if not indice:
         return 1
@@ -1589,7 +1596,7 @@ def _fijar_color_enlaces(html_correo):
         lambda m: f'{m.group(1)}<span style="color:{m.group(2)}">{m.group(3)}</span></a>',
         html_correo, flags=re.S)
 
-def enviar_correo(hoy=None):
+def enviar_correo(hoy=None, ahora=None):
     """HU-5.4 y HU-5.6: manda la última edición a Buttondown.
     - Sin el secreto BUTTONDOWN_API_KEY no hace nada (el workflow sigue en verde).
     - Por defecto la deja como BORRADOR en Buttondown (modo prueba). Solo envía a todos los
@@ -1607,7 +1614,8 @@ def enviar_correo(hoy=None):
     if e.get("correo"):
         print(f"La edición {e['numero']} ya se mandó a Buttondown ({e['correo']}): no se repite.")
         return None
-    hoy = hoy or datetime.datetime.now(ZoneInfo("America/Lima")).date()
+    ahora = ahora or datetime.datetime.now(ZoneInfo("America/Lima"))
+    hoy = hoy or ahora.date()
     try:
         antiguedad = (hoy - datetime.date.fromisoformat(e["fecha"])).days
     except ValueError:
@@ -1626,14 +1634,23 @@ def enviar_correo(hoy=None):
         "body": "<!-- buttondown-editor-mode: fancy -->\n" + render_correo(c, e["numero"], e["fecha"]),
         "status": "about_to_send" if enviar else "draft",
     }
+    # Hora fija: si aún no son las 7:00 del lunes de la edición, Buttondown la programa para esa hora.
+    llegada = datetime.datetime.combine(datetime.date.fromisoformat(e["fecha"]), HORA_ENVIO,
+                                        tzinfo=ZoneInfo("America/Lima"))
+    programada = enviar and llegada > ahora + datetime.timedelta(minutes=5)
+    if programada:
+        datos["status"] = "scheduled"
+        datos["publish_date"] = llegada.astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
     r = requests.post(API_BUTTONDOWN, json=datos, headers=cabeceras, timeout=30)
     if r.status_code >= 300:
         # Nunca se imprime la clave: solo el código y el inicio de la respuesta.
         raise SystemExit(f"Buttondown respondió {r.status_code}: {r.text[:300]}")
-    e["correo"] = "enviado" if enviar else "borrador"
+    e["correo"] = ("programado" if programada else "enviado") if enviar else "borrador"
     ARCHIVO_INDEX.write_text(json.dumps(indice, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Edición {e['numero']} " + ("enviada a los suscriptores." if enviar
-          else "guardada como borrador en Buttondown (modo prueba)."))
+    print(f"Edición {e['numero']} " + (
+        f"programada para el {llegada:%Y-%m-%d %H:%M} (Lima)." if programada
+        else "enviada a los suscriptores." if enviar
+        else "guardada como borrador en Buttondown (modo prueba)."))
     return e["correo"]
 
 def enviar_especial(hoy=None):
@@ -1669,8 +1686,9 @@ def main():
     DIR_EDICIONES.mkdir(parents=True, exist_ok=True)
 
     forzar = os.environ.get("FORZAR", "").strip().lower() in ("1", "true", "si", "sí")
-    if semana_ya_publicada(cargar_indice(), ahora.date()) and not forzar:
-        print(f"La semana del {ahora.date().isoformat()} ya tiene edición: no se genera otra. "
+    fecha_ed = fecha_de_edicion(ahora.date())
+    if semana_ya_publicada(cargar_indice(), fecha_ed) and not forzar:
+        print(f"La semana del {fecha_ed.isoformat()} ya tiene edición: no se genera otra. "
               "(Para forzarla: Run workflow con 'forzar' marcado.)")
         return
 
@@ -1684,7 +1702,7 @@ def main():
     # --- Numeración e historial ---
     indice = cargar_indice()
     numero_str = f"{siguiente_numero(indice):03d}"
-    fecha_iso = ahora.strftime("%Y-%m-%d")
+    fecha_iso = fecha_ed.isoformat()
 
     tip = contenido.get("tip_analista", {}) or {}
     indice_actualizado = [{
