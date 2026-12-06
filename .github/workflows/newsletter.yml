@@ -2,12 +2,20 @@ name: Código Abierto Semanal
 
 on:
   schedule:
-    # Lunes 12:30 UTC = 7:30 AM hora de Lima (UTC-5)
+    # Lunes 12:30 UTC = 7:30 AM hora de Lima (UTC-5). GitHub suele arrancarlo con horas de retraso.
     - cron: "30 12 * * 1"
-  workflow_dispatch: {}   # tu "botón de actualizar": Actions -> Run workflow
+    # Reintento del martes (BUG-2): solo publica si la semana aún no tiene edición.
+    - cron: "30 12 * * 2"
+  workflow_dispatch:      # tu "botón de actualizar": Actions -> Run workflow
+    inputs:
+      forzar:
+        description: "Publicar aunque esta semana ya tenga edición"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   actualizar-pagina:
@@ -22,11 +30,14 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependencias
-        run: pip install requests feedparser
+        run: pip install -r requirements.txt
 
       - name: Generar edición de la semana
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Opcional: variable de Actions con los modelos en orden, separados por comas.
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FORZAR: ${{ inputs.forzar && '1' || '' }}
         run: python generar.py
 
       - name: Publicar (la web se actualiza sola)
@@ -36,3 +47,21 @@ jobs:
           git add docs/
           git commit -m "Edición del $(date +'%Y-%m-%d')" || echo "Sin cambios"
           git push
+
+      - name: Avisar si la edición no se publicó
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          FECHA=$(TZ=America/Lima date +'%Y-%m-%d')
+          {
+            echo "El workflow semanal falló y la edición no se publicó."
+            echo
+            echo "- Ejecución: $URL_RUN"
+            echo "- Evento: ${{ github.event_name }}"
+            echo
+            echo "Si fue el lunes, el reintento del martes lo vuelve a intentar solo."
+            echo "Para lanzarlo ya: Actions → Código Abierto Semanal → Run workflow."
+          } > aviso.md
+          gh issue create --title "Edición no publicada $FECHA" --body-file aviso.md --label bug
