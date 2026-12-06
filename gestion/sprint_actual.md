@@ -3,7 +3,7 @@
 - **Objetivo del sprint:** que Código Abierto se gestione con el kit ágil de Vuelto, que no se pierda ninguna edición
   semanal aunque Gemini falle un rato, y que la portada se lea cómoda en el celular.
 - **Fechas:** 2026-12-07 → **2026-12-20** · **Versión objetivo:** v1.1.0
-- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 22 puntos (10 de operación y proceso + 12 de la auditoría UX/UI)
+- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 32 puntos (22 al planificar + 10 por cambios de alcance aprobados por el PO el 2026-12-06)
 - **Milestone:** [Sprint 1](https://github.com/AlonsoLS04/codigo-abierto/milestone/1)
 
 ## Regla del sprint
@@ -13,16 +13,24 @@
 ## Historias comprometidas
 | ID | Historia | Puntos | Estado |
 |----|----------|--------|--------|
-| HU-0.1 ([#1](https://github.com/AlonsoLS04/codigo-abierto/issues/1)) | Kit ágil de Vuelto en el repo | 2 | 🔄 En curso |
-| BUG-2 ([#2](https://github.com/AlonsoLS04/codigo-abierto/issues/2)) | Faltan ediciones cuando Gemini está saturado | 3 | ⏳ Pendiente |
-| DT-3 ([#3](https://github.com/AlonsoLS04/codigo-abierto/issues/3)) | 429 de cuota: saltar de inmediato al respaldo | 2 | ⏳ Pendiente |
-| DT-4 ([#4](https://github.com/AlonsoLS04/codigo-abierto/issues/4)) | Tests de `generar.py` y CI | 2 | ⏳ Pendiente |
-| DT-5 ([#5](https://github.com/AlonsoLS04/codigo-abierto/issues/5)) | README al día | 1 | 🔄 En curso |
+| HU-0.1 ([#1](https://github.com/AlonsoLS04/codigo-abierto/issues/1)) | Kit ágil de Vuelto en el repo | 2 | ✅ Hecha (PR #6; falta el tablero, T3) |
+| BUG-2 ([#2](https://github.com/AlonsoLS04/codigo-abierto/issues/2)) | Faltan ediciones cuando Gemini está saturado | 3 | 🔄 En `main` (PR #9); se valida con la edición del lunes 7 |
+| DT-3 ([#3](https://github.com/AlonsoLS04/codigo-abierto/issues/3)) | 429 de cuota: saltar de inmediato al respaldo | 2 | 🔄 En `main` (PR #9); se valida con la edición del lunes 7 |
+| DT-4 ([#4](https://github.com/AlonsoLS04/codigo-abierto/issues/4)) | Tests de `generar.py` y CI | 2 | ✅ Hecha (PR #7, CI en verde en `main`) |
+| DT-5 ([#5](https://github.com/AlonsoLS04/codigo-abierto/issues/5)) | README al día | 1 | ✅ Hecha (PR #6) |
 | HU-1.1 ([#10](https://github.com/AlonsoLS04/codigo-abierto/issues/10)) | Solo las últimas ediciones en la portada | 3 | 🔄 PR #8 |
 | HU-1.2 ([#11](https://github.com/AlonsoLS04/codigo-abierto/issues/11)) | Archivo agrupado por mes | 5 | 🔄 PR #8 |
 | HU-2.1 ([#12](https://github.com/AlonsoLS04/codigo-abierto/issues/12)) | Listado compacto en móvil | 2 | 🔄 PR #8 |
 | HU-2.3 ([#13](https://github.com/AlonsoLS04/codigo-abierto/issues/13)) | Verificación responsive en 3 anchos | 2 | 🔄 PR #8 |
-| | **Total** | **22** | |
+| HU-6.1 ([#28](https://github.com/AlonsoLS04/codigo-abierto/issues/28)) | Estilo actual sin rasgos genéricos y CSS compartido | 5 | 🔄 PR #27 (apilado sobre #8) |
+| DT-7 ([#29](https://github.com/AlonsoLS04/codigo-abierto/issues/29)) | Skills de UX/UI instaladas en el repo | 1 | 🔄 PR #25 |
+| DT-8 ([#30](https://github.com/AlonsoLS04/codigo-abierto/issues/30)) | El tablero de GitHub Projects se ordena solo | 2 | ✅ Hecha (PR #31; primera ordenada en verde el 2026-12-06) |
+| DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas | 2 | 🔄 PR en curso |
+| HU-5.2 | Formulario de suscripción conectado a Buttondown, con casilla de consentimiento | 2 | 🔄 Rama `feature/HU-5.1-suscripcion-buttondown` |
+| HU-5.4 | Enviar cada edición por correo automáticamente | 5 | 🔄 Misma rama |
+| HU-5.5 | Plantilla de correo compacta, legible en Gmail y Outlook | 3 | 🔄 Misma rama |
+| HU-5.6 | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | 🔄 Misma rama |
+| | **Total** | **44** | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -31,12 +39,12 @@ Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3
 |----|-------|----|--------|-------|
 | T1 | `CLAUDE.md`, backlog, DoD, sprint actual, ADR-001 y `CHANGELOG.md` en `gestion/` | HU-0.1 | ✅ | PR de la rama `feature/HU-0.1-kit-agil` |
 | T2 | Etiquetas, milestone "Sprint 1" e issues #1 a #5 en GitHub | HU-0.1 | ✅ | Hecho el 2026-12-06 |
-| T3 | Tablero de GitHub Projects (Backlog, Todo, In Progress, Done) con los issues | HU-0.1 | ⏳ | Lo crea el PO: la API disponible no permite crear tableros |
+| T3 | Tablero de GitHub Projects (Backlog, Todo, In Progress, Done) con los issues | HU-0.1 | ✅ | El PO creó el tablero (projects/4); lo ordena el workflow de DT-8 |
 | T4 | README al día | DT-5 | ✅ | Mismo PR que T1 |
-| T5 | `requirements*.txt`, tests con pytest y workflow de CI | DT-4 | 🔄 | PR #7 |
-| T6 | Reintentos de Gemini: 503 con espera larga, 404 se salta, 429 salta de inmediato, `GEMINI_MODEL`, JSON con 8192 tokens | BUG-2, DT-3 | 🔄 | PR #9 |
+| T5 | `requirements*.txt`, tests con pytest y workflow de CI | DT-4 | ✅ | PR #7 en `main` |
+| T6 | Reintentos de Gemini: 503 con espera larga, 404 se salta, 429 salta de inmediato, `GEMINI_MODEL`, JSON con 8192 tokens | BUG-2, DT-3 | ✅ | PR #9 en `main` |
 | T8 | Portada corta, archivo por mes, listado compacto y capturas en 3 anchos | HU-1.1, 1.2, 2.1, 2.3 | 🔄 | PR #8 (hilo de auditoría UX/UI) |
-| T7 | Segundo cron el martes que solo publica si la semana no tiene edición, e issue automático si falla | BUG-2 | 🔄 | PR #9 |
+| T7 | Segundo cron el martes que solo publica si la semana no tiene edición, e issue automático si falla | BUG-2 | ✅ | PR #9 en `main`. Validar en Actions el lunes 7 (y que el martes 8 termine sin publicar) |
 
 Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 
@@ -47,13 +55,27 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 - **2026-12-06 · Descubierto en el diagnóstico (entra en BUG-2, sin cambio de puntos):** en la edición del 1 de diciembre
   `gemini-3.5-flash` devolvió tres veces un JSON cortado o inválido (tope de 4000 tokens) y salió con el respaldo.
   Se pide JSON con 8192 tokens. Además, el feed de VentureBeat (automatización) vino vacío: se vigila al cerrar.
-- **2026-12-06 · Tablero:** la API disponible para Claude no puede crear tableros de GitHub Projects; lo crea el PO
-  copiando el de Vuelto y activando *Auto-add* para este repo (T3).
+- **2026-12-06 · Tablero:** la API disponible para Claude no llega a GitHub Projects. Decisión del PO: un workflow
+  (`tablero.yml`, DT-8) lo ordena en cada cambio con el secreto `PROJECT_TOKEN` (token classic **solo con `project`**
+  desde DT-9; creado por el PO). Cerrado → Done, con PR abierto → In Progress, sprint actual → Todo, resto → Backlog.
+  El token vence según lo que eligió el PO: al renovarlo, se actualiza el secreto.
+- **2026-12-06 · Cambio de alcance aprobado por el PO:** entran HU-6.1 (#28, 5 pts), DT-7 (#29, 1 pt) y DT-8 (#30, 2 pts).
+  El sprint pasa de 22 a **30 puntos**.
+- **2026-12-06 · Cambio de alcance aprobado por el PO (urgente, de la auditoría de seguridad):** DT-9 (#34, 2 pts) entra
+  al sprint: el token tenía `repo` (control de todos los repos del PO). Pasa a solo `project` y el workflow solo corre el
+  script de `main`. El sprint queda en **32 puntos**.
+- **2026-12-06 · Cambio de alcance aprobado por el PO (épica 5, suscripción por correo):** el PO pidió la landing con
+  suscripción y el envío de cada edición, eligió la maqueta "Línea de lunes" y creó su cuenta de Buttondown (HU-5.1,
+  hecha por él). Entran HU-5.2 (2), HU-5.4 (5), HU-5.5 (3) y HU-5.6 (2): el sprint pasa a **44 puntos**. La clave
+  vive solo en el secreto `BUTTONDOWN_API_KEY`; los correos de los suscriptores quedan en Buttondown, nunca en el repo.
+  Se enlaza con HU-7.3 (#40: consentimiento, double opt-in y clave solo como secreto).
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |
 |-------|-------|-----------|----------|
 | 2026-12-06 | Revisión del proyecto, diagnóstico de Actions y backlog aprobado por el PO. Issues #1 a #5 y #10 a #24, milestone "Sprint 1". PR #6 (kit), #7 (tests y CI), #8 (UX/UI) y #9 (Gemini) abiertos | Merge de los PR con OK del PO | El PO crea el tablero de GitHub Projects (T3) |
+| 2026-12-06 | Merge de PR #6, #7 y #9 con OK del PO; CI en verde en `main`; issues #1 a #5 cerrados | Validar BUG-2 y DT-3 con la edición del lunes 7 en Actions; rebase y revisión del PR #8 | Tablero (T3) |
+| 2026-12-06 | Tablero creado por el PO y ordenado por el workflow de DT-8 (PR #31); PR #26 en `main`. Cambio de alcance: HU-6.1, DT-7 y DT-8 entran al sprint (30 pts) | Validar la edición del lunes 7; PR #8, #27 y #25 | — |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
