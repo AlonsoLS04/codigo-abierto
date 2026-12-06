@@ -30,9 +30,9 @@
 | HU-5.4 ([#56](https://github.com/AlonsoLS04/codigo-abierto/issues/56)) | Enviar cada edición por correo automáticamente | 5 | 🧪 En `main` (PR #50 y #53); falta validar el envío del lunes 7 a las 7:00 |
 | HU-5.5 ([#57](https://github.com/AlonsoLS04/codigo-abierto/issues/57)) | Plantilla de correo compacta, legible en Gmail y Outlook | 3 | ✅ Hecha (PR #50 y #52; el PO recibió la edición especial) |
 | HU-5.6 ([#58](https://github.com/AlonsoLS04/codigo-abierto/issues/58)) | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | ✅ Hecha (PR #50) |
-| HU-6.2 ([#59](https://github.com/AlonsoLS04/codigo-abierto/issues/59)) | Portada con «Últimas ediciones» y número #15 | 1 | 🔄 PR #54 |
+| HU-6.2 ([#59](https://github.com/AlonsoLS04/codigo-abierto/issues/59)) | Portada con «Últimas ediciones» y número #15 | 1 | ✅ Hecha (PR #54) |
 | HU-4.2 ([#21](https://github.com/AlonsoLS04/codigo-abierto/issues/21)) | Redes sociales reales o fuera (solo LinkedIn y GitHub) | 1 | ✅ Hecha (PR #61) |
-| | **Total** | **46** · hechos 35 · por validar 10 · en curso 1 | |
+| | **Total** | **46** · hechos 36 · por validar 10 | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -49,7 +49,7 @@ Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3
 | T7 | Segundo cron el martes que solo publica si la semana no tiene edición, e issue automático si falla | BUG-2 | ✅ | PR #9 en `main`. Validar en Actions el lunes 7 (y que el martes 8 termine sin publicar) |
 
 | T9 | Validar en Actions la edición del lunes 7 (Gemini, reintento del martes) y el envío de Buttondown a las 7:00 | BUG-2, DT-3, HU-5.4 | ⏳ | Martes 8, 9:00 |
-| T10 | Merge del PR #54 con OK del PO | HU-6.2 | ⏳ | |
+| T10 | Merge del PR #54 con OK del PO | HU-6.2 | ✅ | En `main` |
 | T11 | Cierre del sprint: revisión, retro, CHANGELOG v1.1.0, `sprints/sprint-01.md`, cerrar milestone | Todas | ⏳ | Tras T9 |
 
 Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ Hecha · ⛔ Bloqueada
@@ -97,7 +97,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 | 2026-12-06 | Tablero creado por el PO y ordenado por el workflow de DT-8 (PR #31); PR #26 en `main`. Cambio de alcance: HU-6.1, DT-7 y DT-8 entran al sprint (30 pts) | Validar la edición del lunes 7; PR #8, #27 y #25 | — |
 
 | 2026-12-06 | PR #8, #27, #25, #44, #45, #50, #52 y #53 en `main`. DT-9 hecha y token viejo borrado. Suscripción activa con Buttondown; el PO recibió la edición especial. Issues #55 a #59 para la épica 5 y HU-6.2. Épica 8 (LATAM) aprobada para el Sprint 2 | T9 (validar el lunes), T10 (PR #54) | — |
-| 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`) y PR #61 (HU-4.2: LinkedIn y GitHub) en `main` con OK del PO; #21 cerrado | T9, T10 | — |
+| 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`) , PR #61 (HU-4.2: LinkedIn y GitHub) y PR #54 (HU-6.2) en `main` con OK del PO; #21 cerrado | T9 (martes 8) y T11 (cierre) | — |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
