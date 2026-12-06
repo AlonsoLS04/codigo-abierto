@@ -73,9 +73,16 @@ FEEDS_AUTOMATIZACION = [
 MAX_ITEMS_AUTOMATIZACION = 12
 
 MAX_ITEMS_POR_FEED = 8
-MODELOS = ["gemini-3.5-flash", "gemini-3-flash", "gemini-3.1-flash-lite"]
-REINTENTOS = 3
-ESPERA_SEG = 30
+# Modelos de Gemini en orden; el resto son respaldo. Se pueden cambiar sin tocar
+# el código con la variable GEMINI_MODEL (lista separada por comas, como en el
+# bot de Vuelto). "gemini-3-flash" salió de la lista: Gemini responde 404 (BUG-2).
+MODELOS_POR_DEFECTO = "gemini-3.5-flash,gemini-3.1-flash-lite"
+# Esperas ante Gemini saturado (503, 500, timeout). Antes eran 5 s y el script se
+# rendía en menos de un minuto (ediciones perdidas del 5, 19 y 26 de oct, BUG-2).
+ESPERAS_SEG = [30, 60, 120]
+REINTENTOS = len(ESPERAS_SEG) + 1
+ESPERA_JSON_SEG = 5        # respuesta con JSON inválido: reintento corto
+MAX_TOKENS_SALIDA = 8192   # con 4000 la respuesta llegaba cortada (JSON inválido)
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -179,7 +186,33 @@ de las noticias dadas. No inventes noticias que no estén en la lista.
 NOTICIAS DE LA SEMANA:
 """
 
+def modelos_configurados():
+    """Lista de modelos desde GEMINI_MODEL (separados por comas) o la de defecto."""
+    crudo = os.environ.get("GEMINI_MODEL", "").strip() or MODELOS_POR_DEFECTO
+    modelos = [m.strip() for m in crudo.split(",") if m.strip()]
+    return modelos or [m.strip() for m in MODELOS_POR_DEFECTO.split(",")]
+
+# Códigos que indican saturación pasajera de Gemini: se reintenta con espera.
+TRANSITORIOS = {500, 502, 503, 504}
+
+def _texto_de_respuesta(datos):
+    """Extrae el texto del primer candidato y su finishReason."""
+    cand = (datos.get("candidates") or [{}])[0]
+    partes = (cand.get("content") or {}).get("parts") or [{}]
+    texto = "".join(p.get("text", "") for p in partes)
+    return texto, cand.get("finishReason", "")
+
 def generar_contenido(noticias):
+    """Pide la edición a Gemini, probando los modelos en orden.
+
+    - 503/500/502/504 o timeout: Gemini saturado. Reintenta el mismo modelo con
+      esperas crecientes (ESPERAS_SEG).
+    - 429: cuota agotada. Salta de inmediato al siguiente modelo, que tiene su
+      propia cuota (DT-3, igual que DT-20 de Vuelto).
+    - 404: el modelo ya no existe. Se salta sin reintentar (BUG-2).
+    - Otro 4xx: error de configuración (clave, petición). Se salta el modelo.
+    - JSON inválido o cortado: reintento corto con el mismo modelo.
+    """
     api_key = os.environ["GEMINI_API_KEY"]
     # El marcador [AUTO] señala noticias de fuentes de automatización, para que
     # el modelo sepa dónde buscar casos de la sección "automatizacion".
@@ -190,32 +223,68 @@ def generar_contenido(noticias):
     )
     payload = {
         "contents": [{"parts": [{"text": PROMPT + cuerpo_noticias}]}],
-        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 4000},
+        "generationConfig": {
+            "temperature": 0.7,
+            "maxOutputTokens": MAX_TOKENS_SALIDA,
+            "responseMimeType": "application/json",
+        },
     }
+    modelos = modelos_configurados()
+    print(f"Modelos de Gemini: {' → '.join(modelos)}")
     ultimo_error = None
-    for modelo in MODELOS:
+    for modelo in modelos:
         url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
                f"{modelo}:generateContent?key={api_key}")
         for intento in range(1, REINTENTOS + 1):
+            ultimo = intento == REINTENTOS
+            espera = ESPERAS_SEG[min(intento, len(ESPERAS_SEG)) - 1]
+            print(f"Intentando con {modelo} (intento {intento}/{REINTENTOS})...")
             try:
-                print(f"Intentando con {modelo} (intento {intento}/{REINTENTOS})...")
                 r = requests.post(url, json=payload, timeout=120)
-                if r.status_code == 429:
-                    print(f"  -> 429 (limite de cuota). Esperando {ESPERA_SEG}s...")
-                    time.sleep(ESPERA_SEG)
-                    continue
-                r.raise_for_status()
-                texto = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                texto = re.sub(r"^```(json)?|```$", "", texto.strip(),
-                               flags=re.MULTILINE).strip()
-                print(f"  -> OK con {modelo}")
-                return json.loads(texto)
-            except Exception as ex:
-                ultimo_error = ex
-                print(f"  -> fallo: {ex}")
-                time.sleep(5)
-        print(f"{modelo} agotado, probando siguiente modelo...")
-    raise SystemExit(f"Ningun modelo de Gemini respondio. Ultimo error: {ultimo_error}")
+            except (requests.Timeout, requests.ConnectionError) as ex:
+                ultimo_error = f"{modelo}: red o timeout ({type(ex).__name__})"
+                print(f"  -> {ultimo_error}")
+                if not ultimo:
+                    print(f"     Esperando {espera}s...")
+                    time.sleep(espera)
+                continue
+
+            codigo = r.status_code
+            if codigo == 429:
+                ultimo_error = f"{modelo}: 429 cuota agotada"
+                print(f"  -> {ultimo_error}. Salto de inmediato al siguiente modelo.")
+                break
+            if codigo == 404:
+                ultimo_error = f"{modelo}: 404 el modelo no existe"
+                print(f"  -> {ultimo_error}. [aviso] Quítalo de GEMINI_MODEL / MODELOS_POR_DEFECTO.")
+                break
+            if codigo in TRANSITORIOS:
+                ultimo_error = f"{modelo}: {codigo} Gemini saturado"
+                print(f"  -> {ultimo_error}")
+                if not ultimo:
+                    print(f"     Esperando {espera}s...")
+                    time.sleep(espera)
+                continue
+            if codigo >= 400:
+                ultimo_error = f"{modelo}: {codigo} error de configuración o de petición"
+                print(f"  -> {ultimo_error}. Salto al siguiente modelo.")
+                break
+
+            texto, motivo = _texto_de_respuesta(r.json())
+            texto = re.sub(r"^```(json)?|```$", "", texto.strip(),
+                           flags=re.MULTILINE).strip()
+            try:
+                contenido = json.loads(texto)
+            except ValueError as ex:
+                ultimo_error = f"{modelo}: JSON inválido ({ex}; finishReason={motivo or '?'})"
+                print(f"  -> {ultimo_error}")
+                if not ultimo:
+                    time.sleep(ESPERA_JSON_SEG)
+                continue
+            print(f"  -> OK con {modelo}")
+            return contenido
+        print(f"{modelo} sin respuesta útil, probando siguiente modelo...")
+    raise SystemExit(f"Ningún modelo de Gemini respondió. Último error: {ultimo_error}")
 
 # ------------------------------------------------------------- 3. UTILES ----
 
@@ -247,6 +316,20 @@ def cargar_indice():
         except json.JSONDecodeError:
             print("[aviso] index.json ilegible; se reinicia el historial.")
     return []
+
+def semana_ya_publicada(indice, hoy):
+    """True si el historial ya tiene una edición en la misma semana ISO que hoy.
+
+    Evita duplicar cuando el reintento del martes corre después de un lunes que
+    sí publicó (BUG-2)."""
+    semana = hoy.isocalendar()[:2]
+    for e in indice:
+        try:
+            if datetime.date.fromisoformat(e["fecha"]).isocalendar()[:2] == semana:
+                return True
+        except (KeyError, ValueError, TypeError):
+            continue
+    return False
 
 def siguiente_numero(indice):
     if not indice:
@@ -1107,6 +1190,12 @@ def main():
     ahora = datetime.datetime.now(ZoneInfo("America/Lima"))
     DIR_DOCS.mkdir(parents=True, exist_ok=True)
     DIR_EDICIONES.mkdir(parents=True, exist_ok=True)
+
+    forzar = os.environ.get("FORZAR", "").strip().lower() in ("1", "true", "si", "sí")
+    if semana_ya_publicada(cargar_indice(), ahora.date()) and not forzar:
+        print(f"La semana del {ahora.date().isoformat()} ya tiene edición: no se genera otra. "
+              "(Para forzarla: Run workflow con 'forzar' marcado.)")
+        return
 
     noticias = recolectar_noticias()
     if not noticias:

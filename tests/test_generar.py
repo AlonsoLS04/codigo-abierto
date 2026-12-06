@@ -1,0 +1,256 @@
+"""Tests de generar.py. Sin red ni clave: Gemini y los feeds se simulan."""
+import json
+from pathlib import Path
+
+import pytest
+
+import generar
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+# ------------------------------------------------------------ utilidades ---
+
+def test_normalizar_url_quita_tracking_y_barra_final():
+    assert generar._normalizar_url("https://A.com/nota/?utm=x#y") == "https://a.com/nota"
+    assert generar._normalizar_url(None) == ""
+
+
+def test_siguiente_numero():
+    assert generar.siguiente_numero([]) == 1
+    assert generar.siguiente_numero([{"numero": "003"}, {"numero": "015"}]) == 16
+
+
+def test_fecha_legible():
+    assert generar.fecha_legible("2026-11-30") == "30 de noviembre, 2026"
+    assert generar.fecha_legible("no-es-fecha") == "no-es-fecha"
+
+
+def test_resumen_corto_corta_en_palabra():
+    texto = "palabra " * 50
+    corto = generar.resumen_corto(texto, limite=30)
+    assert corto.endswith("…")
+    assert len(corto) <= 31
+
+
+# ---------------------------------------------------- validar_enlaces ---
+
+def _noticias():
+    return [{"enlace": "https://real.com/a"}, {"enlace": "https://real.com/b?utm_source=x"}]
+
+
+def test_validar_enlaces_vacia_enlace_inventado_en_secciones_tolerantes():
+    contenido = {
+        "portada": {"titulo": "T", "enlace": "https://inventado.com", "fuente": "X"},
+        "ia": [{"titulo": "ok", "enlace": "https://real.com/a/", "fuente": "R"},
+               {"titulo": "falso", "enlace": "https://inventado.com/z", "fuente": "Z"}],
+        "marketing": [], "datos": [], "automatizacion": [],
+    }
+    out = generar.validar_enlaces(contenido, _noticias())
+    assert out["ia"][0]["enlace"] == "https://real.com/a/"
+    assert out["ia"][1]["enlace"] == "" and out["ia"][1]["fuente"] == ""
+    assert out["portada"]["enlace"] == ""
+
+
+def test_validar_enlaces_descarta_automatizacion_sin_noticia_real():
+    contenido = {
+        "portada": {}, "ia": [], "marketing": [], "datos": [],
+        "automatizacion": [
+            {"titulo": "real", "enlace": "https://real.com/b"},
+            {"titulo": "inventada", "enlace": "https://otra.com"},
+            {"titulo": "sin enlace", "enlace": ""},
+        ],
+    }
+    out = generar.validar_enlaces(contenido, _noticias())
+    assert [h["titulo"] for h in out["automatizacion"]] == ["real"]
+
+
+# ------------------------------------------------------------ render ---
+
+def _edicion_publicada():
+    ruta = sorted((RAIZ / "docs" / "ediciones").glob("*.json"))[-1]
+    return json.loads(ruta.read_text(encoding="utf-8"))
+
+
+def test_render_edicion_con_una_edicion_real():
+    e = _edicion_publicada()
+    indice = json.loads((RAIZ / "docs" / "index.json").read_text(encoding="utf-8"))
+    html = generar.render_edicion(e, e["numero"], e["fecha"], indice)
+    assert html.startswith("<!DOCTYPE html>")
+    assert generar.esc(e["titulo"]) in html
+
+
+def test_render_landing_lista_las_ediciones():
+    indice = json.loads((RAIZ / "docs" / "index.json").read_text(encoding="utf-8"))
+    html = generar.render_landing(indice)
+    assert html.startswith("<!DOCTYPE html>")
+    assert f'{indice[0]["numero"]}.html' in html
+
+
+# ---------------------------------------------- generar_contenido (Gemini) ---
+
+class Resp:
+    def __init__(self, status, payload=None):
+        self.status_code = status
+        self._payload = payload or {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            import requests
+            raise requests.HTTPError(f"{self.status_code} error")
+
+    def json(self):
+        return self._payload
+
+
+def _ok(contenido):
+    texto = "```json\n" + json.dumps(contenido) + "\n```"
+    return Resp(200, {"candidates": [{"content": {"parts": [{"text": texto}]}}]})
+
+
+@pytest.fixture
+def gemini(monkeypatch):
+    """Simula Gemini: devuelve las respuestas en orden y anota el modelo pedido."""
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-falsa")
+    monkeypatch.setattr(generar.time, "sleep", lambda s: None)
+    llamadas = []
+
+    def preparar(respuestas):
+        cola = list(respuestas)
+
+        def post(url, json=None, timeout=None):
+            modelo = url.split("/models/")[1].split(":")[0]
+            llamadas.append(modelo)
+            r = cola.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+        monkeypatch.setattr(generar.requests, "post", post)
+        return llamadas
+
+    return preparar
+
+
+NOTICIAS = [{"fuente": "F", "titulo": "T", "resumen": "R", "enlace": "https://x.com", "automatizacion": False}]
+
+
+def test_generar_contenido_ok_quita_cercos_de_codigo(gemini):
+    llamadas = gemini([_ok({"portada": {"titulo": "Hola"}})])
+    out = generar.generar_contenido(NOTICIAS)
+    assert out["portada"]["titulo"] == "Hola"
+    assert len(llamadas) == 1
+
+
+def test_503_reintenta_el_mismo_modelo_con_esperas_crecientes(gemini, monkeypatch):
+    esperas = []
+    monkeypatch.setattr(generar.time, "sleep", esperas.append)
+    llamadas = gemini([Resp(503), Resp(503), _ok({"portada": {"titulo": "Al tercer intento"}})])
+    out = generar.generar_contenido(NOTICIAS)
+    assert out["portada"]["titulo"] == "Al tercer intento"
+    assert llamadas == [generar.modelos_configurados()[0]] * 3
+    assert esperas == generar.ESPERAS_SEG[:2]
+
+
+def test_timeout_se_trata_como_saturacion(gemini):
+    import requests
+    llamadas = gemini([requests.Timeout("lento"), _ok({"portada": {"titulo": "ok"}})])
+    generar.generar_contenido(NOTICIAS)
+    assert len(llamadas) == 2 and llamadas[0] == llamadas[1]
+
+
+def test_429_salta_de_inmediato_al_respaldo(gemini, monkeypatch):
+    esperas = []
+    monkeypatch.setattr(generar.time, "sleep", esperas.append)
+    llamadas = gemini([Resp(429), _ok({"portada": {"titulo": "Respaldo"}})])
+    out = generar.generar_contenido(NOTICIAS)
+    modelos = generar.modelos_configurados()
+    assert out["portada"]["titulo"] == "Respaldo"
+    assert llamadas == [modelos[0], modelos[1]]
+    assert esperas == []
+
+
+def test_404_salta_el_modelo_sin_reintentar(gemini):
+    llamadas = gemini([Resp(404), _ok({"portada": {"titulo": "ok"}})])
+    generar.generar_contenido(NOTICIAS)
+    modelos = generar.modelos_configurados()
+    assert llamadas == [modelos[0], modelos[1]]
+
+
+def test_json_cortado_reintenta(gemini):
+    cortado = Resp(200, {"candidates": [{"finishReason": "MAX_TOKENS",
+                                         "content": {"parts": [{"text": '{"portada": {"tit'}]}}]})
+    llamadas = gemini([cortado, _ok({"portada": {"titulo": "completo"}})])
+    out = generar.generar_contenido(NOTICIAS)
+    assert out["portada"]["titulo"] == "completo"
+    assert len(llamadas) == 2
+
+
+def test_se_rinde_si_ningun_modelo_responde(gemini):
+    n = generar.REINTENTOS * len(generar.modelos_configurados())
+    gemini([Resp(503)] * n)
+    with pytest.raises(SystemExit) as ex:
+        generar.generar_contenido(NOTICIAS)
+    assert "clave-falsa" not in str(ex.value)
+
+
+def test_pide_json_y_suficientes_tokens(gemini, monkeypatch):
+    enviado = {}
+
+    def post(url, json=None, timeout=None):
+        enviado.update(json)
+        return _ok({"portada": {"titulo": "ok"}})
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(generar.requests, "post", post)
+    generar.generar_contenido(NOTICIAS)
+    cfg = enviado["generationConfig"]
+    assert cfg["responseMimeType"] == "application/json"
+    assert cfg["maxOutputTokens"] >= 8192
+
+
+# ------------------------------------------------------ modelos por variable ---
+
+def test_modelos_por_defecto_no_incluyen_el_retirado(monkeypatch):
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    modelos = generar.modelos_configurados()
+    assert "gemini-3-flash" not in modelos
+    assert len(modelos) >= 2
+
+
+def test_modelos_desde_variable(monkeypatch):
+    monkeypatch.setenv("GEMINI_MODEL", " gemini-a , gemini-b,,")
+    assert generar.modelos_configurados() == ["gemini-a", "gemini-b"]
+
+
+def test_variable_vacia_usa_los_de_defecto(monkeypatch):
+    monkeypatch.setenv("GEMINI_MODEL", "  ")
+    assert generar.modelos_configurados() == generar.MODELOS_POR_DEFECTO.split(",")
+
+
+# ------------------------------------------------ semana ya publicada ---
+
+def test_semana_ya_publicada():
+    import datetime as dt
+    indice = [{"fecha": "2026-11-30"}]  # lunes
+    assert generar.semana_ya_publicada(indice, dt.date(2026, 12, 1))       # martes, misma semana
+    assert generar.semana_ya_publicada(indice, dt.date(2026, 12, 6))       # domingo, misma semana
+    assert not generar.semana_ya_publicada(indice, dt.date(2026, 12, 7))   # lunes siguiente
+    assert not generar.semana_ya_publicada([{"fecha": "mal"}], dt.date(2026, 12, 7))
+
+
+def test_main_no_duplica_si_la_semana_ya_tiene_edicion(monkeypatch):
+    import datetime as dt
+    monkeypatch.delenv("FORZAR", raising=False)
+    monkeypatch.setattr(generar, "cargar_indice", lambda: [{"fecha": "2026-11-30", "numero": "015"}])
+
+    class Reloj(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime(2026, 12, 1, 8, 0, tzinfo=tz)
+
+    monkeypatch.setattr(generar.datetime, "datetime", Reloj)
+    monkeypatch.setattr(generar, "recolectar_noticias",
+                        lambda: pytest.fail("no debía leer feeds"))
+    monkeypatch.setattr(generar.Path, "mkdir", lambda *a, **k: None)
+    generar.main()
