@@ -3,7 +3,7 @@
 - **Objetivo del sprint:** que Código Abierto se gestione con el kit ágil de Vuelto, que no se pierda ninguna edición
   semanal aunque Gemini falle un rato, y que la portada se lea cómoda en el celular.
 - **Fechas:** 2026-12-07 → **2026-12-20** · **Versión objetivo:** v1.1.0
-- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 45 puntos (22 al planificar + 23 por cambios de alcance aprobados por el PO el 2026-12-06)
+- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 46 puntos (22 al planificar + 24 por cambios de alcance aprobados por el PO el 2026-12-06)
 - **Milestone:** [Sprint 1](https://github.com/AlonsoLS04/codigo-abierto/milestone/1)
 
 ## Regla del sprint
@@ -31,7 +31,8 @@
 | HU-5.5 ([#57](https://github.com/AlonsoLS04/codigo-abierto/issues/57)) | Plantilla de correo compacta, legible en Gmail y Outlook | 3 | ✅ Hecha (PR #50 y #52; el PO recibió la edición especial) |
 | HU-5.6 ([#58](https://github.com/AlonsoLS04/codigo-abierto/issues/58)) | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | ✅ Hecha (PR #50) |
 | HU-6.2 ([#59](https://github.com/AlonsoLS04/codigo-abierto/issues/59)) | Portada con «Últimas ediciones» y número #15 | 1 | 🔄 PR #54 |
-| | **Total** | **45** · hechos 34 · por validar 10 · en curso 1 | |
+| HU-4.2 ([#21](https://github.com/AlonsoLS04/codigo-abierto/issues/21)) | Redes sociales reales o fuera (solo LinkedIn y GitHub) | 1 | ✅ Hecha (PR #61) |
+| | **Total** | **46** · hechos 35 · por validar 10 · en curso 1 | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -85,6 +86,9 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 - **2026-12-06 · Nota del Scrum Master:** el sprint empezaba el lunes 7, pero casi todo el trabajo se hizo el 6.
   El PO decide si se cierra antes (martes 8, tras validar la edición del lunes) y el Sprint 2 se adelanta.
 
+- **2026-12-06 · Cambio de alcance aprobado por el PO:** HU-4.2 (#21, 1 pt) entra al sprint: el PO pidió dejar solo
+  LinkedIn y GitHub y ocultar X y YouTube. Las redes sin URL real ya no se muestran. Sprint: **46 puntos**.
+
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |
 |-------|-------|-----------|----------|
@@ -93,6 +97,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 | 2026-12-06 | Tablero creado por el PO y ordenado por el workflow de DT-8 (PR #31); PR #26 en `main`. Cambio de alcance: HU-6.1, DT-7 y DT-8 entran al sprint (30 pts) | Validar la edición del lunes 7; PR #8, #27 y #25 | — |
 
 | 2026-12-06 | PR #8, #27, #25, #44, #45, #50, #52 y #53 en `main`. DT-9 hecha y token viejo borrado. Suscripción activa con Buttondown; el PO recibió la edición especial. Issues #55 a #59 para la épica 5 y HU-6.2. Épica 8 (LATAM) aprobada para el Sprint 2 | T9 (validar el lunes), T10 (PR #54) | — |
+| 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`) y PR #61 (HU-4.2: LinkedIn y GitHub) en `main` con OK del PO; #21 cerrado | T9, T10 | — |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
