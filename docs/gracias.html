@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suscripción confirmada — Código Abierto</title>
+<meta name="description" content="Ya estás suscrito a Código Abierto: cada lunes, IA, datos y marketing digital en tu correo.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Código Abierto">
+<link rel="canonical" href="https://alonsols04.github.io/codigo-abierto/gracias.html">
+<meta property="og:title" content="Suscripción confirmada — Código Abierto">
+<meta property="og:description" content="Ya estás suscrito a Código Abierto: cada lunes, IA, datos y marketing digital en tu correo.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/estilos.css?v=6.4">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <nav class="nav-top" aria-label="Principal">
+    <a href="archivo.html">Archivo</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero hero-marca">
+    <div class="hero-in">
+      <p class="kicker">Suscripción confirmada</p>
+      <h1>Ya estás <span class="lila">dentro</span></h1>
+      <p class="lede">El próximo lunes te llega Código Abierto a tu correo. Si no lo ves, búscalo en Promociones
+        y muévelo a Principal para no perderte ninguna edición.</p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="wrap">
+      <h2 class="h2">Mientras tanto, lee la última</h2>
+      <div style="margin-top:24px">
+      <a class="semana" href="ediciones/015.html">
+        <span class="meta"><span>Esta semana</span><span><span class="n">015</span> 30 de noviembre, 2026</span></span>
+        <h2>La carrera armamentista de la IA llega a la infraestructura crítica</h2>
+        <p>La semana ha estado marcada por una creciente preocupación sobre la seguridad y el control de la inteligencia artificial. Mientras OpenAI y Anthropic piden límites a la…</p>
+        <span class="ir">Leer la edición</span>
+      </a></div>
+      <p class="sub" style="margin-top:24px"><a href="archivo.html">Ver todas las ediciones</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="copy"><p>© 2026 Código Abierto. Te das de baja con un clic desde cualquier correo.</p></div>
+</footer>
+<script>
+(function(){
+  var RE=/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+  document.querySelectorAll('form.form').forEach(function(f){
+    var input=f.querySelector('input[type=email]'), acepto=f.querySelector('input[name=acepto]');
+    var nota=f.querySelector('.form-nota'), boton=f.querySelector('button');
+    var base=nota.textContent, activo=f.getAttribute('data-activo')==='1';
+    function avisa(clase,texto){ nota.className='form-nota '+clase; nota.textContent=texto; }
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(!RE.test((input.value||'').trim())){
+        input.setAttribute('aria-invalid','true');
+        avisa('err','Ingresa un correo válido, por ejemplo: nombre@dominio.com'); input.focus(); return;
+      }
+      input.removeAttribute('aria-invalid');
+      if(acepto && !acepto.checked){
+        avisa('err','Marca la casilla para aceptar recibir el boletín.'); acepto.focus(); return;
+      }
+      if(!activo){
+        avisa('ok','Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.');
+        input.value=''; return;
+      }
+      boton.disabled=true; avisa('ok','Enviando…');
+      // Buttondown no permite leer su respuesta desde otro dominio (no-cors): si la red responde, la
+      // suscripción quedó registrada y Buttondown manda el correo de confirmación (double opt-in).
+      fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
+        .then(function(){ avisa('listo','✓ ¡Listo! Revisa tu correo y confirma tu suscripción.'); f.reset(); })
+        .catch(function(){ avisa('err','No pudimos conectar. Revisa tu internet e inténtalo de nuevo.'); })
+        .then(function(){ boton.disabled=false; });
+    });
+    input.addEventListener('input',function(){ input.removeAttribute('aria-invalid'); avisa('',base); });
+  });
+})();
+</script>
+</body>
+</html>

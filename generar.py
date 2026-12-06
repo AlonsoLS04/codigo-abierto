@@ -1224,6 +1224,48 @@ def render_landing(indice):
         + pie_scripts()
     )
 
+def render_gracias(indice):
+    """Página a la que Buttondown redirige tras confirmar la suscripción (HU-5.2).
+    En Buttondown: Settings → Subscribing → redirect tras confirmar → URL_BASE/gracias.html"""
+    return (
+        cabeza("Suscripción confirmada — Código Abierto",
+               "Ya estás suscrito a Código Abierto: cada lunes, IA, datos y marketing digital en tu correo.",
+               f"{URL_BASE}/gracias.html").replace(
+            '<meta name="author"', '<meta name="robots" content="noindex">\n<meta name="author"', 1)
+        + f"""
+<header class="top">
+  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <nav class="nav-top" aria-label="Principal">
+    <a href="archivo.html">Archivo</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero hero-marca">
+    <div class="hero-in">
+      <p class="kicker">Suscripción confirmada</p>
+      <h1>Ya estás <span class="lila">dentro</span></h1>
+      <p class="lede">El próximo lunes te llega Código Abierto a tu correo. Si no lo ves, búscalo en Promociones
+        y muévelo a Principal para no perderte ninguna edición.</p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="wrap">
+      <h2 class="h2">Mientras tanto, lee la última</h2>
+      <div style="margin-top:24px">{html_semana(indice)}</div>
+      <p class="sub" style="margin-top:24px"><a href="archivo.html">Ver todas las ediciones</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="copy"><p>© {datetime.date.today().year} Código Abierto. Te das de baja con un clic desde cualquier correo.</p></div>
+</footer>
+"""
+        + pie_scripts()
+    )
+
 # --------------------------------------------------------- 5. EDICION HTML --
 
 def html_historia(h, etiqueta, delay):
@@ -1599,6 +1641,7 @@ def main():
     print("Landing publicada: docs/index.html")
     (DIR_DOCS / "archivo.html").write_text(
         render_archivo(indice_actualizado), encoding="utf-8")
+    (DIR_DOCS / "gracias.html").write_text(render_gracias(indice_actualizado), encoding="utf-8")
     escribir_estilos()
 
     # --- b) Página de esta edición ---
@@ -1651,6 +1694,7 @@ def regenerar_html():
     escribir_estilos()
     (DIR_DOCS / "index.html").write_text(render_landing(indice), encoding="utf-8")
     (DIR_DOCS / "archivo.html").write_text(render_archivo(indice), encoding="utf-8")
+    (DIR_DOCS / "gracias.html").write_text(render_gracias(indice), encoding="utf-8")
     for e in indice:
         ruta_json = DIR_EDICIONES / f"{e['numero']}.json"
         if ruta_json.exists():

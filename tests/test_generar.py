@@ -352,3 +352,10 @@ def test_enviar_error_no_muestra_la_clave(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as error:
         generar.enviar_correo(hoy=datetime.date(2026, 12, 7))
     assert "401" in str(error.value) and "clave-secreta" not in str(error.value)
+
+
+def test_pagina_gracias_no_se_indexa_y_enlaza_la_ultima_edicion():
+    indice = [{"numero": "015", "fecha": "2026-11-30", "titulo": "Gran noticia", "resumen": "r"}]
+    html = generar.render_gracias(indice)
+    assert '<meta name="robots" content="noindex">' in html
+    assert 'href="ediciones/015.html"' in html and "Ya estás" in html
