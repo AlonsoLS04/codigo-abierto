@@ -383,3 +383,11 @@ def test_enviar_antes_de_las_7_programa_para_el_lunes(tmp_path, monkeypatch):
     assert generar.enviar_correo(ahora=domingo) == "programado"
     assert llamadas[0]["status"] == "scheduled"
     assert llamadas[0]["publish_date"] == "2026-12-07T12:00:00Z"      # 7:00 de Lima
+
+
+def test_redes_solo_con_url_real(monkeypatch):
+    """HU-4.2: X y YouTube fuera; una red con "#" no se muestra."""
+    nombres = [l for l, _ in generar.REDES]
+    assert "X / Twitter" not in nombres and "YouTube" not in nombres
+    monkeypatch.setattr(generar, "REDES", [("LinkedIn", "#"), ("GitHub", "https://github.com/x")])
+    assert generar.redes_visibles() == [("GitHub", "https://github.com/x")]

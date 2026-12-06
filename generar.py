@@ -41,12 +41,10 @@ URL_SUSCRIPCION = (f"https://buttondown.com/api/emails/embed-subscribe/{BUTTONDO
                    if BUTTONDOWN_USUARIO else "")
 API_BUTTONDOWN = "https://api.buttondown.com/v1/emails"
 
-# Tus redes (deja "#" en las que aún no quieras enlazar)
+# Tus redes (HU-4.2: solo LinkedIn y GitHub; una red con "#" no se muestra)
 REDES = [
     ("LinkedIn", "#"),
     ("GitHub", "https://github.com/alonsols04"),
-    ("X / Twitter", "#"),
-    ("YouTube", "#"),
 ]
 
 FEEDS = [
@@ -1130,10 +1128,15 @@ def html_semana(indice):
         <span class="ir">Leer la edición</span>
       </a>"""
 
+def redes_visibles():
+    """Solo las redes con una URL real; las que tienen "#" se ocultan (HU-4.2)."""
+    return [(l, h) for l, h in REDES if h.startswith("https://")]
+
+
 def render_landing(indice):
     redes = "".join(
         f'<li><a href="{esc(h)}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{esc(l)}</a></li>'
-        for l, h in REDES
+        for l, h in redes_visibles()
     )
     temas = "".join(
         f"""
