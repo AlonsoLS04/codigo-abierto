@@ -1,0 +1,27 @@
+# TEMPORAL: edición especial del 2026-12-06 (pedido del PO). Solo deja un BORRADOR en
+# Buttondown; no publica en la web ni hace commit.
+name: Edición especial (borrador)
+
+on:
+  push:
+    branches: [feature/HU-5.7-edicion-especial]
+    paths: [".github/workflows/edicion-especial.yml", "generar.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  borrador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Generar la edición especial y dejarla como borrador
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python generar.py --especial
