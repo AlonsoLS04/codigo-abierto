@@ -21,6 +21,20 @@
 - Si una decisión técnica es relevante, regístrala en `gestion/decisiones/ADR-NNN-*.md`.
 - Todo pedido fuera del sprint se registra en `gestion/sprint_actual.md` (*Descubierto durante el sprint*) como cambio de alcance aprobado por el PO **antes** de empezarlo.
 
+## Ceremonias (igual que Vuelto)
+- **Estado del sprint** (cuando el PO pregunte "¿en qué sprint vamos?" o al inicio de cada sesión): sprint y fechas,
+  puntos hechos / por validar / en curso contra el compromiso, qué falta para cerrar, qué le toca al PO y PRs abiertos.
+- **Después de cada tarea o merge:** actualiza `gestion/sprint_actual.md` (estado de la historia, tarea y registro diario)
+  y el issue. El `.md` y el tablero nunca deben quedar atrasados respecto a `main`.
+- **`/planificar-sprint`:** lee los comentarios de los issues candidatos, pregunta al PO la cuota de Gemini en AI Studio,
+  propone un objetivo y entre 12 y 20 puntos (historias de 8 como máximo), crea el milestone y escribe el nuevo
+  `sprint_actual.md`. Nada entra sin el OK del PO.
+- **Registro diario:** una fila por día de trabajo (Hecho · Siguiente · Bloqueos).
+- **Cambio de alcance:** se anota en *Descubierto durante el sprint* con los puntos antes de empezarlo.
+- **`/cerrar-sprint`:** revisa Actions (ediciones, reintentos, `probando siguiente modelo`, fallos de Buttondown), valida
+  con el PO lo que esté en 🧪, archiva el sprint en `gestion/sprints/sprint-NN.md`, publica la versión en `CHANGELOG.md`,
+  cierra el milestone y escribe la retro; cada aprendizaje se agrega abajo en *Aprendizajes de retrospectivas*.
+
 ## Comandos
 ```powershell
 pip install requests feedparser pytest
