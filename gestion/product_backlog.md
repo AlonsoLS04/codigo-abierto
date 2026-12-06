@@ -64,10 +64,17 @@ y un tip práctico. A diferencia de los newsletters de "gurús", cada historia e
 | HU-4.2 ([#21](https://github.com/AlonsoLS04/codigo-abierto/issues/21)) | Las redes (LinkedIn, X, YouTube) apuntan a URLs reales o se quitan. *Faltan las URLs del PO.* | S | 1 | Bloqueada (URLs) |
 | HU-4.3 ([#22](https://github.com/AlonsoLS04/codigo-abierto/issues/22)) | Imagen al compartir (`og:image`). | C | 2 | Propuesta |
 
-## Deuda técnica *(propuesta por la auditoría UX/UI)*
+## Épica 6 — Identidad visual
+| ID | Historia | Prioridad | Pts | Estado |
+|----|----------|-----------|-----|--------|
+| HU-6.1 ([#28](https://github.com/AlonsoLS04/codigo-abierto/issues/28)) | Como lector, quiero que el sitio conserve su estilo oscuro pero sin rasgos genéricos, con el CSS en un archivo compartido. | S | 5 | En sprint 1 (PR #27) |
+
+## Deuda técnica
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
 | DT-1 ([#23](https://github.com/AlonsoLS04/codigo-abierto/issues/23)) | Extraer el CSS a un archivo compartido. | S | 3 | Propuesta |
+| DT-7 ([#29](https://github.com/AlonsoLS04/codigo-abierto/issues/29)) | Skills de UX/UI instaladas en el repo. | S | 1 | En sprint 1 |
+| DT-8 ([#30](https://github.com/AlonsoLS04/codigo-abierto/issues/30)) | El tablero de GitHub Projects se ordena solo (workflow con `PROJECT_TOKEN`). | S | 2 | Hecha (Sprint 1) |
 | DT-2 ([#24](https://github.com/AlonsoLS04/codigo-abierto/issues/24)) | Reducir de 3 a 2 familias de fuentes. | C | 1 | Propuesta |
 
 ---
