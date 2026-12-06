@@ -690,7 +690,7 @@ section{scroll-margin-top:24px;}
 
 /* Pie */
 footer{border-top:1px solid var(--line);}
-.pie-grid{display:grid;gap:44px;padding:72px 0;}
+.pie-grid{display:grid;gap:44px;padding-top:72px;padding-bottom:72px;}
 @media(min-width:1000px){.pie-grid{grid-template-columns:1fr 1fr;}}
 .redes{list-style:none;margin:18px 0 0;padding:0;}
 .redes li{margin-bottom:11px;}
@@ -738,6 +738,7 @@ footer{border-top:1px solid var(--line);}
 @media(max-width:520px){
   .snip pre{font-size:11.5px;padding:14px;line-height:1.7;}
   .wrap,.wrap-sm{padding:0 16px;}
+  .copy p{padding:22px 16px;}
   .historia,.snip-top,.snip-pie{padding-left:20px;padding-right:20px;}
   .destacada{padding:24px 20px;}
   .cifra{padding:28px 20px;}
@@ -1225,7 +1226,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
     dato = c.get("dato", {}) or {}
 
     # Otras ediciones (para navegar sin volver a la landing)
-    otras = [e for e in indice if e["numero"] != numero_str][:6]
+    otras = [e for e in indice if e["numero"] != numero_str][:3]
     bloque_otras = ""
     if otras:
         filas = "".join(
@@ -1242,7 +1243,8 @@ def render_edicion(c, numero_str, fecha_iso, indice):
   <section class="bloque" style="padding:64px 0">
     <div class="wrap">
       <div><h2 class="h2" style="font-size:var(--t-3xl)">Otras ediciones</h2></div>
-      <ul class="lista" style="margin-top:28px">{filas}</ul>
+      <ul class="lista compacta" style="margin-top:28px;border-top:1px solid var(--line)">{filas}</ul>
+      <p style="margin-top:20px"><a class="btn-borde" href="../archivo.html">Ver las {len(indice)} ediciones</a></p>
     </div>
   </section>"""
 
@@ -1296,7 +1298,6 @@ def render_edicion(c, numero_str, fecha_iso, indice):
       <div>
         <p class="kicker">Para llevar</p>
         <p class="llevar">{esc(c['para_llevar'])}</p>
-        <p style="margin-top:36px"><a class="btn-borde" href="../archivo.html">Todas las ediciones</a></p>
       </div>
     </div>
   </section>"""
@@ -1348,7 +1349,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
 </main>
 
 <footer>
-  <div class="wrap pie-grid" style="padding:56px 0">
+  <div class="wrap pie-grid" style="padding-top:56px;padding-bottom:56px">
     <div>
       <h2 class="h2" style="font-size:var(--t-3xl)">Únete a Código Abierto</h2>
       <p class="sub">IA, datos y marketing en tu correo cada lunes por la mañana.</p>
