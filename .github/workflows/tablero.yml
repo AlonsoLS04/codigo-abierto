@@ -1,0 +1,32 @@
+name: Tablero (GitHub Projects)
+
+# Mantiene el tablero https://github.com/users/AlonsoLS04/projects/4 igual que el de Vuelto:
+# Backlog, Todo (sprint actual sin empezar), In Progress (con PR abierto) y Done (cerrado).
+on:
+  issues:
+    types: [opened, reopened, closed, milestoned, demilestoned]
+  pull_request:
+    types: [opened, reopened, closed, edited, ready_for_review]
+  workflow_dispatch: {}
+
+concurrency:
+  group: tablero
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ordenar el tablero
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          PROJECT_OWNER: AlonsoLS04
+          PROJECT_NUMBER: "4"
+        run: python .github/scripts/sincronizar_tablero.py
