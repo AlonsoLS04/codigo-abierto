@@ -786,10 +786,25 @@ p{text-wrap:pretty;}
   .lunes time{padding-right:12px;}
   .lunes-pie{margin-left:calc(4rem + 22px);}
 }
+
+/* Hero de marca centrado (propuesta del PO): nombre grande, sin degradados */
+.hero-marca{background-color:var(--bg);
+  background-image:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(201,166,232,.16),transparent 70%),
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;}
+.hero-marca .hero-in{display:block;max-width:820px;text-align:center;padding:88px 20px 96px;}
+.hero-marca .kicker{color:var(--violeta);}
+.hero-marca h1{max-width:none;margin:18px auto 0;font-size:var(--t-display);letter-spacing:-.045em;}
+.hero-marca h1 .lila{color:var(--violeta);}
+.hero-marca h1::after{content:"";display:inline-block;width:.36em;height:.09em;margin-left:.06em;background:var(--acento);}
+.hero-marca .lede{margin:22px auto 0;max-width:34rem;}
+.hero-marca .form{margin:32px auto 0;max-width:30rem;text-align:left;}
+@media(max-width:520px){.hero-marca .hero-in{padding:56px 16px 64px;}}
 """
 
 # Cambia cuando cambie CSS para que el navegador no use una copia vieja
-VERSION_CSS = "6.3"
+VERSION_CSS = "6.4"
 
 JS_REVEAL = """
 (function(){
@@ -1125,13 +1140,12 @@ def render_landing(indice):
 </header>
 
 <main id="contenido">
-  <section class="hero">
+  <section class="hero hero-marca">
     <div class="hero-in">
-      <h1>Cada lunes, lo que importa de IA y datos.</h1>
-      <div>
-        <p class="lede">IA, datos, automatización y marketing para LATAM, explicados por un analista de datos. Un correo cada lunes, sin relleno.</p>
-        {formulario("email-hero")}
-      </div>
+      <p class="kicker">Newsletter semanal para LATAM</p>
+      <h1>Código <span class="lila">Abierto</span></h1>
+      <p class="lede">Cada lunes, lo que importa de IA, datos, automatización y marketing, explicado por un analista de datos.</p>
+      {formulario("email-hero")}
     </div>
   </section>
 
