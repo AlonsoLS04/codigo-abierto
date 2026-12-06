@@ -1,0 +1,92 @@
+{
+  "numero": "especial-2026-12-06",
+  "fecha": "2026-12-06",
+  "titulo": "La IA roza los límites de la criptografía actual",
+  "especial": true,
+  "portada": {
+    "titulo": "La IA roza los límites de la criptografía actual",
+    "cuerpo": "OpenAI y Anthropic publicaron una declaración conjunta tras descubrir vulnerabilidades teóricas en los algoritmos de encriptación estándar que sostienen la seguridad de internet. Aunque las compañías aclararon que estas debilidades residen en las matemáticas subyacentes y no representan una amenaza inmediata para el público, el hallazgo ha acelerado la coordinación entre empresas tecnológicas y agencias de seguridad para migrar hacia infraestructuras de criptografía poscuántica.",
+    "angulo_latam": "Para América Latina, donde el sector bancario y las fintechs aún están consolidando sus arquitecturas de seguridad en la nube, esta noticia es una llamada de atención sobre la urgencia de planificar la transición hacia estándares criptográficos resistentes a la IA avanzada.",
+    "enlace": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+    "fuente": "TechCrunch"
+  },
+  "ia": [
+    {
+      "titulo": "Las dudas financieras sobre el modelo de negocio de OpenAI",
+      "cuerpo": "Un informe de Financial Times revela que OpenAI enfrentó pérdidas de hasta 13.000 millones de dólares en el tercer trimestre, con un margen operativo de -109%. Los elevados costos de inferencia para sostener a más de 1.100 millones de usuarios gratuitos dificultan el cierre de su última ronda de financiación.",
+      "angulo_latam": "Las empresas latinoamericanas que estructuran productos sobre las API de OpenAI deben considerar la diversificación multimodelo para mitigar posibles incrementos de tarifas en el mediano plazo.",
+      "enlace": "https://www.xataka.com/opinion/openai-tiene-mala-pinta",
+      "fuente": "Xataka"
+    },
+    {
+      "titulo": "El auge de las arquitecturas de peso abierto en IA",
+      "cuerpo": "El lanzamiento de múltiples modelos de peso abierto en octubre evidencia una tendencia hacia arquitecturas más eficientes. Mediante técnicas como Mixture of Experts (MoE) y atención combinada, los desarrolladores logran reducir los parámetros activos por token sin reducir el rendimiento.",
+      "angulo_latam": "Para los equipos de tecnología en LATAM, la evolución de los modelos de peso abierto abre la puerta a desplegar soluciones avanzadas en infraestructura propia con menores costos operativos.",
+      "enlace": "https://www.analyticsvidhya.com/blog/2026/12/open-weight-llm-architectures/",
+      "fuente": "Analytics Vidhya"
+    }
+  ],
+  "marketing": [
+    {
+      "titulo": "Creatividad vs. Automatización: la encrucijada del sector publicitario",
+      "cuerpo": "Un estudio de Luma señala que el 80% de los profesionales creativos ya genera o edita contenido asistido por IA. No obstante, el 62% teme desarrollar una dependencia excesiva que ponga en riesgo la originalidad del talento humano.",
+      "angulo_latam": "Las agencias de la región se enfrentan al reto de integrar estas herramientas para mejorar la productividad operativa sin perder el toque cultural propio en sus campañas.",
+      "enlace": "https://www.marketingdirecto.com/anunciantes-general/publicaciones/creativos-ya-trabaja-con-ia-pero-teme-perder-creatividad",
+      "fuente": "Marketing Directo"
+    },
+    {
+      "titulo": "Motores de IA como el nuevo escaparate del e-commerce",
+      "cuerpo": "Durante la temporada navideña, una parte significativa de los compradores utiliza motores de búsqueda asistidos por IA para investigar, comparar y realizar pedidos en una sola interfaz, transformando la dinámica del embudo de ventas.",
+      "angulo_latam": "Las marcas de e-commerce en Latinoamérica necesitan optimizar la visibilidad de sus productos para ser recomendadas adecuadamente por agentes de inteligencia artificial.",
+      "enlace": "https://www.marketingdirecto.com/digital-general/digital/inteligencia-artificial-compras-navidenas-marcas",
+      "fuente": "Marketing Directo"
+    }
+  ],
+  "datos": [
+    {
+      "titulo": "Dominar SQL de producción: la ruta práctica de aprendizaje",
+      "cuerpo": "Una recopilación de repositorios abiertos en GitHub ofrece una ruta estructurada para pasar de consultas básicas a la gestión de SQL en producción, abarcando funciones de ventana, tuning de rendimiento y pipelines con dbt.",
+      "angulo_latam": "Una oportunidad directa de capacitación técnica para analistas de datos en Latinoamérica que buscan elevar el nivel técnico de sus proyectos en empresas de la región.",
+      "enlace": "https://www.kdnuggets.com/10-github-repositories-to-master-sql-for-data-science",
+      "fuente": "KDnuggets"
+    },
+    {
+      "titulo": "Patrones de arquitectura de IA para escalar más allá de las PoC",
+      "cuerpo": "Guía técnica orientada a ingenieros que detalla los patrones arquitectónicos clave para llevar sistemas de inteligencia artificial desde pruebas de concepto hasta entornos de producción escalables.",
+      "angulo_latam": "Esencial para organizaciones latinoamericanas que intentan consolidar sus iniciativas piloto de IA en arquitecturas enterprise estables y medibles.",
+      "enlace": "https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/",
+      "fuente": "Towards Data Science"
+    }
+  ],
+  "automatizacion": [
+    {
+      "titulo": "n8n automatiza la investigación de producto con un agente propio",
+      "cuerpo": "El equipo de n8n desarrolló Darwin, un agente interno de investigación que centraliza información de llamadas de ventas, soporte, Slack y entrevistas para resolver consultas de producto citando las fuentes exactas de los datos.",
+      "antes_despues": "información de investigación dispersa en múltiples herramientas → un agente propio centralizado que ingiere datos de soporte, ventas y Slack para responder con referencias directas",
+      "ahorro": "aceleración de 4x en el proceso de investigación de producto",
+      "angulo_latam": "Permite a los equipos de producto y diseño en Latinoamérica acelerar el onboarding y el análisis de feedback sin adquirir costosas herramientas especializadas.",
+      "enlace": "https://blog.n8n.io/how-we-sped-up-product-research-4x-with-our-own-n8n-agent/",
+      "fuente": "n8n Blog"
+    },
+    {
+      "titulo": "Automatización de respuestas de ventas entrantes en Proof",
+      "cuerpo": "Proof implementó un flujo en Zapier compuesto por dos etapas de IA independientes (enrutamiento del mensaje y redacción del borrador) que solicita aprobación vía Slack antes de enviar una respuesta a prospectos de ventas.",
+      "antes_despues": "revisar y responder manualmente cada correo de nutrición de leads entrantes → flujo asistido por IA que clasifica, redacta la respuesta y pide aprobación en Slack",
+      "ahorro": "15 minutos por cada correo de respuesta",
+      "angulo_latam": "Ideal para equipos comerciales y de operaciones de LATAM que necesitan escalar su atención de clientes prospecto sin multiplicar las horas de trabajo manual.",
+      "enlace": "https://zapier.com/blog/proof-next-gen-zaps",
+      "fuente": "The Zapier Blog"
+    }
+  ],
+  "tip_analista": {
+    "titulo": "Normalizar nombres de columnas en Pandas",
+    "codigo": "import pandas as pd\n\ndef clean_column_names(df):\n    df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_')\n    return df",
+    "cuerpo": "Úsalo al importar archivos Excel o CSV heterogéneos para eliminar espacios, caracteres especiales y mayúsculas en las columnas antes de realizar cruces o análisis.",
+    "herramienta": "Python"
+  },
+  "dato": {
+    "cifra": "81%",
+    "contexto": "de los profesionales creativos ya utiliza herramientas de inteligencia artificial en su trabajo diario, según el estudio elaborado por Luma y Michele Madansky Consulting."
+  },
+  "para_llevar": "La transición del entusiasmo por la IA hacia la rentabilidad y la eficiencia operativa ya comenzó. Las organizaciones que logren estructurar flujos automatizados con control humano mantendrán una ventaja sostenida en el mercado regional."
+}

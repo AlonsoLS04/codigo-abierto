@@ -84,6 +84,11 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
   al sprint: **45 puntos**.
 - **2026-12-06 · Nota del Scrum Master:** el sprint empezaba el lunes 7, pero casi todo el trabajo se hizo el 6.
   El PO decide si se cierra antes (martes 8, tras validar la edición del lunes) y el Sprint 2 se adelanta.
+- **2026-12-06 · Pedido del PO tras recibir la edición especial (dentro de HU-5.5, sin cambio de puntos):** el correo
+  muestra una sola noticia por sección, en una columna alineada a la izquierda, y todos sus enlaces llevan a la web.
+  Las ediciones especiales se publican en el sitio (`docs/ediciones/especial-AAAA-MM-DD.html`, listadas en
+  `docs/especiales.json`, aparte de `index.json` para no mover la numeración) y aparecen en la portada y el archivo.
+  La del 6 de diciembre se publica con sus textos completos recuperados desde Actions.
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |
