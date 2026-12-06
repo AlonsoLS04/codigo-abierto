@@ -3,7 +3,7 @@
 - **Objetivo del sprint:** que Código Abierto se gestione con el kit ágil de Vuelto, que no se pierda ninguna edición
   semanal aunque Gemini falle un rato, y que la portada se lea cómoda en el celular.
 - **Fechas:** 2026-12-07 → **2026-12-20** · **Versión objetivo:** v1.1.0
-- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 30 puntos (22 al planificar + 8 por cambio de alcance aprobado por el PO el 2026-12-06)
+- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 32 puntos (22 al planificar + 10 por cambios de alcance aprobados por el PO el 2026-12-06)
 - **Milestone:** [Sprint 1](https://github.com/AlonsoLS04/codigo-abierto/milestone/1)
 
 ## Regla del sprint
@@ -25,7 +25,8 @@
 | HU-6.1 ([#28](https://github.com/AlonsoLS04/codigo-abierto/issues/28)) | Estilo actual sin rasgos genéricos y CSS compartido | 5 | 🔄 PR #27 (apilado sobre #8) |
 | DT-7 ([#29](https://github.com/AlonsoLS04/codigo-abierto/issues/29)) | Skills de UX/UI instaladas en el repo | 1 | 🔄 PR #25 |
 | DT-8 ([#30](https://github.com/AlonsoLS04/codigo-abierto/issues/30)) | El tablero de GitHub Projects se ordena solo | 2 | ✅ Hecha (PR #31; primera ordenada en verde el 2026-12-06) |
-| | **Total** | **30** | |
+| DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas | 2 | 🔄 PR en curso |
+| | **Total** | **32** | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -51,11 +52,14 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
   `gemini-3.5-flash` devolvió tres veces un JSON cortado o inválido (tope de 4000 tokens) y salió con el respaldo.
   Se pide JSON con 8192 tokens. Además, el feed de VentureBeat (automatización) vino vacío: se vigila al cerrar.
 - **2026-12-06 · Tablero:** la API disponible para Claude no llega a GitHub Projects. Decisión del PO: un workflow
-  (`tablero.yml`, DT-8) lo ordena en cada cambio con el secreto `PROJECT_TOKEN` (token classic con `repo` y `project`,
-  creado por el PO). Cerrado → Done, con PR abierto → In Progress, sprint actual → Todo, resto → Backlog.
+  (`tablero.yml`, DT-8) lo ordena en cada cambio con el secreto `PROJECT_TOKEN` (token classic **solo con `project`**
+  desde DT-9; creado por el PO). Cerrado → Done, con PR abierto → In Progress, sprint actual → Todo, resto → Backlog.
   El token vence según lo que eligió el PO: al renovarlo, se actualiza el secreto.
 - **2026-12-06 · Cambio de alcance aprobado por el PO:** entran HU-6.1 (#28, 5 pts), DT-7 (#29, 1 pt) y DT-8 (#30, 2 pts).
   El sprint pasa de 22 a **30 puntos**.
+- **2026-12-06 · Cambio de alcance aprobado por el PO (urgente, de la auditoría de seguridad):** DT-9 (#34, 2 pts) entra
+  al sprint: el token tenía `repo` (control de todos los repos del PO). Pasa a solo `project` y el workflow solo corre el
+  script de `main`. El sprint queda en **32 puntos**.
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |

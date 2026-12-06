@@ -10,7 +10,8 @@ Reglas (igual que el tablero de Vuelto):
 
 El sprint actual es el milestone abierto con la fecha de fin más próxima.
 
-Variables: PROJECT_TOKEN (token clásico con permisos `project` y `repo`),
+Variables: PROJECT_TOKEN (token clásico SOLO con el permiso `project`; el repo es
+público y no necesita `repo`. DT-9),
 PROJECT_OWNER, PROJECT_NUMBER, GITHUB_REPOSITORY (owner/repo).
 Solo usa la librería estándar.
 """
