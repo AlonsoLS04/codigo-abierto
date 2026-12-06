@@ -35,40 +35,40 @@ y un tip práctico. A diferencia de los newsletters de "gurús", cada historia e
 | DT-4 ([#4](https://github.com/AlonsoLS04/codigo-abierto/issues/4)) | Tests de `generar.py` con pytest (Gemini simulado) y CI en cada PR. | C | 2 | En sprint 1 |
 | DT-5 ([#5](https://github.com/AlonsoLS04/codigo-abierto/issues/5)) | README al día con el sitio actual, el horario real y el flujo de trabajo. | C | 1 | En sprint 1 |
 
-## Épica 1 — Archivo y navegación de ediciones *(propuesta por la auditoría UX/UI, pendiente de aprobación del PO)*
+## Épica 1 — Archivo y navegación de ediciones *(auditoría UX/UI)*
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| HU-1.1 | Como lector, quiero ver solo las últimas ediciones en la portada, para no hacer scroll por todo el historial. | M | 3 | Propuesta |
-| HU-1.2 | Como lector, quiero un archivo agrupado por mes, para encontrar una edición vieja sin recorrer todas. | M | 5 | Propuesta |
-| HU-1.3 | Como lector de una edición, quiero ir a la anterior o la siguiente sin volver a la portada. | S | 3 | Propuesta |
-| HU-1.4 | Como lector, quiero filtrar el archivo por tema. | C | 5 | Propuesta |
+| HU-1.1 ([#10](https://github.com/AlonsoLS04/codigo-abierto/issues/10)) | Como lector, quiero ver solo las últimas ediciones en la portada, para no hacer scroll por todo el historial. | M | 3 | En sprint 1 (PR #8) |
+| HU-1.2 ([#11](https://github.com/AlonsoLS04/codigo-abierto/issues/11)) | Como lector, quiero un archivo agrupado por mes, para encontrar una edición vieja sin recorrer todas. | M | 5 | En sprint 1 (PR #8) |
+| HU-1.3 ([#14](https://github.com/AlonsoLS04/codigo-abierto/issues/14)) | Como lector de una edición, quiero ir a la anterior o la siguiente sin volver a la portada. | S | 3 | Propuesta |
+| HU-1.4 ([#15](https://github.com/AlonsoLS04/codigo-abierto/issues/15)) | Como lector, quiero filtrar el archivo por tema. | C | 5 | Propuesta |
 
 ## Épica 2 — Experiencia móvil *(propuesta)*
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| HU-2.1 | Como lector en el celular, quiero filas más cortas en el listado. | M | 2 | Propuesta |
-| HU-2.2 | Como lector en el celular, quiero llegar rápido al contenido de una edición. | S | 2 | Propuesta |
-| HU-2.3 | Como PO, quiero evidencia de que la página funciona en 360, 768 y 1280 px. | M | 2 | Propuesta |
-| HU-2.4 | Botón "volver arriba" en móvil. | C | 1 | Propuesta |
+| HU-2.1 ([#12](https://github.com/AlonsoLS04/codigo-abierto/issues/12)) | Como lector en el celular, quiero filas más cortas en el listado. | M | 2 | En sprint 1 (PR #8) |
+| HU-2.2 ([#16](https://github.com/AlonsoLS04/codigo-abierto/issues/16)) | Como lector en el celular, quiero llegar rápido al contenido de una edición. | S | 2 | Propuesta |
+| HU-2.3 ([#13](https://github.com/AlonsoLS04/codigo-abierto/issues/13)) | Como PO, quiero evidencia de que la página funciona en 360, 768 y 1280 px. | M | 2 | En sprint 1 (PR #8) |
+| HU-2.4 ([#17](https://github.com/AlonsoLS04/codigo-abierto/issues/17)) | Botón "volver arriba" en móvil. | C | 1 | Propuesta |
 
 ## Épica 3 — Accesibilidad *(propuesta)*
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| HU-3.1 | Foco visible y "Saltar al contenido". | S | 1 | Propuesta |
-| BUG-1 | El contenido queda invisible si el JavaScript no carga. | S | 1 | Propuesta |
+| HU-3.1 ([#18](https://github.com/AlonsoLS04/codigo-abierto/issues/18)) | Foco visible y "Saltar al contenido". | S | 1 | Propuesta |
+| BUG-1 ([#19](https://github.com/AlonsoLS04/codigo-abierto/issues/19)) | El contenido queda invisible si el JavaScript no carga. | S | 1 | Propuesta |
 
 ## Épica 4 — Confianza y conversión
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| HU-4.1 | Como visitante, quiero suscribirme por correo de verdad (hoy el formulario solo dice "abren pronto"). Se trabaja en el hilo de la landing de suscripción. | S | 3 | En definición |
-| HU-4.2 | Las redes (LinkedIn, X, YouTube) apuntan a URLs reales o se quitan. *Faltan las URLs del PO.* | S | 1 | Bloqueada (URLs) |
-| HU-4.3 | Imagen al compartir (`og:image`). | C | 2 | Propuesta |
+| HU-4.1 ([#20](https://github.com/AlonsoLS04/codigo-abierto/issues/20)) | Como visitante, quiero suscribirme por correo de verdad (hoy el formulario solo dice "abren pronto"). Se trabaja en el hilo de la landing de suscripción. | S | 3 | En definición |
+| HU-4.2 ([#21](https://github.com/AlonsoLS04/codigo-abierto/issues/21)) | Las redes (LinkedIn, X, YouTube) apuntan a URLs reales o se quitan. *Faltan las URLs del PO.* | S | 1 | Bloqueada (URLs) |
+| HU-4.3 ([#22](https://github.com/AlonsoLS04/codigo-abierto/issues/22)) | Imagen al compartir (`og:image`). | C | 2 | Propuesta |
 
 ## Deuda técnica *(propuesta por la auditoría UX/UI)*
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| DT-1 | Extraer el CSS a un archivo compartido. | S | 3 | Propuesta |
-| DT-2 | Reducir de 3 a 2 familias de fuentes. | C | 1 | Propuesta |
+| DT-1 ([#23](https://github.com/AlonsoLS04/codigo-abierto/issues/23)) | Extraer el CSS a un archivo compartido. | S | 3 | Propuesta |
+| DT-2 ([#24](https://github.com/AlonsoLS04/codigo-abierto/issues/24)) | Reducir de 3 a 2 familias de fuentes. | C | 1 | Propuesta |
 
 ---
 
