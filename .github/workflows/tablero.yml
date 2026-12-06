@@ -18,9 +18,17 @@ permissions:
 
 jobs:
   sincronizar:
+    # Solo en este repo (nunca en forks) y sin PRs de forks: el secreto no sale de aquí.
+    if: >-
+      github.repository == 'AlonsoLS04/codigo-abierto' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
+      # Siempre el script de main: el código de una rama nunca corre con PROJECT_TOKEN (DT-9).
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
