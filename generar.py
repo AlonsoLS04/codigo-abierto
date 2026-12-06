@@ -338,6 +338,13 @@ def semana_ya_publicada(indice, hoy):
             continue
     return False
 
+def num(numero):
+    """Número visible de una edición: "015" -> "#15". Los archivos siguen con 3 dígitos."""
+    try:
+        return f"#{int(numero)}"
+    except (TypeError, ValueError):
+        return str(numero)
+
 def siguiente_numero(indice):
     if not indice:
         return 1
@@ -1028,7 +1035,7 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
         <a href="ediciones/{esc(e['numero'])}.html">
           <time datetime="{esc(e['fecha'])}">{esc(fecha_corta(e['fecha']))}</time>
           <div style="min-width:0">
-            <span class="n">Edición {esc(e['numero'])}</span>
+            <span class="n">Edición {esc(num(e['numero']))}</span>
             <h3>{esc(e['titulo'])}</h3>
             {resumen}
           </div>
@@ -1038,7 +1045,7 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
     if len(indice) > limite:
         pie = f"""
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver los {len(indice)} lunes</a>
+        <a class="btn-borde grande" href="archivo.html">Ver las {len(indice)} ediciones</a>
       </div>"""
     return f'<ol class="lunes">{filas}</ol>{pie}'
 
@@ -1064,7 +1071,7 @@ def render_archivo(indice):
             f"""
           <li>
             <a href="ediciones/{esc(e['numero'])}.html">
-              <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+              <div class="meta"><span class="n">{esc(num(e['numero']))}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
               <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
             </a>
           </li>"""
@@ -1117,7 +1124,7 @@ def html_semana(indice):
     e = indice[0]
     return f"""
       <a class="semana" href="ediciones/{esc(e['numero'])}.html">
-        <span class="meta"><span>Esta semana</span><span><span class="n">{esc(e['numero'])}</span> {esc(fecha_legible(e['fecha']))}</span></span>
+        <span class="meta"><span>Esta semana</span><span><span class="n">{esc(num(e['numero']))}</span> {esc(fecha_legible(e['fecha']))}</span></span>
         <h2>{esc(e['titulo'])}</h2>
         <p>{esc(e['resumen'])}</p>
         <span class="ir">Leer la edición</span>
@@ -1166,7 +1173,7 @@ def render_landing(indice):
 
   <section class="bloque" id="ediciones">
     <div class="wrap">
-      <h2 class="h2">Los últimos lunes</h2>
+      <h2 class="h2">Últimas ediciones</h2>
       {html_lista_ediciones(indice)}
     </div>
   </section>
@@ -1335,7 +1342,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
             f"""
         <li>
           <a href="{esc(e['numero'])}.html">
-            <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+            <div class="meta"><span class="n">{esc(num(e['numero']))}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
             <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
           </a>
         </li>"""
@@ -1404,7 +1411,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
     </div>
   </section>"""
 
-    titulo_pagina = f"Edición #{numero_str} — {portada.get('titulo','')} | Código Abierto"
+    titulo_pagina = f"Edición {num(numero_str)} — {portada.get('titulo','')} | Código Abierto"
     descripcion = resumen_corto(portada.get("cuerpo"), 150)
 
     return (
@@ -1419,7 +1426,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
   <section class="hero">
     <div class="hero-in" style="display:block;max-width:860px;padding:64px 20px">
       <div>
-        <p class="kicker">Edición {esc(numero_str)}, {esc(fecha_legible(fecha_iso))}</p>
+        <p class="kicker">Edición {esc(num(numero_str))}, {esc(fecha_legible(fecha_iso))}</p>
         <h1 style="font-size:var(--t-6xl);margin-top:18px;max-width:22ch">{esc(portada.get('titulo'))}</h1>
       </div>
     </div>
@@ -1537,7 +1544,7 @@ def render_correo(c, numero_str, fecha_iso, especial=False):
                 f'font-style:italic;font-size:18px;line-height:1.35;color:{C_TEXTO}">{esc(_frase(c["para_llevar"], 170))}</p>')
     previa = esc(_primer_parrafo(portada.get("cuerpo", ""), 120))
     etiqueta = (f'<span style="color:{C_MOSTAZA};font-weight:600">Edición especial</span>' if especial
-                else f'Edición <span style="color:{C_LILA}">{esc(numero_str)}</span>')
+                else f'Edición <span style="color:{C_LILA}">{esc(num(numero_str))}</span>')
     kicker = (f'<p style="margin:0 0 10px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_MOSTAZA}">'
               f'Fuera de calendario: lo más importante de esta semana, antes del lunes</p>') if especial else ""
     boton = "Visitar Código Abierto" if especial else "Leer la edición completa"
@@ -1606,7 +1613,7 @@ def enviar_correo(hoy=None):
         # Buttondown pide confirmar explícitamente el primer envío real de cada clave.
         cabeceras["X-Buttondown-Live-Dangerously"] = "true"
     datos = {
-        "subject": f"{e['numero']}: {e['titulo']}",
+        "subject": f"Edición {num(e['numero'])}: {e['titulo']}",
         "body": "<!-- buttondown-editor-mode: fancy -->\n" + render_correo(c, e["numero"], e["fecha"]),
         "status": "about_to_send" if enviar else "draft",
     }
