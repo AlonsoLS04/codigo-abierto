@@ -483,10 +483,13 @@ def resaltar(codigo, lenguaje=""):
 
 CSS = """
 :root{
-  --bg:#12111c; --fg:#f3f2f7; --card:#1d1b2b; --card2:#262338;
-  --muted:#a9a5be; --line:#332f47; --terminal:#0e0d16;
-  --violeta:#9b6cf5; --azul:#4f9dfb;
-  --kw:#c39cf8; --str:#7fe0a8; --fn:#8ec2fb; --cm:#8d88a5;
+  /* Paleta "Línea de lunes": ciruela de fondo, mostaza para actuar, lila para datos */
+  --bg:#1C1322; --fg:#F5EEF7; --card:#281B30; --card2:#33233D;
+  --muted:#BBA8C6; --line:#3D2B48; --terminal:#150E1A;
+  --acento:#F2B33D;   /* mostaza: botones, enlaces, el lunes actual */
+  --violeta:#C9A6E8;  /* lila: números de edición y rótulos */
+  --azul:#F2B33D;     /* los enlaces usan el mismo acento */
+  --kw:#D9B8F5; --str:#9FE3B8; --fn:#F6CB72; --cm:#9A87A6;
   /* Escala tipográfica fluida: crece con la pantalla entre 360 y 1280 px */
   --t-xs:clamp(.8125rem,.78rem + .15vw,.875rem);     /* 13-14: notas */
   --t-sm:clamp(.875rem,.84rem + .2vw,.9375rem);      /* 14-15: rótulos, metadatos */
@@ -512,9 +515,9 @@ CSS = """
 *{box-sizing:border-box;border-color:var(--line);}
 html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
-:focus-visible{outline:2px solid var(--violeta);outline-offset:3px;border-radius:4px;}
-.saltar{position:absolute;left:12px;top:-64px;z-index:10;background:var(--violeta);
-  color:var(--bg);padding:10px 16px;border-radius:var(--radio-control);font-weight:600;
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px;border-radius:4px;}
+.saltar{position:absolute;left:12px;top:-64px;z-index:10;background:var(--acento);
+  color:#21160A;padding:10px 16px;border-radius:var(--radio-control);font-weight:600;
   text-decoration:none;}
 .saltar:focus{top:12px;}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
@@ -537,7 +540,7 @@ a{color:inherit;}
   letter-spacing:0;margin:0;}
 /* Marca: cursor de código violeta tras el nombre */
 .cursor::after{content:"";display:inline-block;width:.42em;height:.11em;margin-left:.08em;
-  background:var(--violeta);vertical-align:baseline;}
+  background:var(--acento);vertical-align:baseline;}
 .muted{color:var(--muted);}
 
 /* Encabezado */
@@ -560,17 +563,14 @@ a{color:inherit;}
 .nav-top>a:not(.btn-borde):hover{color:var(--fg);}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:56px 56px;}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
 .hero-in{position:relative;max-width:1120px;margin:0 auto;padding:80px 20px 88px;
   display:grid;gap:48px;align-items:end;}
 @media(min-width:960px){.hero-in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;}}
 .kicker{font-family:var(--rotulo);font-size:var(--t-sm);font-weight:600;color:var(--azul);margin:0;}
-.hero h1{font-size:var(--t-display);font-weight:700;margin:18px 0 0;line-height:.98;letter-spacing:-.045em;}
-.lede{font-size:var(--t-lede);color:var(--muted);margin:22px 0 0;max-width:32rem;}
-.hero .form{margin-top:32px;max-width:28rem;}
+.hero h1{font-size:var(--t-display);font-weight:700;margin:0;line-height:.98;letter-spacing:-.04em;max-width:12ch;}
+.lede{font-size:var(--t-lede);color:var(--muted);margin:0;max-width:32rem;}
+.hero .form{margin-top:22px;max-width:30rem;}
 /* La edición de esta semana, en el hero */
 .semana{display:block;background:var(--card);border:1px solid var(--line);
   border-left:3px solid var(--violeta);border-radius:var(--radio);padding:26px;
@@ -682,9 +682,9 @@ section{scroll-margin-top:24px;}
 .form input:focus{outline:none;border-color:var(--violeta);
   box-shadow:0 0 0 3px rgba(155,108,245,.25);}
 .form button{height:50px;flex-shrink:0;border:0;border-radius:var(--radio-control);padding:0 24px;
-  background:var(--violeta);color:var(--bg);font-size:var(--t-base);font-weight:700;
+  background:var(--acento);color:#21160A;font-size:var(--t-base);font-weight:700;
   font-family:inherit;cursor:pointer;transition:background .2s;}
-.form button:hover{background:#b08cf8;}
+.form button:hover{background:#F6C565;}
 .form-nota{margin:12px 0 0;font-size:var(--t-xs);color:var(--muted);}
 .form-nota.err{color:#f87171;} .form-nota.ok{color:var(--azul);}
 
@@ -759,10 +759,37 @@ footer{border-top:1px solid var(--line);}
 .llevar{font-family:var(--f-lectura);font-weight:500;}
 .lede{text-wrap:pretty;}
 p{text-wrap:pretty;}
+
+/* Línea de lunes: las ediciones como semanas en una línea de tiempo */
+.lunes{list-style:none;margin:36px 0 0;padding:0;position:relative;--col:5.5rem;}
+.lunes::before{content:"";position:absolute;left:var(--col);top:8px;bottom:8px;width:2px;background:var(--line);}
+.lunes li{position:relative;}
+.lunes a{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:28px;
+  padding:0 0 30px;text-decoration:none;}
+.lunes li::before{content:"";position:absolute;left:calc(var(--col) - 5px);top:7px;width:12px;height:12px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--violeta);}
+.lunes li.hoy::before{background:var(--acento);border-color:var(--acento);
+  box-shadow:0 0 0 5px rgba(242,179,61,.18);}
+.lunes time{font-family:var(--f-titulo);font-weight:600;font-size:var(--t-sm);color:var(--muted);
+  text-align:right;padding-right:16px;font-variant-numeric:tabular-nums;}
+.lunes .n{font-family:var(--f-titulo);font-size:var(--t-sm);font-weight:600;color:var(--violeta);}
+.lunes h3{font-size:var(--t-xl);line-height:1.2;margin-top:2px;transition:color .2s;}
+.lunes li.hoy h3{font-size:var(--t-4xl);line-height:1.1;}
+.lunes p{font-family:var(--f-lectura);font-size:var(--t-base);color:#DCCFE3;margin-top:8px;max-width:62ch;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.lunes a:hover h3{color:var(--acento);}
+.lunes-pie{margin:0 0 0 calc(5.5rem + 30px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.lunes-pie p{color:var(--muted);font-size:var(--t-sm);}
+@media(max-width:600px){
+  .lunes{--col:4rem;}
+  .lunes a{column-gap:20px;padding-bottom:24px;}
+  .lunes time{padding-right:12px;}
+  .lunes-pie{margin-left:calc(4rem + 22px);}
+}
 """
 
 # Cambia cuando cambie CSS para que el navegador no use una copia vieja
-VERSION_CSS = "6.2"
+VERSION_CSS = "6.3"
 
 JS_REVEAL = """
 (function(){
@@ -951,30 +978,39 @@ def html_snippets(indice):
       </article>"""
     return salida
 
+def fecha_corta(fecha_iso):
+    try:
+        d = datetime.date.fromisoformat(fecha_iso)
+        return f"{d.day} {MESES[d.month-1][:3]}"
+    except Exception:
+        return fecha_iso
+
 def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
+    """Portada: las últimas ediciones como una línea de lunes."""
     if not indice:
         return ('<div class="vacio">La primera edición se publica el próximo lunes. '
                 'Suscríbete para no perdértela.</div>')
     filas = ""
     for i, e in enumerate(indice[:limite]):
+        resumen = f"<p>{esc(e['resumen'])}</p>" if i < 2 else ""
         filas += f"""
-      <li>
+      <li{' class="hoy"' if i == 0 else ''}>
         <a href="ediciones/{esc(e['numero'])}.html">
-          <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+          <time datetime="{esc(e['fecha'])}">{esc(fecha_corta(e['fecha']))}</time>
           <div style="min-width:0">
+            <span class="n">Edición {esc(e['numero'])}</span>
             <h3>{esc(e['titulo'])}</h3>
-            <p>{esc(e['resumen'])}</p>
+            {resumen}
           </div>
         </a>
       </li>"""
-    ver_todas = ""
+    pie = ""
     if len(indice) > limite:
-        ver_todas = f"""
-      <div class="ver-todas">
-        <p>Mostrando las {limite} más recientes de {len(indice)} ediciones.</p>
-        <a class="btn-borde grande" href="archivo.html">Ver todas las ediciones ({len(indice)})</a>
+        pie = f"""
+      <div class="lunes-pie">
+        <a class="btn-borde grande" href="archivo.html">Ver los {len(indice)} lunes</a>
       </div>"""
-    return f'<ul class="lista">{filas}</ul>{ver_todas}'
+    return f'<ol class="lunes">{filas}</ol>{pie}'
 
 def agrupar_por_mes(indice):
     """[(\"Noviembre 2026\", [ediciones...]), ...] del mes más reciente al más antiguo."""
@@ -1091,13 +1127,18 @@ def render_landing(indice):
 <main id="contenido">
   <section class="hero">
     <div class="hero-in">
+      <h1>Cada lunes, lo que importa de IA y datos.</h1>
       <div>
-        <p class="kicker">Newsletter semanal para LATAM</p>
-        <h1 class="cursor">Código Abierto</h1>
-        <p class="lede">IA, datos, automatización y marketing explicados por un analista de datos. Un correo cada lunes, sin relleno.</p>
+        <p class="lede">IA, datos, automatización y marketing para LATAM, explicados por un analista de datos. Un correo cada lunes, sin relleno.</p>
         {formulario("email-hero")}
       </div>
-      {html_semana(indice)}
+    </div>
+  </section>
+
+  <section class="bloque" id="ediciones">
+    <div class="wrap">
+      <h2 class="h2">Los últimos lunes</h2>
+      {html_lista_ediciones(indice)}
     </div>
   </section>
 
@@ -1118,16 +1159,6 @@ def render_landing(indice):
         <p class="sub">Los últimos snippets publicados. Cópialos y úsalos hoy mismo.</p>
       </div>
       <div class="rejilla-3">{html_snippets(indice)}</div>
-    </div>
-  </section>
-
-  <section class="bloque" id="ediciones">
-    <div class="wrap">
-      <div>
-        <h2 class="h2">Ediciones recientes</h2>
-        <p class="sub">Las últimas entregas publicadas cada lunes. Las anteriores están en el <a href="archivo.html" style="color:var(--azul)">archivo</a>.</p>
-      </div>
-      {html_lista_ediciones(indice)}
     </div>
   </section>
 
