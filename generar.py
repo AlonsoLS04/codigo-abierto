@@ -1150,7 +1150,7 @@ def render_archivo(indice):
 </main>
 
 <footer>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto. Hecho desde LATAM.</p></div>
+  <div class="copy"><p>© {datetime.date.today().year} Código Abierto.</p></div>
 </footer>
 """
         + pie_scripts()
@@ -1206,7 +1206,7 @@ def render_landing(indice):
 </header>
 
 <main id="contenido">
-  <section class="hero hero-marca">
+  <section class="hero hero-marca" id="suscribirse">
     <div class="hero-in">
       <h1>Código <span class="lila">Abierto</span></h1>
       <p class="lede">Cada lunes te cuento, en simple, lo que pasó esta semana con la IA, los datos y el marketing digital.</p>
@@ -1256,19 +1256,14 @@ def render_landing(indice):
   </section>
 </main>
 
-<footer id="suscribirse">
+<footer>
   <div class="wrap pie-grid">
-    <div>
-      <h2 class="h2" style="font-size:var(--t-4xl)">Únete a Código Abierto</h2>
-      <p class="sub">IA, datos y marketing en tu correo cada lunes por la mañana.</p>
-      <div style="max-width:28rem;margin-top:24px">{formulario("email-pie", compacto=True)}</div>
-    </div>
     <div>
       <h3 class="rotulo">Sígueme</h3>
       <ul class="redes">{redes}</ul>
     </div>
   </div>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto. Hecho desde LATAM.</p></div>
+  <div class="copy"><p>© {datetime.date.today().year} Código Abierto.</p></div>
 </footer>
 """
         + pie_scripts()
@@ -1509,7 +1504,7 @@ def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
       <div style="max-width:28rem;margin-top:24px">{formulario("email-edicion", compacto=True)}</div>
     </div>
   </div>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto. Hecho desde LATAM.</p></div>
+  <div class="copy"><p>© {datetime.date.today().year} Código Abierto.</p></div>
 </footer>
 """
         + pie_scripts()
