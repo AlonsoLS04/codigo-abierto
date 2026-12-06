@@ -825,7 +825,7 @@ p{text-wrap:pretty;}
 """
 
 # Cambia cuando cambie CSS para que el navegador no use una copia vieja
-VERSION_CSS = "6.5"
+VERSION_CSS = "6.6"
 
 JS_REVEAL = """
 (function(){
@@ -907,11 +907,16 @@ def cabeza(titulo, descripcion, url_canonica, raiz=""):
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>"""
 
-# Favicon "CA_" (HU-6.2): letras dibujadas como trazos, sin depender de fuentes; márgenes
-# iguales (7/64) y centrado óptico. Ciruela, C clara, A lila y guion bajo mostaza.
+# Favicon "CA_" (HU-6.2): C y A en Space Grotesk Bold convertidas a trazos (un favicon SVG no
+# carga fuentes web) y barra mostaza en la línea base, como el cursor del logo. Centrado por la
+# tinta: 71/512 px a cada lado y 170/512 arriba y abajo.
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="14" fill="#1C1322"/>
-<g transform="translate(7.00 21.66) scale(0.9398)"><path d="M15.72,5.18 A7.70,8.70 0 1 0 15.72,16.82" fill="none" stroke="#F5EEF7" stroke-width="4.6" stroke-linecap="butt"/><path d="M22.20,22.00 L29.90,0.00 L35.50,0.00 L43.20,22.00 L37.80,22.00 L35.90,16.40 L29.50,16.40 L27.60,22.00 Z M30.30,11.6 L35.10,11.6 L32.70,4.9 Z" fill="#C9A6E8" fill-rule="evenodd"/><rect x="46.2" y="18.00" width="7" height="4.0" fill="#F2B33D"/></g>
+<g transform="translate(7.492 42.273) scale(0.02935)">
+<path fill="#F5EEF7" d="M332 14Q202 14 126.0 -58.5Q50 -131 50 -266V-434Q50 -569 126.0 -641.5Q202 -714 332 -714Q461 -714 531.5 -643.5Q602 -573 602 -450V-444H472V-454Q472 -516 437.5 -556.0Q403 -596 332 -596Q262 -596 222.0 -553.0Q182 -510 182 -436V-264Q182 -191 222.0 -147.5Q262 -104 332 -104Q403 -104 437.5 -144.5Q472 -185 472 -246V-264H602V-250Q602 -127 531.5 -56.5Q461 14 332 14Z"/>
+<path fill="#C9A6E8" d="M652.0 0 836.0 -700H1066.0L1250.0 0H1114.0L1076.0 -154H826.0L788.0 0ZM857.0 -276H1045.0L960.0 -617H942.0Z"/>
+<rect fill="#F2B33D" x="1340.0" y="-100.0" width="280.0" height="100.0"/>
+</g>
 </svg>
 """
 
