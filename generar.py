@@ -36,7 +36,7 @@ URL_BASE = "https://alonsols04.github.io/codigo-abierto"
 # Suscripción por correo con Buttondown (épica 5). El username es público (va en la URL del
 # formulario); la clave de la API NO va aquí: es el secreto BUTTONDOWN_API_KEY de Actions.
 # Mientras el username esté vacío, el formulario avisa que las suscripciones abren pronto.
-BUTTONDOWN_USUARIO = ""
+BUTTONDOWN_USUARIO = "codigo-abierto"
 URL_SUSCRIPCION = (f"https://buttondown.com/api/emails/embed-subscribe/{BUTTONDOWN_USUARIO}"
                    if BUTTONDOWN_USUARIO else "")
 API_BUTTONDOWN = "https://api.buttondown.com/v1/emails"
