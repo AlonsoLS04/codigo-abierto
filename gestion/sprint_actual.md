@@ -13,11 +13,11 @@
 ## Historias comprometidas
 | ID | Historia | Puntos | Estado |
 |----|----------|--------|--------|
-| HU-0.1 ([#1](https://github.com/AlonsoLS04/codigo-abierto/issues/1)) | Kit ágil de Vuelto en el repo | 2 | 🔄 En curso |
-| BUG-2 ([#2](https://github.com/AlonsoLS04/codigo-abierto/issues/2)) | Faltan ediciones cuando Gemini está saturado | 3 | ⏳ Pendiente |
-| DT-3 ([#3](https://github.com/AlonsoLS04/codigo-abierto/issues/3)) | 429 de cuota: saltar de inmediato al respaldo | 2 | ⏳ Pendiente |
-| DT-4 ([#4](https://github.com/AlonsoLS04/codigo-abierto/issues/4)) | Tests de `generar.py` y CI | 2 | ⏳ Pendiente |
-| DT-5 ([#5](https://github.com/AlonsoLS04/codigo-abierto/issues/5)) | README al día | 1 | 🔄 En curso |
+| HU-0.1 ([#1](https://github.com/AlonsoLS04/codigo-abierto/issues/1)) | Kit ágil de Vuelto en el repo | 2 | ✅ Hecha (PR #6; falta el tablero, T3) |
+| BUG-2 ([#2](https://github.com/AlonsoLS04/codigo-abierto/issues/2)) | Faltan ediciones cuando Gemini está saturado | 3 | 🔄 En `main` (PR #9); se valida con la edición del lunes 7 |
+| DT-3 ([#3](https://github.com/AlonsoLS04/codigo-abierto/issues/3)) | 429 de cuota: saltar de inmediato al respaldo | 2 | 🔄 En `main` (PR #9); se valida con la edición del lunes 7 |
+| DT-4 ([#4](https://github.com/AlonsoLS04/codigo-abierto/issues/4)) | Tests de `generar.py` y CI | 2 | ✅ Hecha (PR #7, CI en verde en `main`) |
+| DT-5 ([#5](https://github.com/AlonsoLS04/codigo-abierto/issues/5)) | README al día | 1 | ✅ Hecha (PR #6) |
 | HU-1.1 ([#10](https://github.com/AlonsoLS04/codigo-abierto/issues/10)) | Solo las últimas ediciones en la portada | 3 | 🔄 PR #8 |
 | HU-1.2 ([#11](https://github.com/AlonsoLS04/codigo-abierto/issues/11)) | Archivo agrupado por mes | 5 | 🔄 PR #8 |
 | HU-2.1 ([#12](https://github.com/AlonsoLS04/codigo-abierto/issues/12)) | Listado compacto en móvil | 2 | 🔄 PR #8 |
@@ -33,10 +33,10 @@ Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3
 | T2 | Etiquetas, milestone "Sprint 1" e issues #1 a #5 en GitHub | HU-0.1 | ✅ | Hecho el 2026-12-06 |
 | T3 | Tablero de GitHub Projects (Backlog, Todo, In Progress, Done) con los issues | HU-0.1 | ⏳ | Lo crea el PO: la API disponible no permite crear tableros |
 | T4 | README al día | DT-5 | ✅ | Mismo PR que T1 |
-| T5 | `requirements*.txt`, tests con pytest y workflow de CI | DT-4 | 🔄 | PR #7 |
-| T6 | Reintentos de Gemini: 503 con espera larga, 404 se salta, 429 salta de inmediato, `GEMINI_MODEL`, JSON con 8192 tokens | BUG-2, DT-3 | 🔄 | PR #9 |
+| T5 | `requirements*.txt`, tests con pytest y workflow de CI | DT-4 | ✅ | PR #7 en `main` |
+| T6 | Reintentos de Gemini: 503 con espera larga, 404 se salta, 429 salta de inmediato, `GEMINI_MODEL`, JSON con 8192 tokens | BUG-2, DT-3 | ✅ | PR #9 en `main` |
 | T8 | Portada corta, archivo por mes, listado compacto y capturas en 3 anchos | HU-1.1, 1.2, 2.1, 2.3 | 🔄 | PR #8 (hilo de auditoría UX/UI) |
-| T7 | Segundo cron el martes que solo publica si la semana no tiene edición, e issue automático si falla | BUG-2 | 🔄 | PR #9 |
+| T7 | Segundo cron el martes que solo publica si la semana no tiene edición, e issue automático si falla | BUG-2 | ✅ | PR #9 en `main`. Validar en Actions el lunes 7 (y que el martes 8 termine sin publicar) |
 
 Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 
@@ -54,6 +54,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 | Fecha | Hecho | Siguiente | Bloqueos |
 |-------|-------|-----------|----------|
 | 2026-12-06 | Revisión del proyecto, diagnóstico de Actions y backlog aprobado por el PO. Issues #1 a #5 y #10 a #24, milestone "Sprint 1". PR #6 (kit), #7 (tests y CI), #8 (UX/UI) y #9 (Gemini) abiertos | Merge de los PR con OK del PO | El PO crea el tablero de GitHub Projects (T3) |
+| 2026-12-06 | Merge de PR #6, #7 y #9 con OK del PO; CI en verde en `main`; issues #1 a #5 cerrados | Validar BUG-2 y DT-3 con la edición del lunes 7 en Actions; rebase y revisión del PR #8 | Tablero (T3) |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
