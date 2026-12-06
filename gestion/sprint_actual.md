@@ -69,6 +69,9 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
   hecha por él). Entran HU-5.2 (2), HU-5.4 (5), HU-5.5 (3) y HU-5.6 (2): el sprint pasa a **44 puntos**. La clave
   vive solo en el secreto `BUTTONDOWN_API_KEY`; los correos de los suscriptores quedan en Buttondown, nunca en el repo.
   Se enlaza con HU-7.3 (#40: consentimiento, double opt-in y clave solo como secreto).
+- **2026-12-06 · Pedido del PO (dentro de HU-5.4, sin cambio de puntos):** el correo llega **siempre el lunes a las
+  7:00 (Lima)**. La edición se arma el domingo a las 12:00 y Buttondown la programa para el lunes a las 7:00; el cron
+  del lunes queda como respaldo. El envío automático está activo (`BUTTONDOWN_MODO=enviar`, creada por el PO).
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |

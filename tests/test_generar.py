@@ -320,20 +320,22 @@ def test_enviar_sin_clave_no_hace_nada(monkeypatch):
 @pytest.mark.parametrize("modo,estado,marca", [("", "draft", "borrador"), ("enviar", "about_to_send", "enviado")])
 def test_enviar_borrador_por_defecto_y_envio_real(tmp_path, monkeypatch, modo, estado, marca):
     import datetime
+    from zoneinfo import ZoneInfo
+    lunes_tarde = datetime.datetime(2026, 12, 7, 18, 0, tzinfo=ZoneInfo("America/Lima"))
     indice = _indice_temporal(tmp_path, monkeypatch, {"numero": "016", "fecha": "2026-12-07", "titulo": "Gran noticia"})
     monkeypatch.setenv("BUTTONDOWN_API_KEY", "clave-falsa")
     monkeypatch.setenv("BUTTONDOWN_MODO", modo)
     llamadas = []
     monkeypatch.setattr(generar.requests, "post",
                         lambda url, json, headers, timeout: llamadas.append((json, headers)) or _Respuesta())
-    assert generar.enviar_correo(hoy=datetime.date(2026, 12, 7)) == marca
+    assert generar.enviar_correo(ahora=lunes_tarde) == marca
     datos, cabeceras = llamadas[0]
     assert datos["status"] == estado and datos["subject"] == "016: Gran noticia"
     assert cabeceras["Authorization"] == "Token clave-falsa"
     assert ("X-Buttondown-Live-Dangerously" in cabeceras) == (modo == "enviar")
     assert json.loads(indice.read_text())[0]["correo"] == marca
     # segunda vez: no se repite
-    assert generar.enviar_correo(hoy=datetime.date(2026, 12, 7)) is None and len(llamadas) == 1
+    assert generar.enviar_correo(ahora=lunes_tarde) is None and len(llamadas) == 1
 
 
 def test_enviar_no_manda_ediciones_viejas(tmp_path, monkeypatch):
@@ -359,3 +361,25 @@ def test_pagina_gracias_no_se_indexa_y_enlaza_la_ultima_edicion():
     html = generar.render_gracias(indice)
     assert '<meta name="robots" content="noindex">' in html
     assert 'href="ediciones/015.html"' in html and "Ya estás" in html
+
+
+def test_fecha_de_edicion_domingo_es_el_lunes_siguiente():
+    import datetime as dt
+    assert generar.fecha_de_edicion(dt.date(2026, 12, 6)) == dt.date(2026, 12, 7)   # domingo
+    assert generar.fecha_de_edicion(dt.date(2026, 12, 7)) == dt.date(2026, 12, 7)   # lunes
+    assert generar.fecha_de_edicion(dt.date(2026, 12, 8)) == dt.date(2026, 12, 8)   # martes
+
+
+def test_enviar_antes_de_las_7_programa_para_el_lunes(tmp_path, monkeypatch):
+    import datetime
+    from zoneinfo import ZoneInfo
+    _indice_temporal(tmp_path, monkeypatch, {"numero": "016", "fecha": "2026-12-07", "titulo": "x"})
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "clave-falsa")
+    monkeypatch.setenv("BUTTONDOWN_MODO", "enviar")
+    llamadas = []
+    monkeypatch.setattr(generar.requests, "post",
+                        lambda url, json, headers, timeout: llamadas.append(json) or _Respuesta())
+    domingo = datetime.datetime(2026, 12, 6, 13, 0, tzinfo=ZoneInfo("America/Lima"))
+    assert generar.enviar_correo(ahora=domingo) == "programado"
+    assert llamadas[0]["status"] == "scheduled"
+    assert llamadas[0]["publish_date"] == "2026-12-07T12:00:00Z"      # 7:00 de Lima
