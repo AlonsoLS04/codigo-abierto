@@ -333,7 +333,7 @@ def test_enviar_borrador_por_defecto_y_envio_real(tmp_path, monkeypatch, modo, e
                         lambda url, json, headers, timeout: llamadas.append((json, headers)) or _Respuesta())
     assert generar.enviar_correo(ahora=lunes_tarde) == marca
     datos, cabeceras = llamadas[0]
-    assert datos["status"] == estado and datos["subject"] == "016: Gran noticia"
+    assert datos["status"] == estado and datos["subject"] == "Edición #16: Gran noticia"
     assert cabeceras["Authorization"] == "Token clave-falsa"
     assert ("X-Buttondown-Live-Dangerously" in cabeceras) == (modo == "enviar")
     assert json.loads(indice.read_text())[0]["correo"] == marca
@@ -365,6 +365,10 @@ def test_pagina_gracias_no_se_indexa_y_enlaza_la_ultima_edicion():
     assert '<meta name="robots" content="noindex">' in html
     assert 'href="ediciones/015.html"' in html and "Ya estás" in html
 
+
+def test_num_visible_sin_ceros():
+    assert generar.num("015") == "#15"
+    assert generar.num("100") == "#100"
 
 def test_fecha_de_edicion_domingo_es_el_lunes_siguiente():
     import datetime as dt

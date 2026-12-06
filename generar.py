@@ -341,7 +341,7 @@ def indice_publico(indice):
     return sorted(indice + especiales, key=lambda e: e.get("fecha", ""), reverse=True)
 
 def etiqueta_corta(e):
-    return "Especial" if e.get("especial") else e["numero"]
+    return "Especial" if e.get("especial") else num(e["numero"])
 
 def semana_ya_publicada(indice, hoy):
     """True si el historial ya tiene una edición en la misma semana ISO que hoy.
@@ -356,6 +356,13 @@ def semana_ya_publicada(indice, hoy):
         except (KeyError, ValueError, TypeError):
             continue
     return False
+
+def num(numero):
+    """Número visible de una edición: "015" -> "#15". Los archivos siguen con 3 dígitos."""
+    try:
+        return f"#{int(numero)}"
+    except (TypeError, ValueError):
+        return str(numero)
 
 HORA_ENVIO = datetime.time(7, 0)   # el correo llega los lunes a esta hora de Lima (pedido del PO)
 
@@ -829,7 +836,7 @@ p{text-wrap:pretty;}
 .hero-marca .hero-in{display:block;max-width:820px;text-align:center;padding:88px 20px 96px;}
 .hero-marca .kicker{color:var(--violeta);}
 .hero-marca h1{max-width:none;margin:18px auto 0;font-size:var(--t-display);letter-spacing:-.045em;}
-.hero-marca h1 .lila{color:var(--violeta);}
+.hero-marca h1 .lila,.marca .lila{color:var(--violeta);}
 .hero-marca h1::after{content:"";display:inline-block;width:.36em;height:.09em;margin-left:.06em;background:var(--acento);}
 .hero-marca .lede{margin:22px auto 0;max-width:34rem;}
 .hero-marca .form{margin:32px auto 0;max-width:30rem;text-align:left;}
@@ -837,7 +844,7 @@ p{text-wrap:pretty;}
 """
 
 # Cambia cuando cambie CSS para que el navegador no use una copia vieja
-VERSION_CSS = "6.4"
+VERSION_CSS = "6.6"
 
 JS_REVEAL = """
 (function(){
@@ -913,15 +920,30 @@ def cabeza(titulo, descripcion, url_canonica, raiz=""):
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 {FUENTES_LINK}
+<link rel="icon" href="{raiz}assets/favicon.svg?v={VERSION_CSS}" type="image/svg+xml">
 <link rel="stylesheet" href="{raiz}assets/estilos.css?v={VERSION_CSS}">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>"""
 
+# Favicon "CA_" (HU-6.2): C y A en Space Grotesk Bold convertidas a trazos (un favicon SVG no
+# carga fuentes web) y barra mostaza en la línea base, como el cursor del logo. Centrado por la
+# tinta: 71/512 px a cada lado y 170/512 arriba y abajo.
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#1C1322"/>
+<g transform="translate(7.492 42.273) scale(0.02935)">
+<path fill="#F5EEF7" d="M332 14Q202 14 126.0 -58.5Q50 -131 50 -266V-434Q50 -569 126.0 -641.5Q202 -714 332 -714Q461 -714 531.5 -643.5Q602 -573 602 -450V-444H472V-454Q472 -516 437.5 -556.0Q403 -596 332 -596Q262 -596 222.0 -553.0Q182 -510 182 -436V-264Q182 -191 222.0 -147.5Q262 -104 332 -104Q403 -104 437.5 -144.5Q472 -185 472 -246V-264H602V-250Q602 -127 531.5 -56.5Q461 14 332 14Z"/>
+<path fill="#C9A6E8" d="M652.0 0 836.0 -700H1066.0L1250.0 0H1114.0L1076.0 -154H826.0L788.0 0ZM857.0 -276H1045.0L960.0 -617H942.0Z"/>
+<rect fill="#F2B33D" x="1340.0" y="-100.0" width="280.0" height="100.0"/>
+</g>
+</svg>
+"""
+
 def escribir_estilos():
     """DT-1: una sola hoja de estilos para todo el sitio (docs/assets/estilos.css)."""
     (DIR_DOCS / "assets").mkdir(parents=True, exist_ok=True)
     (DIR_DOCS / "assets" / "estilos.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+    (DIR_DOCS / "assets" / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
 
 def pie_scripts():
     return f"<script>{JS_FORM}</script>\n</body>\n</html>"
@@ -1054,7 +1076,7 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
         <a href="ediciones/{esc(e['numero'])}.html">
           <time datetime="{esc(e['fecha'])}">{esc(fecha_corta(e['fecha']))}</time>
           <div style="min-width:0">
-            <span class="n">{"Edición especial" if e.get("especial") else "Edición " + esc(e['numero'])}</span>
+            <span class="n">{"Edición especial" if e.get("especial") else "Edición " + esc(num(e['numero']))}</span>
             <h3>{esc(e['titulo'])}</h3>
             {resumen}
           </div>
@@ -1064,7 +1086,7 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
     if len(indice) > limite:
         pie = f"""
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver los {sum(1 for e in indice if not e.get("especial"))} lunes</a>
+        <a class="btn-borde grande" href="archivo.html">Ver las {len(indice)} ediciones</a>
       </div>"""
     return f'<ol class="lunes">{filas}</ol>{pie}'
 
@@ -1090,7 +1112,7 @@ def render_archivo(indice):
             f"""
           <li>
             <a href="ediciones/{esc(e['numero'])}.html">
-              <div class="meta"><span class="n">{"Especial" if e.get("especial") else "#" + esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+              <div class="meta"><span class="n">{"Especial" if e.get("especial") else esc(num(e['numero']))}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
               <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
             </a>
           </li>"""
@@ -1113,7 +1135,7 @@ def render_archivo(indice):
         )
         + f"""
 <header class="top">
-  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <a class="btn-borde" href="./">Inicio</a>
 </header>
 
@@ -1173,7 +1195,7 @@ def render_landing(indice):
         )
         + f"""
 <header class="top">
-  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <nav class="nav-top" aria-label="Principal">
     <a href="archivo.html">Archivo</a>
     <a class="btn-borde" href="#suscribirse">Suscribirme</a>
@@ -1183,7 +1205,6 @@ def render_landing(indice):
 <main id="contenido">
   <section class="hero hero-marca">
     <div class="hero-in">
-      <p class="kicker">Newsletter semanal</p>
       <h1>Código <span class="lila">Abierto</span></h1>
       <p class="lede">Cada lunes te cuento, en simple, lo que pasó esta semana con la IA, los datos y el marketing digital.</p>
       {formulario("email-hero")}
@@ -1192,7 +1213,7 @@ def render_landing(indice):
 
   <section class="bloque" id="ediciones">
     <div class="wrap">
-      <h2 class="h2">Los últimos lunes</h2>
+      <h2 class="h2">Últimas ediciones</h2>
       {html_lista_ediciones(indice)}
     </div>
   </section>
@@ -1260,7 +1281,7 @@ def render_gracias(indice):
             '<meta name="author"', '<meta name="robots" content="noindex">\n<meta name="author"', 1)
         + f"""
 <header class="top">
-  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <nav class="nav-top" aria-label="Principal">
     <a href="archivo.html">Archivo</a>
   </nav>
@@ -1361,7 +1382,7 @@ def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
             f"""
         <li>
           <a href="{esc(e['numero'])}.html">
-            <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
+            <div class="meta"><span class="n">{esc(num(e['numero']))}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
             <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
           </a>
         </li>"""
@@ -1431,14 +1452,14 @@ def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
   </section>"""
 
     titulo_pagina = (f"Edición especial — {portada.get('titulo','')} | Código Abierto" if especial
-                     else f"Edición #{numero_str} — {portada.get('titulo','')} | Código Abierto")
+                     else f"Edición {num(numero_str)} — {portada.get('titulo','')} | Código Abierto")
     descripcion = resumen_corto(portada.get("cuerpo"), 150)
 
     return (
         cabeza(titulo_pagina, descripcion, f"{URL_BASE}/ediciones/{numero_str}.html", raiz="../")
         + f"""
 <header class="top">
-  <a class="marca" href="../"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="../"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <a class="btn-borde" href="../archivo.html">Todas las ediciones</a>
 </header>
 
@@ -1446,7 +1467,7 @@ def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
   <section class="hero">
     <div class="hero-in" style="display:block;max-width:860px;padding:64px 20px">
       <div>
-        <p class="kicker">{"Edición especial" if especial else "Edición " + esc(numero_str)}, {esc(fecha_legible(fecha_iso))}</p>
+        <p class="kicker">{"Edición especial" if especial else "Edición " + esc(num(numero_str))}, {esc(fecha_legible(fecha_iso))}</p>
         <h1 style="font-size:var(--t-6xl);margin-top:18px;max-width:22ch">{esc(portada.get('titulo'))}</h1>
       </div>
     </div>
@@ -1572,7 +1593,7 @@ def render_correo(c, numero_str, fecha_iso, especial=False):
                 f'font-style:italic;font-size:18px;line-height:1.35;color:{C_TEXTO}">{esc(_frase(c["para_llevar"], 170))}</p>')
     previa = esc(_primer_parrafo(portada.get("cuerpo", ""), 120))
     etiqueta = (f'<span style="color:{C_MOSTAZA};font-weight:600">Edición especial</span>' if especial
-                else f'Edición <span style="color:{C_LILA}">{esc(numero_str)}</span>')
+                else f'Edición <span style="color:{C_LILA}">{esc(num(numero_str))}</span>')
     kicker = (f'<p style="margin:0 0 10px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_MOSTAZA}">'
               f'Fuera de calendario: lo más importante de esta semana, antes del lunes</p>') if especial else ""
     boton = "Leer la edición completa"
@@ -1643,7 +1664,7 @@ def enviar_correo(hoy=None, ahora=None):
         # Buttondown pide confirmar explícitamente el primer envío real de cada clave.
         cabeceras["X-Buttondown-Live-Dangerously"] = "true"
     datos = {
-        "subject": f"{e['numero']}: {e['titulo']}",
+        "subject": f"Edición {num(e['numero'])}: {e['titulo']}",
         "body": "<!-- buttondown-editor-mode: fancy -->\n" + render_correo(c, e["numero"], e["fecha"]),
         "status": "about_to_send" if enviar else "draft",
     }
