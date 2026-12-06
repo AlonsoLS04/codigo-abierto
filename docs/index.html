@@ -50,6 +50,16 @@
       <h2 class="h2">Últimas ediciones</h2>
       <ol class="lunes">
       <li class="hoy">
+        <a href="ediciones/016.html">
+          <time datetime="2026-12-07">7 dic</time>
+          <div style="min-width:0">
+            <span class="n">Edición #16</span>
+            <h3>El fin de Anything y la resaca del &#x27;vibe-coding&#x27;</h3>
+            <p>La startup de creación de aplicaciones mediante IA, Anything, ha anunciado el cierre definitivo de sus operaciones apenas un año después de haber alcanzado una…</p>
+          </div>
+        </a>
+      </li>
+      <li>
         <a href="ediciones/especial-2026-12-06.html">
           <time datetime="2026-12-06">6 dic</time>
           <div style="min-width:0">
@@ -65,7 +75,7 @@
           <div style="min-width:0">
             <span class="n">Edición #15</span>
             <h3>La carrera armamentista de la IA llega a la infraestructura crítica</h3>
-            <p>La semana ha estado marcada por una creciente preocupación sobre la seguridad y el control de la inteligencia artificial. Mientras OpenAI y Anthropic piden límites a la…</p>
+            
           </div>
         </a>
       </li>
@@ -78,19 +88,9 @@
             
           </div>
         </a>
-      </li>
-      <li>
-        <a href="ediciones/013.html">
-          <time datetime="2026-11-16">16 nov</time>
-          <div style="min-width:0">
-            <span class="n">Edición #13</span>
-            <h3>La era de los agentes autónomos: entre la innovación y el riesgo legal</h3>
-            
-          </div>
-        </a>
       </li></ol>
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver las 16 ediciones</a>
+        <a class="btn-borde grande" href="archivo.html">Ver las 17 ediciones</a>
       </div>
     </div>
   </section>
@@ -139,6 +139,23 @@
       <article class="snip">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip de la edición 016</p>
+            <h3>Filtrado rápido de outliers con el rango intercuartílico (IQR)</h3>
+          </div>
+          <span class="chip">Python</span>
+        </header>
+        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cm"># Filtrar outliers numéricos con la regla del IQR</span>
+q1 = df<span class="str">[&#x27;ventas&#x27;]</span>.<span class="fn">quantile</span>(<span class="nm">0.25</span>)
+q3 = df<span class="str">[&#x27;ventas&#x27;]</span>.<span class="fn">quantile</span>(<span class="nm">0.75</span>)
+iqr = q3 - q1
+df_limpio = df<span class="str">[(df[&#x27;ventas&#x27;]</span> &gt;= q1 - <span class="nm">1.5</span> * iqr) &amp; (df<span class="str">[&#x27;ventas&#x27;]</span> &lt;= q3 + <span class="nm">1.5</span> * iqr)]</code></pre>
+        <p class="snip-pie">Utiliza este método en la fase de exploración de datos en Python para remover valores atípicos que puedan sesgar tus promedios o el entrenamiento de modelos. <a href="ediciones/016.html">Ver la edición 016</a></p>
+      </article>
+      <article class="snip">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip de la edición 015</p>
             <h3>Detección rápida de sesgo en modelos</h3>
           </div>
@@ -166,22 +183,6 @@ model = sm.<span class="fn">Tobit</span>(y, X)
 results = model.<span class="fn">fit</span>()
 <span class="fn">print</span>(results.<span class="fn">summary</span>()) <span class="cm"># Identifica el sesgo real en salarios</span></code></pre>
         <p class="snip-pie">Usa regresiones truncadas o Tobit cuando tus datos de análisis tengan límites (como salarios máximos o ventas mínimas) para evitar subestimar los efectos reales. <a href="ediciones/014.html">Ver la edición 014</a></p>
-      </article>
-      <article class="snip">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip de la edición 013</p>
-            <h3>Cálculo de Markov en Python</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-P = np.<span class="fn">array</span>(<span class="str">[[0.7, 0.2, 0.1]</span>,
-              <span class="str">[0.3, 0.4, 0.3]</span>,
-              <span class="str">[0.2, 0.3, 0.5]</span>])
-<span class="cm"># Multiplicar estado actual por matriz de transición</span>
-estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
-        <p class="snip-pie">Úsalo para modelar probabilidades de transición entre estados (ej. clientes activos, churn, inactivos) de forma eficiente con NumPy. <a href="ediciones/013.html">Ver la edición 013</a></p>
       </article></div>
     </div>
   </section>

@@ -1,5 +1,19 @@
 [
   {
+    "numero": "016",
+    "fecha": "2026-12-07",
+    "titulo": "El fin de Anything y la resaca del 'vibe-coding'",
+    "resumen": "La startup de creación de aplicaciones mediante IA, Anything, ha anunciado el cierre definitivo de sus operaciones apenas un año después de haber alcanzado una…",
+    "tip": {
+      "titulo": "Filtrado rápido de outliers con el rango intercuartílico (IQR)",
+      "herramienta": "Python",
+      "codigo": "import pandas as pd\n\n# Filtrar outliers numéricos con la regla del IQR\nq1 = df['ventas'].quantile(0.25)\nq3 = df['ventas'].quantile(0.75)\niqr = q3 - q1\ndf_limpio = df[(df['ventas'] >= q1 - 1.5 * iqr) & (df['ventas'] <= q3 + 1.5 * iqr)]",
+      "cuerpo": "Utiliza este método en la fase de exploración de datos en Python para remover valores atípicos que puedan sesgar tus promedios o el entrenamiento de modelos."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/016.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/016.html"
+  },
+  {
     "numero": "015",
     "fecha": "2026-11-30",
     "titulo": "La carrera armamentista de la IA llega a la infraestructura crítica",
