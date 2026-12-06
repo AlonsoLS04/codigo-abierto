@@ -87,7 +87,9 @@ M_ESTADO = """mutation($p:ID!, $i:ID!, $f:ID!, $o:String!) {
 def main():
     token = os.environ.get("PROJECT_TOKEN")
     if not token:
-        raise SystemExit("Falta el secreto PROJECT_TOKEN (token clásico con permisos project y repo).")
+        print("::warning::Falta el secreto PROJECT_TOKEN (token clásico con permisos project y repo). "
+              "El tablero no se actualizó.")
+        return 0
     owner_p = os.environ.get("PROJECT_OWNER", "AlonsoLS04")
     numero = int(os.environ.get("PROJECT_NUMBER", "4"))
     repo = os.environ["GITHUB_REPOSITORY"]
