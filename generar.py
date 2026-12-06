@@ -1144,7 +1144,7 @@ def render_landing(indice):
     <div class="hero-in">
       <p class="kicker">Newsletter semanal para LATAM</p>
       <h1>Código <span class="lila">Abierto</span></h1>
-      <p class="lede">Cada lunes, lo que importa de IA, datos, automatización y marketing, explicado por un analista de datos.</p>
+      <p class="lede">Cada lunes te cuento, en simple, lo que pasó esta semana con la IA, los datos y el marketing digital.</p>
       {formulario("email-hero")}
     </div>
   </section>
