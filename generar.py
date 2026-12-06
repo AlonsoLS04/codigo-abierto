@@ -1488,19 +1488,32 @@ def _frase(texto, limite):
 def _primer_parrafo(texto, limite=230):
     return resumen_corto((texto or "").split("\n\n")[0], limite=limite)
 
-def render_correo(c, numero_str, fecha_iso):
-    """Correo compacto de la edición, según la maqueta aprobada por el PO."""
-    url = f"{URL_BASE}/ediciones/{numero_str}.html"
+def render_correo(c, numero_str, fecha_iso, especial=False):
+    """Correo compacto de la edición, según la maqueta aprobada por el PO.
+    especial=True: edición fuera del calendario, sin página en la web. Los titulares
+    enlazan a su fuente y el botón lleva a la portada."""
+    url = f"{URL_BASE}/" if especial else f"{URL_BASE}/ediciones/{numero_str}.html"
     portada = c.get("portada", {}) or {}
     titulo = esc(portada.get("titulo") or c.get("titulo", ""))
+    def fuente(h):
+        if not (especial and h.get("fuente")):
+            return ""
+        return (f'<br><span style="font-family:{F_UI};font-size:12px;color:{C_SUAVE}">'
+                f'{esc(h["fuente"])}</span>')
     filas = ""
     for clave, nombre in SECCIONES_CORREO:
         for h in (c.get(clave) or [])[:2]:
             filas += f"""
 <tr><td style="padding:9px 0;border-bottom:1px solid {C_LINEA};width:118px;vertical-align:top;font-family:{F_UI};font-size:12px;font-weight:600;color:{C_LILA}">{esc(nombre)}</td>
-<td style="padding:9px 0 9px 12px;border-bottom:1px solid {C_LINEA};vertical-align:top"><a href="{esc(url)}" style="font-family:{F_TITULO};font-size:15px;font-weight:600;line-height:1.3;color:{C_TEXTO};text-decoration:none">{esc(h.get('titulo', ''))}</a></td></tr>"""
+<td style="padding:9px 0 9px 12px;border-bottom:1px solid {C_LINEA};vertical-align:top"><a href="{esc((h.get('enlace') or url) if especial else url)}" style="font-family:{F_TITULO};font-size:15px;font-weight:600;line-height:1.3;color:{C_TEXTO};text-decoration:none">{esc(h.get('titulo', ''))}</a>{fuente(h)}</td></tr>"""
     dato, tip = c.get("dato") or {}, c.get("tip_analista") or {}
     tarjetas = ""
+    if especial:
+        tip_texto = (f'<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">'
+                     f'{esc(_frase(tip.get("cuerpo", ""), 150))}</p>')
+    else:
+        tip_texto = (f'<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">'
+                     f'El código, listo para copiar, está en la web. <a href="{esc(url)}" style="color:{C_MOSTAZA}">Ver el código</a></p>')
     if dato.get("cifra") or tip.get("titulo"):
         celda = (f'style="width:50%;vertical-align:top;background:{C_CARD};border:1px solid {C_LINEA};'
                  f'border-radius:10px;padding:14px 16px"')
@@ -1510,7 +1523,7 @@ def render_correo(c, numero_str, fecha_iso):
                if dato.get("cifra") else "")
         der = (f"""<td {celda}><p style="margin:0;font-family:{F_UI};font-size:12px;color:{C_SUAVE}">Tip del analista</p>
 <p style="margin:4px 0 0;font-family:{F_TITULO};font-size:15px;font-weight:600;line-height:1.3;color:{C_TEXTO}">{esc(tip.get('titulo', ''))}</p>
-<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">El código, listo para copiar, está en la web. <a href="{esc(url)}" style="color:{C_MOSTAZA}">Ver el código</a></p></td>"""
+{tip_texto}</td>"""
                if tip.get("titulo") else "")
         hueco = '<td style="width:12px;font-size:0;line-height:0">&nbsp;</td>' if izq and der else ""
         tarjetas = f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;border-collapse:separate"><tr>{izq}{hueco}{der}</tr></table>"""
@@ -1523,16 +1536,21 @@ def render_correo(c, numero_str, fecha_iso):
         cita = (f'<p style="margin:18px 0 0;padding-left:14px;border-left:3px solid {C_MOSTAZA};font-family:{F_CITA};'
                 f'font-style:italic;font-size:18px;line-height:1.35;color:{C_TEXTO}">{esc(_frase(c["para_llevar"], 170))}</p>')
     previa = esc(_primer_parrafo(portada.get("cuerpo", ""), 120))
-    return f"""<div style="display:none;max-height:0;overflow:hidden;opacity:0">{previa}</div>
+    etiqueta = (f'<span style="color:{C_MOSTAZA};font-weight:600">Edición especial</span>' if especial
+                else f'Edición <span style="color:{C_LILA}">{esc(numero_str)}</span>')
+    kicker = (f'<p style="margin:0 0 10px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_MOSTAZA}">'
+              f'Fuera de calendario: lo más importante de esta semana, antes del lunes</p>') if especial else ""
+    boton = "Visitar Código Abierto" if especial else "Leer la edición completa"
+    return _fijar_color_enlaces(f"""<div style="display:none;max-height:0;overflow:hidden;opacity:0">{previa}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C_BG}"><tr><td align="center" style="padding:20px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:{C_BG};border:1px solid {C_LINEA};border-radius:12px">
 <tr><td style="padding:16px 28px 12px;border-bottom:1px solid {C_LINEA}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td style="font-family:{F_TITULO};font-size:17px;font-weight:700;color:{C_TEXTO}">Código Abierto<span style="color:{C_MOSTAZA}">_</span></td>
-<td align="right" style="font-family:{F_UI};font-size:13px;color:{C_SUAVE}">Edición <span style="color:{C_LILA}">{esc(numero_str)}</span>, {esc(fecha_legible(fecha_iso))}</td>
+<td align="right" style="font-family:{F_UI};font-size:13px;color:{C_SUAVE}">{etiqueta}, {esc(fecha_legible(fecha_iso))}</td>
 </tr></table></td></tr>
 <tr><td style="padding:22px 28px 26px">
-<h1 style="margin:0;font-family:{F_TITULO};font-size:25px;font-weight:700;line-height:1.15;color:{C_TEXTO}">{titulo}</h1>
+{kicker}<h1 style="margin:0;font-family:{F_TITULO};font-size:25px;font-weight:700;line-height:1.15;color:{C_TEXTO}">{titulo}</h1>
 <p style="margin:10px 0 0;font-family:{F_UI};font-size:15px;line-height:1.5;color:{C_CLARO}">{esc(_frase(portada.get("cuerpo", ""), 240))}</p>
 {latam}
 <p style="margin:22px 0 6px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_SUAVE}">Las noticias de la semana</p>
@@ -1540,12 +1558,20 @@ def render_correo(c, numero_str, fecha_iso):
 {tarjetas}
 {cita}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr><td style="background:{C_MOSTAZA};border-radius:10px">
-<a href="{esc(url)}" style="display:inline-block;padding:12px 20px;font-family:{F_UI};font-size:15px;font-weight:600;color:{C_SOBRE_MOSTAZA};text-decoration:none">Leer la edición completa</a></td></tr></table>
+<a href="{esc(url)}" style="display:inline-block;padding:12px 20px;font-family:{F_UI};font-size:15px;font-weight:600;color:{C_SOBRE_MOSTAZA};text-decoration:none">{boton}</a></td></tr></table>
 </td></tr>
 <tr><td style="padding:12px 28px 16px;border-top:1px solid {C_LINEA};font-family:{F_UI};font-size:12px;line-height:1.5;color:{C_SUAVE}">
-Te llega cada lunes porque te suscribiste a Código Abierto. <a href="{{{{ unsubscribe_url }}}}" style="color:{C_MOSTAZA}">Darme de baja</a> o <a href="{esc(url)}" style="color:{C_MOSTAZA}">ver en el navegador</a>.
+Te llega cada lunes porque te suscribiste a Código Abierto. <a href="{{{{ unsubscribe_url }}}}" style="color:{C_MOSTAZA}">Darme de baja</a> o <a href="{esc(url)}" style="color:{C_MOSTAZA}">{"visitar la web" if especial else "verla en la web"}</a>.
 </td></tr>
-</table></td></tr></table>"""
+</table></td></tr></table>""")
+
+def _fijar_color_enlaces(html_correo):
+    """Buttondown pinta todos los <a> con su color de marca y pisa el estilo en línea.
+    Un <span> con el color adentro del enlace sí se respeta en Gmail, Outlook y Apple Mail."""
+    return re.sub(
+        r'(<a [^>]*?style="[^"]*?(?<![-\w])color:([^;"]+)[^"]*"[^>]*>)(.*?)</a>',
+        lambda m: f'{m.group(1)}<span style="color:{m.group(2)}">{m.group(3)}</span></a>',
+        html_correo, flags=re.S)
 
 def enviar_correo(hoy=None):
     """HU-5.4 y HU-5.6: manda la última edición a Buttondown.
@@ -1593,6 +1619,31 @@ def enviar_correo(hoy=None):
     print(f"Edición {e['numero']} " + ("enviada a los suscriptores." if enviar
           else "guardada como borrador en Buttondown (modo prueba)."))
     return e["correo"]
+
+def enviar_especial(hoy=None):
+    """Edición especial fuera del calendario (pedido del PO, 2026-12-06): noticias de esta
+    semana con Gemini, SOLO como borrador en Buttondown. No publica en la web, no toca
+    docs/ ni la numeración, así que la edición del lunes sale como siempre."""
+    clave = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
+    if not clave:
+        raise SystemExit("Falta el secreto BUTTONDOWN_API_KEY.")
+    hoy = hoy or datetime.datetime.now(ZoneInfo("America/Lima")).date()
+    noticias = recolectar_noticias()
+    if not noticias:
+        raise SystemExit("No se pudieron recolectar noticias.")
+    c = validar_enlaces(generar_contenido(noticias), noticias)
+    html_correo = render_correo(c, "especial", hoy.isoformat(), especial=True)
+    titulo = (c.get("portada") or {}).get("titulo", "Lo más importante de la semana")
+    datos = {"subject": f"Edición especial: {titulo}",
+             "body": "<!-- buttondown-editor-mode: fancy -->\n" + html_correo,
+             "status": "draft"}
+    r = requests.post(API_BUTTONDOWN, json=datos,
+                      headers={"Authorization": f"Token {clave}", "Content-Type": "application/json"},
+                      timeout=30)
+    if r.status_code >= 300:
+        raise SystemExit(f"Buttondown respondió {r.status_code}: {r.text[:300]}")
+    print(f"Edición especial guardada como BORRADOR en Buttondown: {datos['subject']}")
+    return html_correo
 
 # ----------------------------------------------------------------- MAIN -----
 
@@ -1708,5 +1759,7 @@ if __name__ == "__main__":
         regenerar_html()
     elif "--enviar" in sys.argv:
         enviar_correo()
+    elif "--especial" in sys.argv:
+        print("===CORREO-INICIO===\n" + enviar_especial() + "\n===CORREO-FIN===")
     else:
         main()
