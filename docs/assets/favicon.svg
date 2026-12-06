@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#1C1322"/>
+<text x="7" y="45" font-family="'Space Grotesk',Arial,Helvetica,sans-serif" font-weight="700" font-size="34" letter-spacing="-1.5"><tspan fill="#F5EEF7">C</tspan><tspan fill="#C9A6E8">A</tspan></text>
+<rect x="48" y="40" width="10" height="5" fill="#F2B33D"/>
+</svg>

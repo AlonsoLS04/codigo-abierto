@@ -810,7 +810,7 @@ p{text-wrap:pretty;}
 .hero-marca .hero-in{display:block;max-width:820px;text-align:center;padding:88px 20px 96px;}
 .hero-marca .kicker{color:var(--violeta);}
 .hero-marca h1{max-width:none;margin:18px auto 0;font-size:var(--t-display);letter-spacing:-.045em;}
-.hero-marca h1 .lila{color:var(--violeta);}
+.hero-marca h1 .lila,.marca .lila{color:var(--violeta);}
 .hero-marca h1::after{content:"";display:inline-block;width:.36em;height:.09em;margin-left:.06em;background:var(--acento);}
 .hero-marca .lede{margin:22px auto 0;max-width:34rem;}
 .hero-marca .form{margin:32px auto 0;max-width:30rem;text-align:left;}
@@ -818,7 +818,7 @@ p{text-wrap:pretty;}
 """
 
 # Cambia cuando cambie CSS para que el navegador no use una copia vieja
-VERSION_CSS = "6.4"
+VERSION_CSS = "6.5"
 
 JS_REVEAL = """
 (function(){
@@ -894,15 +894,25 @@ def cabeza(titulo, descripcion, url_canonica, raiz=""):
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 {FUENTES_LINK}
+<link rel="icon" href="{raiz}assets/favicon.svg?v={VERSION_CSS}" type="image/svg+xml">
 <link rel="stylesheet" href="{raiz}assets/estilos.css?v={VERSION_CSS}">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>"""
 
+# Favicon "CA_": ciruela, C clara, A lila y guion bajo mostaza (igual que el ícono de Buttondown).
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#1C1322"/>
+<text x="7" y="45" font-family="'Space Grotesk',Arial,Helvetica,sans-serif" font-weight="700" font-size="34" letter-spacing="-1.5"><tspan fill="#F5EEF7">C</tspan><tspan fill="#C9A6E8">A</tspan></text>
+<rect x="48" y="40" width="10" height="5" fill="#F2B33D"/>
+</svg>
+"""
+
 def escribir_estilos():
     """DT-1: una sola hoja de estilos para todo el sitio (docs/assets/estilos.css)."""
     (DIR_DOCS / "assets").mkdir(parents=True, exist_ok=True)
     (DIR_DOCS / "assets" / "estilos.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+    (DIR_DOCS / "assets" / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
 
 def pie_scripts():
     return f"<script>{JS_FORM}</script>\n</body>\n</html>"
@@ -1094,7 +1104,7 @@ def render_archivo(indice):
         )
         + f"""
 <header class="top">
-  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <a class="btn-borde" href="./">Inicio</a>
 </header>
 
@@ -1154,7 +1164,7 @@ def render_landing(indice):
         )
         + f"""
 <header class="top">
-  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <nav class="nav-top" aria-label="Principal">
     <a href="archivo.html">Archivo</a>
     <a class="btn-borde" href="#suscribirse">Suscribirme</a>
@@ -1164,7 +1174,6 @@ def render_landing(indice):
 <main id="contenido">
   <section class="hero hero-marca">
     <div class="hero-in">
-      <p class="kicker">Newsletter semanal</p>
       <h1>Código <span class="lila">Abierto</span></h1>
       <p class="lede">Cada lunes te cuento, en simple, lo que pasó esta semana con la IA, los datos y el marketing digital.</p>
       {formulario("email-hero")}
@@ -1241,7 +1250,7 @@ def render_gracias(indice):
             '<meta name="author"', '<meta name="robots" content="noindex">\n<meta name="author"', 1)
         + f"""
 <header class="top">
-  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <nav class="nav-top" aria-label="Principal">
     <a href="archivo.html">Archivo</a>
   </nav>
@@ -1418,7 +1427,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
         cabeza(titulo_pagina, descripcion, f"{URL_BASE}/ediciones/{numero_str}.html", raiz="../")
         + f"""
 <header class="top">
-  <a class="marca" href="../"><span class="cursor">Código Abierto</span></a>
+  <a class="marca" href="../"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
   <a class="btn-borde" href="../archivo.html">Todas las ediciones</a>
 </header>
 
