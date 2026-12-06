@@ -417,3 +417,11 @@ def test_publicar_especial_aparece_en_portada_y_archivo_sin_tocar_el_indice(tmp_
     # index.json no cambia: la numeración y el envío del lunes siguen igual
     assert json.loads((tmp_path / "index.json").read_text()) == indice
     assert generar.siguiente_numero(generar.cargar_indice()) == 16
+
+
+def test_redes_solo_con_url_real(monkeypatch):
+    """HU-4.2: X y YouTube fuera; una red con "#" no se muestra."""
+    nombres = [l for l, _ in generar.REDES]
+    assert "X / Twitter" not in nombres and "YouTube" not in nombres
+    monkeypatch.setattr(generar, "REDES", [("LinkedIn", "#"), ("GitHub", "https://github.com/x")])
+    assert generar.redes_visibles() == [("GitHub", "https://github.com/x")]
