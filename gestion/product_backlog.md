@@ -9,7 +9,10 @@ Para profesionales de LATAM que quieren estar al día en IA, datos, automatizaci
 **Código Abierto** es un briefing semanal en español que llega cada lunes con lo importante, casos reales verificables
 y un tip práctico. A diferencia de los newsletters de "gurús", cada historia enlaza a su fuente real y no tiene costo.
 
-**Fuera de alcance (por ahora):** contenido de pago, publicidad, otro proveedor de IA que no sea Gemini.
+**Fuera de alcance (por ahora):** contenido de pago en el newsletter, publicidad, otro proveedor de IA que no sea Gemini.
+
+**Desde 2026-12-06 (épica 9):** el sitio también ofrece los servicios de Alonso (análisis de datos, automatización y
+programas) con cobro por link de pago. El newsletter sigue gratis y sus URLs no cambian.
 
 ## Convenciones
 - ID: `HU-<épica>.<n>` · Spike: `SP-<n>` · Deuda técnica: `DT-<n>` · Bug: `BUG-<n>`
@@ -81,7 +84,7 @@ y un tip práctico. A diferencia de los newsletters de "gurús", cada historia e
 ## Épica 7 — Seguridad y privacidad *(auditoría del 2026-12-06, candidatas al Sprint 2)*
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python (`.pyc`) subidos al repo. | M | 1 | Pendiente |
+| BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python (`.pyc`) subidos al repo. | M | 1 | Sprint 2 |
 | DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas. | M | 2 | Pendiente |
 | HU-7.1 ([#37](https://github.com/AlonsoLS04/codigo-abierto/issues/37)) | Cabeceras de seguridad (CSP, referrer) en las páginas publicadas. | M | 2 | Pendiente |
 | HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción (Ley 29733). | M | 3 | Pendiente |
@@ -92,6 +95,29 @@ y un tip práctico. A diferencia de los newsletters de "gurús", cada historia e
 | HU-7.4 ([#41](https://github.com/AlonsoLS04/codigo-abierto/issues/41)) | Inscribir el banco de datos de suscriptores ante la ANPD (lo hace el PO). | S | 1 | Pendiente |
 | HU-7.5 ([#42](https://github.com/AlonsoLS04/codigo-abierto/issues/42)) | `SECURITY.md` y criterios de seguridad en la Definición de Hecho. | S | 1 | Pendiente |
 | DT-13 ([#43](https://github.com/AlonsoLS04/codigo-abierto/issues/43)) | Fuentes servidas desde el propio sitio (sin Google Fonts). | C | 1 | Pendiente |
+
+## Épica 8 — LATAM en acción
+| ID | Historia | Prioridad | Pts | Estado |
+|----|----------|-----------|-----|--------|
+| HU-8.1 ([#47](https://github.com/AlonsoLS04/codigo-abierto/issues/47)) | Fuentes de noticias de Latinoamérica y Centroamérica. | M | 3 | Sprint 2 |
+| HU-8.2 ([#48](https://github.com/AlonsoLS04/codigo-abierto/issues/48)) | Sección «LATAM en acción» con casos reales de empresas de la región. | M | 5 | Sprint 2 |
+| HU-8.3 ([#49](https://github.com/AlonsoLS04/codigo-abierto/issues/49)) | La sección de automatización incluye mejora continua y agilidad de procesos. | S | 2 | Pendiente |
+
+## Épica 9 — Web de servicios *(aprobada por el PO el 2026-12-06; mockup: https://claude.ai/artifact/4wJRAHYLoTMsQNZXUuZtZC)*
+| ID | Historia | Prioridad | Pts | Estado |
+|----|----------|-----------|-----|--------|
+| SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú (Stripe y Link no aceptan comerciantes peruanos). | M | 2 | Sprint 2 |
+| DT-14 ([#67](https://github.com/AlonsoLS04/codigo-abierto/issues/67)) | Plantillas separadas en `generar.py` y test en CI que protege las URLs del newsletter. | M | 3 | Sprint 2 |
+| HU-9.1 ([#68](https://github.com/AlonsoLS04/codigo-abierto/issues/68)) | Portada de servicios con el newsletter integrado; la portada actual pasa a `/newsletter.html` (ADR-002). | M | 3 | Sprint 2 |
+| HU-9.2 ([#69](https://github.com/AlonsoLS04/codigo-abierto/issues/69)) | Recomendador «¿Qué necesitas?» que lleva al paquete. | S | 2 | Propuesta (Sprint 3) |
+| HU-9.3 ([#70](https://github.com/AlonsoLS04/codigo-abierto/issues/70)) | Paquetes con precio y pago con tarjeta por link de pago. | M | 5 | Propuesta (Sprint 3) |
+| HU-9.4 ([#71](https://github.com/AlonsoLS04/codigo-abierto/issues/71)) | Página de gracias tras el pago con enlace para agendar. | M | 2 | Propuesta (Sprint 3) |
+| HU-9.5 ([#72](https://github.com/AlonsoLS04/codigo-abierto/issues/72)) | Casos: Código Abierto, Vuelto y casos de cliente con permiso. | S | 3 | Propuesta |
+| HU-9.6 ([#73](https://github.com/AlonsoLS04/codigo-abierto/issues/73)) | Contacto y preguntas frecuentes. | S | 2 | Propuesta |
+| HU-9.7 ([#74](https://github.com/AlonsoLS04/codigo-abierto/issues/74)) | Términos del servicio, privacidad de pagos y Libro de Reclamaciones (si aplica). | M | 3 | Propuesta (Sprint 3) |
+| HU-9.8 ([#75](https://github.com/AlonsoLS04/codigo-abierto/issues/75)) | Medir clics en «Pagar» y «Agendar» sin cookies. | C | 2 | Propuesta |
+
+**Sprint 2 (21 dic → 3 ene), mixto aprobado por el PO el 2026-12-06 (17 pts):** HU-8.1 (3), HU-8.2 (5), SP-1 (2), DT-14 (3), HU-9.1 (3), BUG-3 (1). HU-8.3 vuelve al backlog.
 
 ## Deuda técnica
 | ID | Historia | Prioridad | Pts | Estado |
