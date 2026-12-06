@@ -48,6 +48,19 @@ jobs:
           git commit -m "Edición del $(date +'%Y-%m-%d')" || echo "Sin cambios"
           git push
 
+      # Épica 5: manda la edición a Buttondown. Sin el secreto no hace nada.
+      # Por defecto la deja como BORRADOR (modo prueba). Para enviarla a todos, crea la
+      # variable de Actions BUTTONDOWN_MODO con el valor "enviar".
+      - name: Mandar la edición por correo
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BUTTONDOWN_MODO: ${{ vars.BUTTONDOWN_MODO }}
+        run: |
+          python generar.py --enviar
+          git add docs/index.json
+          git commit -m "Correo de la edición del $(date +'%Y-%m-%d')" || echo "Sin cambios"
+          git push
+
       - name: Avisar si la edición no se publicó
         if: failure()
         env:

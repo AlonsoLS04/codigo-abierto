@@ -33,10 +33,13 @@ ARCHIVO_INDEX = DIR_DOCS / "index.json"
 
 URL_BASE = "https://alonsols04.github.io/codigo-abierto"
 
-# Servicio de captura de correos. Déjalo vacío ("") mientras no lo tengas.
-# Ejemplos: "https://buttondown.email/api/emails/embed-subscribe/TU-USUARIO"
-#           "https://formspree.io/f/TU-CODIGO"
-URL_SUSCRIPCION = ""
+# Suscripción por correo con Buttondown (épica 5). El username es público (va en la URL del
+# formulario); la clave de la API NO va aquí: es el secreto BUTTONDOWN_API_KEY de Actions.
+# Mientras el username esté vacío, el formulario avisa que las suscripciones abren pronto.
+BUTTONDOWN_USUARIO = ""
+URL_SUSCRIPCION = (f"https://buttondown.com/api/emails/embed-subscribe/{BUTTONDOWN_USUARIO}"
+                   if BUTTONDOWN_USUARIO else "")
+API_BUTTONDOWN = "https://api.buttondown.com/v1/emails"
 
 # Tus redes (deja "#" en las que aún no quieras enlazar)
 REDES = [
@@ -686,7 +689,11 @@ section{scroll-margin-top:24px;}
   font-family:inherit;cursor:pointer;transition:background .2s;}
 .form button:hover{background:#F6C565;}
 .form-nota{margin:12px 0 0;font-size:var(--t-xs);color:var(--muted);}
-.form-nota.err{color:#f87171;} .form-nota.ok{color:var(--azul);}
+.form-nota.err{color:#f87171;} .form-nota.ok{color:var(--muted);}
+.form-nota.listo{color:#9FE3B8;font-weight:600;}
+.form-acepto{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;min-height:44px;
+  font-size:var(--t-xs);color:var(--muted);cursor:pointer;text-align:left;}
+.form-acepto input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--acento);}
 
 /* Pie */
 footer{border-top:1px solid var(--line);}
@@ -825,28 +832,33 @@ JS_FORM = """
 (function(){
   var RE=/^[^\\s@]+@[^\\s@]+\\.[a-zA-Z]{2,}$/;
   document.querySelectorAll('form.form').forEach(function(f){
-    var input=f.querySelector('input'), nota=f.querySelector('.form-nota');
+    var input=f.querySelector('input[type=email]'), acepto=f.querySelector('input[name=acepto]');
+    var nota=f.querySelector('.form-nota'), boton=f.querySelector('button');
     var base=nota.textContent, activo=f.getAttribute('data-activo')==='1';
+    function avisa(clase,texto){ nota.className='form-nota '+clase; nota.textContent=texto; }
     f.addEventListener('submit',function(ev){
+      ev.preventDefault();
       if(!RE.test((input.value||'').trim())){
-        ev.preventDefault();
-        nota.className='form-nota err';
-        nota.textContent='Ingresa un correo válido, por ejemplo: nombre@dominio.com';
-        return;
+        input.setAttribute('aria-invalid','true');
+        avisa('err','Ingresa un correo válido, por ejemplo: nombre@dominio.com'); input.focus(); return;
+      }
+      input.removeAttribute('aria-invalid');
+      if(acepto && !acepto.checked){
+        avisa('err','Marca la casilla para aceptar recibir el boletín.'); acepto.focus(); return;
       }
       if(!activo){
-        ev.preventDefault();
-        nota.className='form-nota ok';
-        nota.textContent='Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.';
-        input.value='';
-        return;
+        avisa('ok','Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.');
+        input.value=''; return;
       }
-      nota.className='form-nota ok';
-      nota.textContent='Enviando...';
+      boton.disabled=true; avisa('ok','Enviando…');
+      // Buttondown no permite leer su respuesta desde otro dominio (no-cors): si la red responde, la
+      // suscripción quedó registrada y Buttondown manda el correo de confirmación (double opt-in).
+      fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
+        .then(function(){ avisa('listo','✓ ¡Listo! Revisa tu correo y confirma tu suscripción.'); f.reset(); })
+        .catch(function(){ avisa('err','No pudimos conectar. Revisa tu internet e inténtalo de nuevo.'); })
+        .then(function(){ boton.disabled=false; });
     });
-    input.addEventListener('input',function(){
-      nota.className='form-nota'; nota.textContent=base;
-    });
+    input.addEventListener('input',function(){ input.removeAttribute('aria-invalid'); avisa('',base); });
   });
 })();
 """
@@ -895,12 +907,15 @@ def formulario(idc, compacto=False):
             else "Un correo cada lunes. Sin spam, cancela cuando quieras.")
     return f"""
 <form class="form" data-activo="{activo}"{accion} novalidate>
+  <input type="hidden" name="embed" value="1">
   <div class="form-fila">
     <label for="{idc}" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Correo electrónico</label>
-    <input id="{idc}" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com">
+    <input id="{idc}" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="{idc}-nota">
     <button type="submit">Suscribirme</button>
   </div>
-  <p class="form-nota">{nota}</p>
+  <label class="form-acepto"><input type="checkbox" name="acepto" value="1">
+    <span>Acepto recibir el boletín de Código Abierto cada lunes. Puedo darme de baja con un clic.</span></label>
+  <p class="form-nota" id="{idc}-nota" role="status" aria-live="polite">{nota}</p>
 </form>"""
 
 # --------------------------------------------------------- 4. LANDING HTML --
@@ -1407,6 +1422,136 @@ def render_edicion(c, numero_str, fecha_iso, indice):
         + pie_scripts()
     )
 
+# ------------------------------------------------- 6. CORREO (épica 5) -----
+# HTML de correo: tablas y estilos en línea para que Gmail y Outlook lo respeten (HU-5.5, DT-6).
+# Es una plantilla aparte de la web: los cambios del CSS del sitio no la rompen.
+
+C_BG, C_CARD, C_LINEA, C_TEXTO, C_SUAVE, C_CLARO = "#1C1322", "#281B30", "#3D2B48", "#F5EEF7", "#BBA8C6", "#DCCFE3"
+C_MOSTAZA, C_SOBRE_MOSTAZA, C_LILA = "#F2B33D", "#21160A", "#C9A6E8"
+F_TITULO = "'Space Grotesk',Arial,Helvetica,sans-serif"
+F_UI = "'DM Sans',Arial,Helvetica,sans-serif"
+F_CITA = "Georgia,'Times New Roman',serif"
+
+SECCIONES_CORREO = [("ia", "IA aplicada"), ("datos", "Datos"),
+                    ("automatizacion", "Automatización"), ("marketing", "Marketing")]
+
+def _frase(texto, limite):
+    """Hasta la primera frase completa si cabe; si no, corta en palabra."""
+    texto = (texto or "").strip()
+    m = re.match(r"(.+?[.!?])(\s|$)", texto, re.S)
+    if m and len(m.group(1)) <= limite:
+        return m.group(1)
+    return resumen_corto(texto, limite=limite)
+
+def _primer_parrafo(texto, limite=230):
+    return resumen_corto((texto or "").split("\n\n")[0], limite=limite)
+
+def render_correo(c, numero_str, fecha_iso):
+    """Correo compacto de la edición, según la maqueta aprobada por el PO."""
+    url = f"{URL_BASE}/ediciones/{numero_str}.html"
+    portada = c.get("portada", {}) or {}
+    titulo = esc(portada.get("titulo") or c.get("titulo", ""))
+    filas = ""
+    for clave, nombre in SECCIONES_CORREO:
+        for h in (c.get(clave) or [])[:2]:
+            filas += f"""
+<tr><td style="padding:9px 0;border-bottom:1px solid {C_LINEA};width:118px;vertical-align:top;font-family:{F_UI};font-size:12px;font-weight:600;color:{C_LILA}">{esc(nombre)}</td>
+<td style="padding:9px 0 9px 12px;border-bottom:1px solid {C_LINEA};vertical-align:top"><a href="{esc(url)}" style="font-family:{F_TITULO};font-size:15px;font-weight:600;line-height:1.3;color:{C_TEXTO};text-decoration:none">{esc(h.get('titulo', ''))}</a></td></tr>"""
+    dato, tip = c.get("dato") or {}, c.get("tip_analista") or {}
+    tarjetas = ""
+    if dato.get("cifra") or tip.get("titulo"):
+        celda = (f'style="width:50%;vertical-align:top;background:{C_CARD};border:1px solid {C_LINEA};'
+                 f'border-radius:10px;padding:14px 16px"')
+        izq = (f"""<td {celda}><p style="margin:0;font-family:{F_UI};font-size:12px;color:{C_SUAVE}">Dato de la semana</p>
+<p style="margin:4px 0 0;font-family:{F_TITULO};font-size:34px;font-weight:700;line-height:1;color:{C_LILA}">{esc(dato.get('cifra', ''))}</p>
+<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">{esc(resumen_corto(dato.get('contexto', ''), 110))}</p></td>"""
+               if dato.get("cifra") else "")
+        der = (f"""<td {celda}><p style="margin:0;font-family:{F_UI};font-size:12px;color:{C_SUAVE}">Tip del analista</p>
+<p style="margin:4px 0 0;font-family:{F_TITULO};font-size:15px;font-weight:600;line-height:1.3;color:{C_TEXTO}">{esc(tip.get('titulo', ''))}</p>
+<p style="margin:6px 0 0;font-family:{F_UI};font-size:13px;line-height:1.45;color:{C_CLARO}">El código, listo para copiar, está en la web. <a href="{esc(url)}" style="color:{C_MOSTAZA}">Ver el código</a></p></td>"""
+               if tip.get("titulo") else "")
+        hueco = '<td style="width:12px;font-size:0;line-height:0">&nbsp;</td>' if izq and der else ""
+        tarjetas = f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;border-collapse:separate"><tr>{izq}{hueco}{der}</tr></table>"""
+    latam = ""
+    if portada.get("angulo_latam"):
+        latam = (f'<p style="margin:8px 0 0;font-family:{F_UI};font-size:15px;line-height:1.5;color:{C_TEXTO}">'
+                 f'<strong style="color:{C_LILA}">Qué significa para ti:</strong> {esc(_frase(portada["angulo_latam"], 170))}</p>')
+    cita = ""
+    if c.get("para_llevar"):
+        cita = (f'<p style="margin:18px 0 0;padding-left:14px;border-left:3px solid {C_MOSTAZA};font-family:{F_CITA};'
+                f'font-style:italic;font-size:18px;line-height:1.35;color:{C_TEXTO}">{esc(_frase(c["para_llevar"], 170))}</p>')
+    previa = esc(_primer_parrafo(portada.get("cuerpo", ""), 120))
+    return f"""<div style="display:none;max-height:0;overflow:hidden;opacity:0">{previa}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C_BG}"><tr><td align="center" style="padding:20px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:{C_BG};border:1px solid {C_LINEA};border-radius:12px">
+<tr><td style="padding:16px 28px 12px;border-bottom:1px solid {C_LINEA}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="font-family:{F_TITULO};font-size:17px;font-weight:700;color:{C_TEXTO}">Código Abierto<span style="color:{C_MOSTAZA}">_</span></td>
+<td align="right" style="font-family:{F_UI};font-size:13px;color:{C_SUAVE}">Edición <span style="color:{C_LILA}">{esc(numero_str)}</span>, {esc(fecha_legible(fecha_iso))}</td>
+</tr></table></td></tr>
+<tr><td style="padding:22px 28px 26px">
+<h1 style="margin:0;font-family:{F_TITULO};font-size:25px;font-weight:700;line-height:1.15;color:{C_TEXTO}">{titulo}</h1>
+<p style="margin:10px 0 0;font-family:{F_UI};font-size:15px;line-height:1.5;color:{C_CLARO}">{esc(_frase(portada.get("cuerpo", ""), 240))}</p>
+{latam}
+<p style="margin:22px 0 6px;font-family:{F_TITULO};font-size:13px;font-weight:600;color:{C_SUAVE}">Las noticias de la semana</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid {C_LINEA}">{filas}</table>
+{tarjetas}
+{cita}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr><td style="background:{C_MOSTAZA};border-radius:10px">
+<a href="{esc(url)}" style="display:inline-block;padding:12px 20px;font-family:{F_UI};font-size:15px;font-weight:600;color:{C_SOBRE_MOSTAZA};text-decoration:none">Leer la edición completa</a></td></tr></table>
+</td></tr>
+<tr><td style="padding:12px 28px 16px;border-top:1px solid {C_LINEA};font-family:{F_UI};font-size:12px;line-height:1.5;color:{C_SUAVE}">
+Te llega cada lunes porque te suscribiste a Código Abierto. <a href="{{{{ unsubscribe_url }}}}" style="color:{C_MOSTAZA}">Darme de baja</a> o <a href="{esc(url)}" style="color:{C_MOSTAZA}">ver en el navegador</a>.
+</td></tr>
+</table></td></tr></table>"""
+
+def enviar_correo(hoy=None):
+    """HU-5.4 y HU-5.6: manda la última edición a Buttondown.
+    - Sin el secreto BUTTONDOWN_API_KEY no hace nada (el workflow sigue en verde).
+    - Por defecto la deja como BORRADOR en Buttondown (modo prueba). Solo envía a todos los
+      suscriptores si la variable de Actions BUTTONDOWN_MODO vale "enviar".
+    - Cada edición se procesa una sola vez: la marca queda en docs/index.json ("correo")."""
+    clave = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
+    if not clave:
+        print("Sin BUTTONDOWN_API_KEY: no se manda la edición por correo.")
+        return None
+    indice = cargar_indice()
+    if not indice:
+        print("No hay ediciones para mandar.")
+        return None
+    e = indice[0]
+    if e.get("correo"):
+        print(f"La edición {e['numero']} ya se mandó a Buttondown ({e['correo']}): no se repite.")
+        return None
+    hoy = hoy or datetime.datetime.now(ZoneInfo("America/Lima")).date()
+    try:
+        antiguedad = (hoy - datetime.date.fromisoformat(e["fecha"])).days
+    except ValueError:
+        antiguedad = 99
+    if antiguedad > 6:
+        print(f"La última edición ({e['numero']}, {e['fecha']}) tiene más de una semana: no se manda.")
+        return None
+    c = json.loads((DIR_EDICIONES / f"{e['numero']}.json").read_text(encoding="utf-8"))
+    enviar = os.environ.get("BUTTONDOWN_MODO", "").strip().lower() == "enviar"
+    cabeceras = {"Authorization": f"Token {clave}", "Content-Type": "application/json"}
+    if enviar:
+        # Buttondown pide confirmar explícitamente el primer envío real de cada clave.
+        cabeceras["X-Buttondown-Live-Dangerously"] = "true"
+    datos = {
+        "subject": f"{e['numero']}: {e['titulo']}",
+        "body": "<!-- buttondown-editor-mode: fancy -->\n" + render_correo(c, e["numero"], e["fecha"]),
+        "status": "about_to_send" if enviar else "draft",
+    }
+    r = requests.post(API_BUTTONDOWN, json=datos, headers=cabeceras, timeout=30)
+    if r.status_code >= 300:
+        # Nunca se imprime la clave: solo el código y el inicio de la respuesta.
+        raise SystemExit(f"Buttondown respondió {r.status_code}: {r.text[:300]}")
+    e["correo"] = "enviado" if enviar else "borrador"
+    ARCHIVO_INDEX.write_text(json.dumps(indice, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Edición {e['numero']} " + ("enviada a los suscriptores." if enviar
+          else "guardada como borrador en Buttondown (modo prueba)."))
+    return e["correo"]
+
 # ----------------------------------------------------------------- MAIN -----
 
 def main():
@@ -1517,5 +1662,7 @@ def regenerar_html():
 if __name__ == "__main__":
     if "--solo-html" in sys.argv:
         regenerar_html()
+    elif "--enviar" in sys.argv:
+        enviar_correo()
     else:
         main()

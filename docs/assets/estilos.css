@@ -202,7 +202,11 @@ section{scroll-margin-top:24px;}
   font-family:inherit;cursor:pointer;transition:background .2s;}
 .form button:hover{background:#F6C565;}
 .form-nota{margin:12px 0 0;font-size:var(--t-xs);color:var(--muted);}
-.form-nota.err{color:#f87171;} .form-nota.ok{color:var(--azul);}
+.form-nota.err{color:#f87171;} .form-nota.ok{color:var(--muted);}
+.form-nota.listo{color:#9FE3B8;font-weight:600;}
+.form-acepto{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;min-height:44px;
+  font-size:var(--t-xs);color:var(--muted);cursor:pointer;text-align:left;}
+.form-acepto input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--acento);}
 
 /* Pie */
 footer{border-top:1px solid var(--line);}

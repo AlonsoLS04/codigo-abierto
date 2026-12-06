@@ -146,28 +146,33 @@
 (function(){
   var RE=/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
   document.querySelectorAll('form.form').forEach(function(f){
-    var input=f.querySelector('input'), nota=f.querySelector('.form-nota');
+    var input=f.querySelector('input[type=email]'), acepto=f.querySelector('input[name=acepto]');
+    var nota=f.querySelector('.form-nota'), boton=f.querySelector('button');
     var base=nota.textContent, activo=f.getAttribute('data-activo')==='1';
+    function avisa(clase,texto){ nota.className='form-nota '+clase; nota.textContent=texto; }
     f.addEventListener('submit',function(ev){
+      ev.preventDefault();
       if(!RE.test((input.value||'').trim())){
-        ev.preventDefault();
-        nota.className='form-nota err';
-        nota.textContent='Ingresa un correo válido, por ejemplo: nombre@dominio.com';
-        return;
+        input.setAttribute('aria-invalid','true');
+        avisa('err','Ingresa un correo válido, por ejemplo: nombre@dominio.com'); input.focus(); return;
+      }
+      input.removeAttribute('aria-invalid');
+      if(acepto && !acepto.checked){
+        avisa('err','Marca la casilla para aceptar recibir el boletín.'); acepto.focus(); return;
       }
       if(!activo){
-        ev.preventDefault();
-        nota.className='form-nota ok';
-        nota.textContent='Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.';
-        input.value='';
-        return;
+        avisa('ok','Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.');
+        input.value=''; return;
       }
-      nota.className='form-nota ok';
-      nota.textContent='Enviando...';
+      boton.disabled=true; avisa('ok','Enviando…');
+      // Buttondown no permite leer su respuesta desde otro dominio (no-cors): si la red responde, la
+      // suscripción quedó registrada y Buttondown manda el correo de confirmación (double opt-in).
+      fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
+        .then(function(){ avisa('listo','✓ ¡Listo! Revisa tu correo y confirma tu suscripción.'); f.reset(); })
+        .catch(function(){ avisa('err','No pudimos conectar. Revisa tu internet e inténtalo de nuevo.'); })
+        .then(function(){ boton.disabled=false; });
     });
-    input.addEventListener('input',function(){
-      nota.className='form-nota'; nota.textContent=base;
-    });
+    input.addEventListener('input',function(){ input.removeAttribute('aria-invalid'); avisa('',base); });
   });
 })();
 </script>
