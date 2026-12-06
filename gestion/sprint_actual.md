@@ -26,10 +26,10 @@
 | DT-7 ([#29](https://github.com/AlonsoLS04/codigo-abierto/issues/29)) | Skills de UX/UI instaladas en el repo | 1 | 🔄 PR #25 |
 | DT-8 ([#30](https://github.com/AlonsoLS04/codigo-abierto/issues/30)) | El tablero de GitHub Projects se ordena solo | 2 | ✅ Hecha (PR #31; primera ordenada en verde el 2026-12-06) |
 | DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas | 2 | 🔄 PR en curso |
-| HU-5.2 | Formulario de suscripción conectado a Buttondown, con casilla de consentimiento | 2 | 🔄 Rama `feature/HU-5.1-suscripcion-buttondown` |
-| HU-5.4 | Enviar cada edición por correo automáticamente | 5 | 🔄 Misma rama |
-| HU-5.5 | Plantilla de correo compacta, legible en Gmail y Outlook | 3 | 🔄 Misma rama |
-| HU-5.6 | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | 🔄 Misma rama |
+| HU-5.2 | Formulario de suscripción conectado a Buttondown, con casilla de consentimiento | 2 | 🔄 PR #50 |
+| HU-5.4 | Enviar cada edición por correo automáticamente | 5 | 🔄 PR #50 |
+| HU-5.5 | Plantilla de correo compacta, legible en Gmail y Outlook | 3 | 🔄 PR #50 |
+| HU-5.6 | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | 🔄 PR #50 |
 | | **Total** | **44** | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.

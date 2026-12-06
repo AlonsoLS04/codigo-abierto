@@ -1,0 +1,40 @@
+name: Tablero (GitHub Projects)
+
+# Mantiene el tablero https://github.com/users/AlonsoLS04/projects/4 igual que el de Vuelto:
+# Backlog, Todo (sprint actual sin empezar), In Progress (con PR abierto) y Done (cerrado).
+on:
+  issues:
+    types: [opened, reopened, closed, milestoned, demilestoned]
+  pull_request:
+    types: [opened, reopened, closed, edited, ready_for_review]
+  workflow_dispatch: {}
+
+concurrency:
+  group: tablero
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sincronizar:
+    # Solo en este repo (nunca en forks) y sin PRs de forks: el secreto no sale de aquí.
+    if: >-
+      github.repository == 'AlonsoLS04/codigo-abierto' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      # Siempre el script de main: el código de una rama nunca corre con PROJECT_TOKEN (DT-9).
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ordenar el tablero
+        env:
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          PROJECT_OWNER: AlonsoLS04
+          PROJECT_NUMBER: "4"
+        run: python .github/scripts/sincronizar_tablero.py
