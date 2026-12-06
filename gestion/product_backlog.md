@@ -16,7 +16,16 @@ y un tip práctico. A diferencia de los newsletters de "gurús", cada historia e
 - Prioridad MoSCoW: **M**ust · **S**hould · **C**ould · **W**on't (por ahora)
 - Puntos (solo en pendientes): 1, 2, 3, 5, 8
 - Estado: Propuesta · Pendiente · En sprint N · Hecha (Sprint N)
-- Issue en GitHub junto al ID (`#N`). Tablero: GitHub Projects con Backlog, Todo, In Progress y Done.
+- Issue en GitHub junto al ID (`#N`).
+- Etiqueta `seguridad` para todo lo que toca secretos, datos personales o la superficie del sitio. Tablero: GitHub Projects con Backlog, Todo, In Progress y Done.
+
+## Cadencia *(propuesta, pendiente de aprobación del PO)*
+- **Duración del sprint:** 2 semanas, de lunes a domingo. Planificación el lunes de inicio; revisión, retro y cierre el domingo final.
+- **Capacidad:** 20 puntos por sprint (la misma de Vuelto desde su Sprint 10).
+- **Compromiso mínimo:** 12 puntos. Por debajo, el sprint no justifica la ceremonia.
+- **Compromiso máximo:** 20 puntos. Más que eso es una excepción que el PO aprueba y queda escrita en el sprint (el Sprint 1 cerró en 30 por esa vía).
+- **Tamaño máximo de una historia:** 8 puntos. Si pesa más, se divide antes de entrar al sprint.
+- Puntos permitidos: 1, 2, 3, 5 y 8.
 
 ---
 
@@ -68,6 +77,21 @@ y un tip práctico. A diferencia de los newsletters de "gurús", cada historia e
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
 | HU-6.1 ([#28](https://github.com/AlonsoLS04/codigo-abierto/issues/28)) | Como lector, quiero que el sitio conserve su estilo oscuro pero sin rasgos genéricos, con el CSS en un archivo compartido. | S | 5 | En sprint 1 (PR #27) |
+
+## Épica 7 — Seguridad y privacidad *(auditoría del 2026-12-06, candidatas al Sprint 2)*
+| ID | Historia | Prioridad | Pts | Estado |
+|----|----------|-----------|-----|--------|
+| BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python (`.pyc`) subidos al repo. | M | 1 | Pendiente |
+| DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas. | M | 2 | Pendiente |
+| HU-7.1 ([#37](https://github.com/AlonsoLS04/codigo-abierto/issues/37)) | Cabeceras de seguridad (CSP, referrer) en las páginas publicadas. | M | 2 | Pendiente |
+| HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción (Ley 29733). | M | 3 | Pendiente |
+| HU-7.3 ([#40](https://github.com/AlonsoLS04/codigo-abierto/issues/40)) | Suscripción con consentimiento explícito, double opt-in, baja en un clic y sin correos en el repo. | M | 2 | Pendiente |
+| DT-10 ([#35](https://github.com/AlonsoLS04/codigo-abierto/issues/35)) | La clave de Gemini viaja en una cabecera, no en la URL. | S | 1 | Pendiente |
+| DT-11 ([#36](https://github.com/AlonsoLS04/codigo-abierto/issues/36)) | Solo enlaces http/https en el sitio generado. | S | 2 | Pendiente |
+| DT-12 ([#38](https://github.com/AlonsoLS04/codigo-abierto/issues/38)) | Secret scanning, push protection, Dependabot, CodeQL y acciones fijadas por SHA. | S | 2 | Pendiente |
+| HU-7.4 ([#41](https://github.com/AlonsoLS04/codigo-abierto/issues/41)) | Inscribir el banco de datos de suscriptores ante la ANPD (lo hace el PO). | S | 1 | Pendiente |
+| HU-7.5 ([#42](https://github.com/AlonsoLS04/codigo-abierto/issues/42)) | `SECURITY.md` y criterios de seguridad en la Definición de Hecho. | S | 1 | Pendiente |
+| DT-13 ([#43](https://github.com/AlonsoLS04/codigo-abierto/issues/43)) | Fuentes servidas desde el propio sitio (sin Google Fonts). | C | 1 | Pendiente |
 
 ## Deuda técnica
 | ID | Historia | Prioridad | Pts | Estado |
