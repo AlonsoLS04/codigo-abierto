@@ -1,72 +1,69 @@
-# 📰 Código Abierto — Página semanal automática
+# 📰 Código Abierto — Newsletter semanal automático
 
-Briefing de tecnología, IA y marketing con mirada LATAM, publicado como
-**página web** que se renueva sola cada **lunes 7:30 AM (Lima)**.
-Las noticias de cada semana **reemplazan** a las anteriores: la página
-siempre muestra solo la edición vigente, sin acumular historial.
+Briefing de tecnología, IA, datos, automatización y marketing con mirada LATAM, publicado como
+**sitio web** en GitHub Pages: <https://alonsols04.github.io/codigo-abierto/>
 
-**Costo total: S/ 0.00.**
+Cada lunes un workflow de GitHub Actions lee las noticias de la semana, Gemini redacta la edición
+y el sitio se actualiza solo. **Costo total: S/ 0.00.**
 
----
+## Qué publica
 
-## Instalación (una sola vez, ~10 minutos)
-
-### 1. Sube estos archivos al repositorio
-Crea un repo **público** llamado `codigo-abierto` y sube todo el contenido
-de esta carpeta. Ojo: la ruta `.github/workflows/newsletter.yml` debe quedar
-exactamente así. Si al arrastrar archivos la carpeta oculta no se sube, créala
-manualmente con *Add file → Create new file* escribiendo
-`.github/workflows/newsletter.yml` como nombre y pegando el contenido.
-
-### 2. API key de Gemini (gratis, sin tarjeta)
-- Entra a **https://aistudio.google.com** con tu cuenta Google.
-- *Get API key → Create API key*. Copia la clave.
-
-### 3. Guarda el secreto en el repo
-**Settings → Secrets and variables → Actions → New repository secret**
-
-| Nombre | Valor |
+| Ruta | Qué es |
 |---|---|
-| `GEMINI_API_KEY` | tu clave de Gemini |
+| `docs/index.html` | Portada: temas, tips de analista, listado de ediciones y suscripción |
+| `docs/ediciones/NNN.html` | Cada edición, archivada para siempre |
+| `docs/ediciones/NNN.json` | El contenido completo de cada edición |
+| `docs/index.json` | Historial ligero de todas las ediciones |
 
-(Ya no se necesitan secretos de correo: esta versión no envía emails.)
+Todo lo de `docs/` lo genera `generar.py`: no se edita a mano.
 
-### 4. Activa GitHub Pages
-**Settings → Pages → Source: Deploy from a branch → Branch: `main` /docs → Save**
+## Cómo funciona
 
-Tu página quedará en: `https://TU-USUARIO.github.io/codigo-abierto`
+1. `generar.py` lee los feeds de `FEEDS` y `FEEDS_AUTOMATIZACION`.
+2. Envía los titulares a Gemini con el `PROMPT` editorial y recibe la edición en JSON.
+3. Valida los enlaces: borra los inventados y la sección de automatización solo admite casos reales.
+4. Escribe la edición nueva, actualiza el historial y la portada, y regenera las ediciones anteriores
+   para que su listado "Otras ediciones" incluya la nueva.
+5. El workflow hace commit en `main` y GitHub Pages publica en 1 a 2 minutos.
 
-### 5. Primera edición
-**Actions → Código Abierto Semanal → Run workflow → Run workflow**
+## Horario real
 
-En ~2 minutos la página mostrará la edición con noticias frescas.
-A partir de ahí, se renueva sola todos los lunes.
+El cron está programado para el **lunes 12:30 UTC (7:30 AM en Lima)**, pero GitHub arranca los crons
+gratuitos con retraso: en la práctica la edición sale el lunes entre la tarde y la noche (hora de Lima).
+Para lanzarla a mano: **Actions → Código Abierto Semanal → Run workflow**.
 
----
+## Configuración
 
-## Cómo "actualizar" las noticias
+| Qué | Dónde |
+|---|---|
+| Clave de Gemini (gratis en <https://aistudio.google.com>) | Secreto de Actions `GEMINI_API_KEY` |
+| Fuentes de noticias | `FEEDS` y `FEEDS_AUTOMATIZACION` en `generar.py` |
+| Modelos de Gemini y reintentos | `MODELOS`, `REINTENTOS` y `ESPERA_SEG` en `generar.py` |
+| Tono y estructura editorial | `PROMPT` en `generar.py` |
+| Formulario de suscripción | `URL_SUSCRIPCION` en `generar.py` (vacío = el formulario solo muestra "abren pronto") |
+| Redes sociales | `REDES` en `generar.py` |
+| Horario | `cron` en `.github/workflows/newsletter.yml` (en UTC; Lima = UTC-5) |
 
-- **Automático**: cada lunes 7:30 AM el robot reemplaza el contenido.
-- **Manual (cuando tú quieras)**: pestaña *Actions → Run workflow* y en
-  ~2 minutos la página tiene noticias del momento. Luego recarga la página
-  (el botón ⟳ ACTUALIZAR dentro de la página hace la recarga por ti).
+GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `docs`**.
 
-> Nota: el botón dentro de la página solo recarga lo publicado; quien
-> regenera el contenido con noticias nuevas es el workflow de Actions.
+## Cómo se trabaja (kit ágil)
 
-## Personalización
+El proyecto se gestiona con Scrum, igual que Vuelto. Alonso es el Product Owner.
 
-- **Fuentes de noticias**: lista `FEEDS` en `generar.py`.
-- **Tono y estructura editorial**: variable `PROMPT` en `generar.py`.
-- **Horario**: el `cron` en `.github/workflows/newsletter.yml` (va en UTC;
-  Lima = UTC-5).
+- Backlog: [`gestion/product_backlog.md`](gestion/product_backlog.md)
+- Sprint actual: [`gestion/sprint_actual.md`](gestion/sprint_actual.md)
+- Definición de Hecho: [`gestion/definicion_de_hecho.md`](gestion/definicion_de_hecho.md)
+- Decisiones técnicas: [`gestion/decisiones/`](gestion/decisiones/)
+- Cambios por versión: [`CHANGELOG.md`](CHANGELOG.md)
+- Instrucciones para Claude: [`CLAUDE.md`](CLAUDE.md)
+
+Cada historia es un issue con etiqueta y milestone. Se trabaja en ramas `feature/HU-x.y-...` con PR,
+porque cada push a `main` cambia la web publicada.
 
 ## Solución de problemas
 
-- **Falla el paso de Gemini** → verifica el secreto `GEMINI_API_KEY`; el
-  free tier a veces limita por minuto, vuelve a ejecutar el workflow.
-- **La página no cambia** → GitHub Pages tarda 1-2 min tras cada commit;
-  luego recarga con Ctrl+F5.
-- **El cron no corrió un lunes** → GitHub puede retrasar crons algunos
-  minutos u omitirlos en repos sin actividad por 60 días; como la página
-  hace un commit semanal, se mantiene activo.
+- **Falla el paso "Generar edición"** → abre el log del run. `503` es Gemini saturado; `404` es un modelo
+  que ya no existe (quítalo de `MODELOS`); `429` es cuota agotada. Vuelve a lanzar el workflow más tarde.
+- **La página no cambia** → GitHub Pages tarda 1 a 2 minutos tras cada commit; recarga con Ctrl+F5.
+- **El cron no corrió un lunes** → GitHub puede retrasarlo varias horas. Si el repo pasa 60 días sin
+  actividad, GitHub desactiva el cron; el commit semanal lo mantiene activo.
