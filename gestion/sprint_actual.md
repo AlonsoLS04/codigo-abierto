@@ -26,7 +26,11 @@
 | DT-7 ([#29](https://github.com/AlonsoLS04/codigo-abierto/issues/29)) | Skills de UX/UI instaladas en el repo | 1 | 🔄 PR #25 |
 | DT-8 ([#30](https://github.com/AlonsoLS04/codigo-abierto/issues/30)) | El tablero de GitHub Projects se ordena solo | 2 | ✅ Hecha (PR #31; primera ordenada en verde el 2026-12-06) |
 | DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas | 2 | 🔄 PR en curso |
-| | **Total** | **32** | |
+| HU-5.2 | Formulario de suscripción conectado a Buttondown, con casilla de consentimiento | 2 | 🔄 PR #50 |
+| HU-5.4 | Enviar cada edición por correo automáticamente | 5 | 🔄 PR #50 |
+| HU-5.5 | Plantilla de correo compacta, legible en Gmail y Outlook | 3 | 🔄 PR #50 |
+| HU-5.6 | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | 🔄 PR #50 |
+| | **Total** | **44** | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -60,6 +64,11 @@ Estados: ⏳ Pendiente · 🔄 En curso · ✅ Hecha · ⛔ Bloqueada
 - **2026-12-06 · Cambio de alcance aprobado por el PO (urgente, de la auditoría de seguridad):** DT-9 (#34, 2 pts) entra
   al sprint: el token tenía `repo` (control de todos los repos del PO). Pasa a solo `project` y el workflow solo corre el
   script de `main`. El sprint queda en **32 puntos**.
+- **2026-12-06 · Cambio de alcance aprobado por el PO (épica 5, suscripción por correo):** el PO pidió la landing con
+  suscripción y el envío de cada edición, eligió la maqueta "Línea de lunes" y creó su cuenta de Buttondown (HU-5.1,
+  hecha por él). Entran HU-5.2 (2), HU-5.4 (5), HU-5.5 (3) y HU-5.6 (2): el sprint pasa a **44 puntos**. La clave
+  vive solo en el secreto `BUTTONDOWN_API_KEY`; los correos de los suscriptores quedan en Buttondown, nunca en el repo.
+  Se enlaza con HU-7.3 (#40: consentimiento, double opt-in y clave solo como secreto).
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |

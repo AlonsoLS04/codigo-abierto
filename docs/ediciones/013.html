@@ -282,13 +282,16 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
       <h2 class="h2" style="font-size:var(--t-3xl)">Únete a Código Abierto</h2>
       <p class="sub">IA, datos y marketing en tu correo cada lunes por la mañana.</p>
       <div style="max-width:28rem;margin-top:24px">
-<form class="form" data-activo="0" novalidate>
+<form class="form" data-activo="1" action="https://buttondown.com/api/emails/embed-subscribe/codigo-abierto" method="post" novalidate>
+  <input type="hidden" name="embed" value="1">
   <div class="form-fila">
     <label for="email-edicion" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Correo electrónico</label>
-    <input id="email-edicion" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com">
+    <input id="email-edicion" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="email-edicion-nota">
     <button type="submit">Suscribirme</button>
   </div>
-  <p class="form-nota">Sin spam. Cancela cuando quieras.</p>
+  <label class="form-acepto"><input type="checkbox" name="acepto" value="1">
+    <span>Acepto recibir el boletín de Código Abierto cada lunes. Puedo darme de baja con un clic.</span></label>
+  <p class="form-nota" id="email-edicion-nota" role="status" aria-live="polite">Sin spam. Cancela cuando quieras.</p>
 </form></div>
     </div>
   </div>
@@ -298,28 +301,33 @@ estado_siguiente = np.<span class="fn">dot</span>(estado_actual, P)</code></pre>
 (function(){
   var RE=/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
   document.querySelectorAll('form.form').forEach(function(f){
-    var input=f.querySelector('input'), nota=f.querySelector('.form-nota');
+    var input=f.querySelector('input[type=email]'), acepto=f.querySelector('input[name=acepto]');
+    var nota=f.querySelector('.form-nota'), boton=f.querySelector('button');
     var base=nota.textContent, activo=f.getAttribute('data-activo')==='1';
+    function avisa(clase,texto){ nota.className='form-nota '+clase; nota.textContent=texto; }
     f.addEventListener('submit',function(ev){
+      ev.preventDefault();
       if(!RE.test((input.value||'').trim())){
-        ev.preventDefault();
-        nota.className='form-nota err';
-        nota.textContent='Ingresa un correo válido, por ejemplo: nombre@dominio.com';
-        return;
+        input.setAttribute('aria-invalid','true');
+        avisa('err','Ingresa un correo válido, por ejemplo: nombre@dominio.com'); input.focus(); return;
+      }
+      input.removeAttribute('aria-invalid');
+      if(acepto && !acepto.checked){
+        avisa('err','Marca la casilla para aceptar recibir el boletín.'); acepto.focus(); return;
       }
       if(!activo){
-        ev.preventDefault();
-        nota.className='form-nota ok';
-        nota.textContent='Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.';
-        input.value='';
-        return;
+        avisa('ok','Las suscripciones por correo abren pronto. Por ahora, guarda esta página: cada lunes hay edición nueva.');
+        input.value=''; return;
       }
-      nota.className='form-nota ok';
-      nota.textContent='Enviando...';
+      boton.disabled=true; avisa('ok','Enviando…');
+      // Buttondown no permite leer su respuesta desde otro dominio (no-cors): si la red responde, la
+      // suscripción quedó registrada y Buttondown manda el correo de confirmación (double opt-in).
+      fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
+        .then(function(){ avisa('listo','✓ ¡Listo! Revisa tu correo y confirma tu suscripción.'); f.reset(); })
+        .catch(function(){ avisa('err','No pudimos conectar. Revisa tu internet e inténtalo de nuevo.'); })
+        .then(function(){ boton.disabled=false; });
     });
-    input.addEventListener('input',function(){
-      nota.className='form-nota'; nota.textContent=base;
-    });
+    input.addEventListener('input',function(){ input.removeAttribute('aria-invalid'); avisa('',base); });
   });
 })();
 </script>

@@ -254,3 +254,108 @@ def test_main_no_duplica_si_la_semana_ya_tiene_edicion(monkeypatch):
                         lambda: pytest.fail("no debía leer feeds"))
     monkeypatch.setattr(generar.Path, "mkdir", lambda *a, **k: None)
     generar.main()
+
+
+# ------------------------------------------------ suscripción (épica 5) ---
+
+def test_formulario_inactivo_sin_usuario(monkeypatch):
+    monkeypatch.setattr(generar, "URL_SUSCRIPCION", "")
+    html = generar.formulario("x")
+    assert 'data-activo="0"' in html and "action=" not in html
+
+
+def test_formulario_activo_con_consentimiento_sin_marcar(monkeypatch):
+    monkeypatch.setattr(generar, "URL_SUSCRIPCION",
+                        "https://buttondown.com/api/emails/embed-subscribe/prueba")
+    html = generar.formulario("x")
+    assert 'data-activo="1"' in html
+    assert 'action="https://buttondown.com/api/emails/embed-subscribe/prueba" method="post"' in html
+    casilla = html.split('name="acepto"')[0].rsplit("<input", 1)[1] + 'name="acepto"'
+    assert 'type="checkbox"' in casilla and "checked" not in casilla
+
+
+def _edicion():
+    historia = {"titulo": "Título <con> signos", "cuerpo": "Texto.", "enlace": "https://a.com"}
+    return {
+        "portada": {"titulo": "Gran noticia", "cuerpo": "Primer párrafo.\n\nSegundo.", "angulo_latam": "Ojo."},
+        "ia": [historia, historia, historia], "datos": [historia], "automatizacion": [], "marketing": [historia],
+        "dato": {"cifra": "62%", "contexto": "de las agencias"},
+        "tip_analista": {"titulo": "Un tip", "codigo": "print(1)"},
+        "para_llevar": "Una idea para cerrar.",
+    }
+
+
+def test_render_correo_compacto_y_seguro():
+    html = generar.render_correo(_edicion(), "016", "2026-12-07")
+    assert "Gran noticia" in html and "Edición <span" in html
+    assert "&lt;con&gt;" in html and "<con>" not in html          # escapa el texto de Gemini
+    assert html.count("Título &lt;con&gt; signos") == 4            # máximo 2 por sección
+    assert "print(1)" not in html                                  # el código queda en la web
+    assert "{{ unsubscribe_url }}" in html
+    assert "<script" not in html and "<style" not in html
+
+
+def _indice_temporal(tmp_path, monkeypatch, entrada):
+    ed = tmp_path / "ediciones"
+    ed.mkdir()
+    (ed / "016.json").write_text(json.dumps(_edicion()), encoding="utf-8")
+    indice = tmp_path / "index.json"
+    indice.write_text(json.dumps([entrada]), encoding="utf-8")
+    monkeypatch.setattr(generar, "DIR_EDICIONES", ed)
+    monkeypatch.setattr(generar, "ARCHIVO_INDEX", indice)
+    return indice
+
+
+class _Respuesta:
+    def __init__(self, codigo=201):
+        self.status_code, self.text = codigo, "{}"
+
+
+def test_enviar_sin_clave_no_hace_nada(monkeypatch):
+    monkeypatch.delenv("BUTTONDOWN_API_KEY", raising=False)
+    monkeypatch.setattr(generar.requests, "post", lambda *a, **k: pytest.fail("no debe llamar"))
+    assert generar.enviar_correo() is None
+
+
+@pytest.mark.parametrize("modo,estado,marca", [("", "draft", "borrador"), ("enviar", "about_to_send", "enviado")])
+def test_enviar_borrador_por_defecto_y_envio_real(tmp_path, monkeypatch, modo, estado, marca):
+    import datetime
+    indice = _indice_temporal(tmp_path, monkeypatch, {"numero": "016", "fecha": "2026-12-07", "titulo": "Gran noticia"})
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "clave-falsa")
+    monkeypatch.setenv("BUTTONDOWN_MODO", modo)
+    llamadas = []
+    monkeypatch.setattr(generar.requests, "post",
+                        lambda url, json, headers, timeout: llamadas.append((json, headers)) or _Respuesta())
+    assert generar.enviar_correo(hoy=datetime.date(2026, 12, 7)) == marca
+    datos, cabeceras = llamadas[0]
+    assert datos["status"] == estado and datos["subject"] == "016: Gran noticia"
+    assert cabeceras["Authorization"] == "Token clave-falsa"
+    assert ("X-Buttondown-Live-Dangerously" in cabeceras) == (modo == "enviar")
+    assert json.loads(indice.read_text())[0]["correo"] == marca
+    # segunda vez: no se repite
+    assert generar.enviar_correo(hoy=datetime.date(2026, 12, 7)) is None and len(llamadas) == 1
+
+
+def test_enviar_no_manda_ediciones_viejas(tmp_path, monkeypatch):
+    import datetime
+    _indice_temporal(tmp_path, monkeypatch, {"numero": "016", "fecha": "2026-12-07", "titulo": "x"})
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "clave-falsa")
+    monkeypatch.setattr(generar.requests, "post", lambda *a, **k: pytest.fail("no debe llamar"))
+    assert generar.enviar_correo(hoy=datetime.date(2026, 12, 20)) is None
+
+
+def test_enviar_error_no_muestra_la_clave(tmp_path, monkeypatch):
+    import datetime
+    _indice_temporal(tmp_path, monkeypatch, {"numero": "016", "fecha": "2026-12-07", "titulo": "x"})
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "clave-secreta")
+    monkeypatch.setattr(generar.requests, "post", lambda *a, **k: _Respuesta(401))
+    with pytest.raises(SystemExit) as error:
+        generar.enviar_correo(hoy=datetime.date(2026, 12, 7))
+    assert "401" in str(error.value) and "clave-secreta" not in str(error.value)
+
+
+def test_pagina_gracias_no_se_indexa_y_enlaza_la_ultima_edicion():
+    indice = [{"numero": "015", "fecha": "2026-11-30", "titulo": "Gran noticia", "resumen": "r"}]
+    html = generar.render_gracias(indice)
+    assert '<meta name="robots" content="noindex">' in html
+    assert 'href="ediciones/015.html"' in html and "Ya estás" in html
