@@ -18,29 +18,56 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python - <<'PY'
-          import json, re, generar
-          enviados = [
-            "https://www.xataka.com/opinion/openai-tiene-mala-pinta",
-            "https://www.analyticsvidhya.com/blog/2026/12/open-weight-llm-architectures/",
-            "https://www.kdnuggets.com/10-github-repositories-to-master-sql-for-data-science",
-            "https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/",
-            "https://blog.n8n.io/how-we-sped-up-product-research-4x-with-our-own-n8n-agent/",
-            "https://zapier.com/blog/proof-next-gen-zaps",
-            "https://www.marketingdirecto.com/anunciantes-general/publicaciones/creativos-ya-trabaja-con-ia-pero-teme-perder-creatividad",
-            "https://www.marketingdirecto.com/digital-general/digital/inteligencia-artificial-compras-navidenas-marcas",
-          ]
-          norm = lambda u: (u or "").split("?")[0].rstrip("/")
-          todas = generar.recolectar_noticias()
-          elegidas = [n for n in todas if norm(n["enlace"]) in {norm(u) for u in enviados}]
-          portada = [n for n in todas if re.search(r"cript|encript|crypt|Anthropic", n["titulo"] + " " + n["resumen"], re.I)]
-          print("ENCONTRADAS", len(elegidas), "de", len(enviados))
-          for n in portada: print("PORTADA?", n["fuente"], "|", n["titulo"], "|", n["enlace"])
-          vistos, lista = set(), []
-          for n in portada + elegidas:
-              if n["enlace"] not in vistos:
-                  vistos.add(n["enlace"]); lista.append(n)
-          c = generar.validar_enlaces(generar.generar_contenido(lista), lista)
+          import json, re, html, requests, generar
+          esqueleto = {
+            "portada": {"titulo": "La IA roza los límites de la criptografía actual",
+                        "primera_frase": "OpenAI y Anthropic publicaron una declaración conjunta tras descubrir vulnerabilidades teóricas en los algoritmos de encriptación estándar que sostienen la seguridad de internet.",
+                        "angulo_latam_empieza": "Para América Latina, donde el sector bancario y las fintechs aún están consolidando sus arquitecturas de seguridad en la nube, esta noticia es una llamada de atención",
+                        "enlace": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/", "fuente": "TechCrunch"},
+            "ia": [{"titulo": "Las dudas financieras sobre el modelo de negocio de OpenAI", "enlace": "https://www.xataka.com/opinion/openai-tiene-mala-pinta", "fuente": "Xataka"},
+                   {"titulo": "El auge de las arquitecturas de peso abierto en IA", "enlace": "https://www.analyticsvidhya.com/blog/2026/12/open-weight-llm-architectures/", "fuente": "Analytics Vidhya"}],
+            "datos": [{"titulo": "Dominar SQL de producción: la ruta práctica de aprendizaje", "enlace": "https://www.kdnuggets.com/10-github-repositories-to-master-sql-for-data-science", "fuente": "KDnuggets"},
+                      {"titulo": "Patrones de arquitectura de IA para escalar más allá de las PoC", "enlace": "https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/", "fuente": "Towards Data Science"}],
+            "automatizacion": [{"titulo": "n8n automatiza la investigación de producto con un agente propio", "enlace": "https://blog.n8n.io/how-we-sped-up-product-research-4x-with-our-own-n8n-agent/", "fuente": "n8n Blog"},
+                               {"titulo": "Automatización de respuestas de ventas entrantes en Proof", "enlace": "https://zapier.com/blog/proof-next-gen-zaps", "fuente": "The Zapier Blog"}],
+            "marketing": [{"titulo": "Creatividad vs. Automatización: la encrucijada del sector publicitario", "enlace": "https://www.marketingdirecto.com/anunciantes-general/publicaciones/creativos-ya-trabaja-con-ia-pero-teme-perder-creatividad", "fuente": "Marketing Directo"},
+                          {"titulo": "Motores de IA como el nuevo escaparate del e-commerce", "enlace": "https://www.marketingdirecto.com/digital-general/digital/inteligencia-artificial-compras-navidenas-marcas", "fuente": "Marketing Directo"}],
+            "dato": {"cifra": "81%", "contexto_empieza": "de los profesionales creativos ya utiliza herramientas de inteligencia artificial en su trabajo diario, según"},
+            "tip_analista": {"titulo": "Normalizar nombres de columnas en Pandas", "herramienta": "Python",
+                             "cuerpo": "Úsalo al importar archivos Excel o CSV heterogéneos para eliminar espacios, caracteres especiales y mayúsculas en las columnas antes de realizar cruces o análisis."},
+            "para_llevar_empieza": "La transición del entusiasmo por la IA hacia la rentabilidad y la eficiencia operativa ya comenzó.",
+          }
+          def texto(url):
+              try:
+                  r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (compatible; CodigoAbierto/1.0)"})
+                  t = re.sub(r"(?s)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", r.text)
+                  ps = re.findall(r"(?s)<p[^>]*>(.*?)</p>", t)
+                  t = " ".join(html.unescape(re.sub(r"<[^>]+>", "", p)) for p in ps)
+                  return re.sub(r"\s+", " ", t).strip()[:2500]
+              except Exception as ex:
+                  return ""
+          noticias = []
+          for clave in ("portada", "ia", "datos", "automatizacion", "marketing"):
+              for h in ([esqueleto["portada"]] if clave == "portada" else esqueleto[clave]):
+                  t = texto(h["enlace"])
+                  print("TEXTO", len(t), h["enlace"])
+                  noticias.append({"titulo": h["titulo"], "resumen": t or h["titulo"], "enlace": h["enlace"],
+                                   "fuente": h["fuente"], "automatizacion": clave == "automatizacion"})
+          generar.PROMPT = generar.PROMPT + """
+
+          IMPORTANTE: esta edición YA SE ENVIÓ por correo y ahora se publica en la web. Respeta
+          EXACTAMENTE esta estructura: los mismos títulos (sin cambiar una palabra), las mismas
+          secciones, enlaces y fuentes, el mismo dato, el mismo tip (escribe su "codigo" en Python
+          con pandas) y la misma frase inicial de "para_llevar". La portada empieza con su
+          "primera_frase" y su "angulo_latam" empieza con "angulo_latam_empieza". Escribe los
+          cuerpos SOLO con lo que dice el texto de cada noticia; si el texto es corto, escribe
+          menos, no inventes cifras ni detalles. Ignora la regla de máximo de historias.
+          ESTRUCTURA: """ + json.dumps(esqueleto, ensure_ascii=False) + """
+
+          Noticias (el texto de cada una viene después de '::'):
+          """
+          c = generar.generar_contenido(noticias)
           print("===JSON-INICIO===")
-          print(json.dumps({"noticias": lista, "contenido": c}, ensure_ascii=False))
+          print(json.dumps(c, ensure_ascii=False))
           print("===JSON-FIN===")
           PY
