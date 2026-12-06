@@ -487,10 +487,18 @@ CSS = """
   --muted:#a9a5be; --line:#332f47; --terminal:#0e0d16;
   --violeta:#9b6cf5; --azul:#4f9dfb;
   --kw:#c39cf8; --str:#7fe0a8; --fn:#8ec2fb; --cm:#8d88a5;
-  --grad:linear-gradient(120deg,#9b6cf5,#4f9dfb);
+  --radio:12px; --radio-control:10px;
+  --rotulo:'Space Grotesk',system-ui,sans-serif;
 }
 *{box-sizing:border-box;border-color:var(--line);}
 html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+:focus-visible{outline:2px solid var(--violeta);outline-offset:3px;border-radius:4px;}
+.saltar{position:absolute;left:12px;top:-64px;z-index:10;background:var(--violeta);
+  color:var(--bg);padding:10px 16px;border-radius:var(--radio-control);font-weight:600;
+  text-decoration:none;}
+.saltar:focus{top:12px;}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 body{margin:0;background:var(--bg);color:var(--fg);
   font-family:'DM Sans',system-ui,-apple-system,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;line-height:1.6;
@@ -505,7 +513,12 @@ a{color:inherit;}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px;}
 .wrap-sm{max-width:760px;margin:0 auto;padding:0 20px;}
-.grad{background-image:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* Rótulos: Space Grotesk en tipo oración, nunca mayúsculas espaciadas */
+.rotulo{font-family:var(--rotulo);font-size:14px;font-weight:600;color:var(--muted);
+  letter-spacing:0;margin:0;}
+/* Marca: cursor de código violeta tras el nombre */
+.cursor::after{content:"";display:inline-block;width:.42em;height:.11em;margin-left:.08em;
+  background:var(--violeta);vertical-align:baseline;}
 .muted{color:var(--muted);}
 
 /* Encabezado */
@@ -513,10 +526,10 @@ a{color:inherit;}
   max-width:1120px;margin:0 auto;padding:22px 20px;}
 .marca{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;
   letter-spacing:-.02em;text-decoration:none;}
-.btn-borde{display:inline-block;border:1px solid var(--line);border-radius:999px;
-  padding:9px 18px;font-size:14px;font-weight:500;color:var(--muted);
-  text-decoration:none;transition:.25s;}
-.btn-borde:hover{border-color:var(--violeta);color:var(--fg);}
+.btn-borde{display:inline-block;border:1px solid var(--line);border-radius:var(--radio-control);
+  padding:9px 16px;font-size:14px;font-weight:500;color:var(--fg);
+  text-decoration:none;transition:border-color .2s,color .2s;}
+.btn-borde:hover{border-color:var(--violeta);}
 /* Areas tactiles de al menos 44px */
 .btn-borde{display:inline-flex;align-items:center;min-height:44px;}
 .marca{display:inline-flex;align-items:center;min-height:44px;}
@@ -532,14 +545,23 @@ a{color:inherit;}
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:56px 56px;}
-.hero .halo{position:absolute;top:-160px;left:50%;transform:translateX(-50%);
-  width:380px;height:380px;border-radius:50%;background:rgba(155,108,245,.28);
-  filter:blur(120px);pointer-events:none;}
-.hero-in{position:relative;max-width:760px;margin:0 auto;padding:88px 20px;text-align:center;}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;
-  letter-spacing:.3em;color:var(--azul);margin:0;}
-.hero h1{font-size:clamp(42px,9vw,74px);font-weight:700;margin:24px 0 0;}
-.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);margin:22px auto 0;max-width:34rem;}
+.hero-in{position:relative;max-width:1120px;margin:0 auto;padding:80px 20px 88px;
+  display:grid;gap:48px;align-items:end;}
+@media(min-width:960px){.hero-in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;}}
+.kicker{font-family:var(--rotulo);font-size:15px;font-weight:600;color:var(--azul);margin:0;}
+.hero h1{font-size:clamp(46px,9.5vw,96px);font-weight:700;margin:18px 0 0;line-height:.98;letter-spacing:-.045em;}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted);margin:22px 0 0;max-width:32rem;}
+.hero .form{margin-top:32px;max-width:28rem;}
+/* La edición de esta semana, en el hero */
+.semana{display:block;background:var(--card);border:1px solid var(--line);
+  border-left:3px solid var(--violeta);border-radius:var(--radio);padding:26px;
+  text-decoration:none;transition:border-color .2s;}
+.semana:hover{border-color:var(--violeta);}
+.semana .meta{display:flex;justify-content:space-between;gap:12px;font-family:var(--rotulo);font-size:14px;}
+.semana h2{font-size:clamp(22px,2.6vw,27px);font-weight:700;line-height:1.2;margin:14px 0 0;letter-spacing:-.02em;}
+.semana p{font-size:15px;color:var(--muted);margin:12px 0 0;}
+.semana .ir{display:inline-block;margin-top:18px;font-weight:600;color:var(--azul);
+  text-decoration:underline;text-underline-offset:3px;}
 
 /* Secciones */
 section{scroll-margin-top:24px;}
@@ -550,35 +572,31 @@ section{scroll-margin-top:24px;}
 .sub{color:var(--muted);margin:14px 0 0;max-width:34rem;}
 
 /* Tarjetas de temas */
-.rejilla-2{display:grid;gap:18px;margin-top:44px;}
+.rejilla-2{display:grid;gap:8px 48px;margin-top:36px;}
 @media(min-width:640px){.rejilla-2{grid-template-columns:1fr 1fr;}}
-.tarjeta{height:100%;border:1px solid var(--line);background:var(--card);
-  border-radius:18px;padding:26px;transition:border-color .3s;}
-.tarjeta:hover{border-color:rgba(155,108,245,.6);}
-.num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violeta);}
-.tarjeta h3{font-size:20px;font-weight:600;margin:16px 0 0;}
-.tarjeta p{font-size:14.5px;color:var(--muted);margin:12px 0 0;}
+.tarjeta{height:100%;border-top:1px solid var(--line);padding:22px 0 4px;}
+.tarjeta h3{font-size:20px;font-weight:600;margin:0;}
+.tarjeta p{font-size:15.5px;color:var(--muted);margin:10px 0 0;max-width:34rem;}
 
 /* Snippets */
 .rejilla-3{display:grid;gap:18px;margin-top:44px;}
 @media(min-width:1000px){.rejilla-3{grid-template-columns:repeat(3,1fr);}}
 .snip{display:flex;flex-direction:column;height:100%;overflow:hidden;
   min-width:0;max-width:100%;
-  border:1px solid var(--line);background:var(--card);border-radius:18px;}
+  border:1px solid var(--line);background:var(--card);border-radius:var(--radio);}
 .snip-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;
   align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);}
-.snip-lbl{font-size:11px;font-weight:600;text-transform:uppercase;
-  letter-spacing:.18em;color:var(--violeta);margin:0;}
+.snip-lbl{font-family:var(--rotulo);font-size:13.5px;font-weight:600;color:var(--violeta);margin:0;}
 .snip-top h3{font-size:16px;font-weight:600;margin:5px 0 0;}
-.chip{flex-shrink:0;border:1px solid var(--line);border-radius:999px;padding:4px 12px;
-  font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;
-  letter-spacing:.05em;color:var(--muted);white-space:nowrap;}
+.chip{flex-shrink:0;border:1px solid var(--line);border-radius:6px;padding:3px 10px;
+  font-family:var(--rotulo);font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;}
 .snip pre{flex:1;margin:0;padding:18px;background:var(--terminal);
   overflow-x:auto;-webkit-overflow-scrolling:touch;
   max-width:100%;min-width:0;
   font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.75;}
 .snip pre code{display:block;min-width:0;}
-.snip-pie{border-top:1px solid var(--line);padding:15px 18px;font-size:13.5px;color:var(--muted);margin:0;}
+.snip-pie{border-top:1px solid var(--line);padding:15px 18px;font-size:14.5px;color:var(--muted);margin:0;}
+.snip-pie a{color:var(--azul);}
 .kw{color:var(--kw);} .str{color:var(--str);} .fn{color:var(--fn);}
 .cm{color:var(--cm);font-style:italic;} .nm{color:var(--azul);}
 
@@ -588,8 +606,8 @@ section{scroll-margin-top:24px;}
 .lista a{display:grid;gap:10px;padding:26px 10px;text-decoration:none;transition:background .3s;}
 @media(min-width:640px){.lista a{grid-template-columns:9.5rem minmax(0,1fr);gap:32px;}}
 .lista a:hover{background:rgba(38,35,56,.5);}
-.meta{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);}
-.meta .n{color:var(--violeta);}
+.meta{font-family:var(--rotulo);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.meta .n{color:var(--violeta);font-weight:700;}
 .meta .f{margin-left:10px;}
 @media(min-width:640px){.meta .f{display:block;margin:4px 0 0;}}
 .lista h3{font-size:20px;font-weight:600;}
@@ -613,10 +631,10 @@ section{scroll-margin-top:24px;}
   min-height:56px;padding:14px 4px;cursor:pointer;list-style:none;
   font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;}
 .mes summary::-webkit-details-marker{display:none;}
-.mes summary::after{content:"+";font-family:'JetBrains Mono',monospace;font-size:18px;
+.mes summary::after{content:"+";font-family:var(--rotulo);font-size:22px;
   color:var(--violeta);}
 .mes[open] summary::after{content:"−";}
-.mes summary .cuenta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+.mes summary .cuenta{margin-left:auto;font-family:var(--rotulo);font-size:14px;
   font-weight:400;color:var(--muted);}
 .mes summary:hover{color:var(--violeta);}
 .lista.compacta{margin:0 0 18px;border-top:0;}
@@ -626,7 +644,7 @@ section{scroll-margin-top:24px;}
 .lista.compacta h3{font-size:16.5px;font-weight:500;line-height:1.35;}
 @media(min-width:640px){.lista.compacta .meta .f{display:inline;margin:0 0 0 8px;}}
 .vacio{margin-top:40px;border:1px solid var(--line);background:var(--card);
-  border-radius:18px;padding:30px;text-align:center;color:var(--muted);}
+  border-radius:var(--radio);padding:30px;text-align:center;color:var(--muted);}
 
 /* Sobre mí */
 .dos-col{display:grid;gap:36px;}
@@ -639,16 +657,15 @@ section{scroll-margin-top:24px;}
 .form-fila{display:grid;gap:12px;}
 @media(min-width:520px){.form-fila{grid-template-columns:minmax(0,1fr) auto;}}
 .form input{height:50px;width:100%;min-width:0;border:1px solid var(--line);
-  background:var(--card);border-radius:13px;padding:0 16px;font-size:16px;
+  background:var(--card);border-radius:var(--radio-control);padding:0 16px;font-size:16px;
   color:var(--fg);font-family:inherit;}
 .form input::placeholder{color:var(--muted);}
 .form input:focus{outline:none;border-color:var(--violeta);
   box-shadow:0 0 0 3px rgba(155,108,245,.25);}
-.form button{height:50px;flex-shrink:0;border:0;border-radius:13px;padding:0 26px;
-  background-image:var(--grad);color:#fff;font-size:16px;font-weight:600;
-  font-family:inherit;cursor:pointer;transition:.2s;}
-.form button:hover{transform:translateY(-2px);
-  box-shadow:0 24px 60px -28px rgba(155,108,245,.7);}
+.form button{height:50px;flex-shrink:0;border:0;border-radius:var(--radio-control);padding:0 24px;
+  background:var(--violeta);color:var(--bg);font-size:16px;font-weight:700;
+  font-family:inherit;cursor:pointer;transition:background .2s;}
+.form button:hover{background:#b08cf8;}
 .form-nota{margin:12px 0 0;font-size:13.5px;color:var(--muted);}
 .form-nota.err{color:#f87171;} .form-nota.ok{color:var(--azul);}
 
@@ -664,65 +681,59 @@ footer{border-top:1px solid var(--line);}
 .copy p{max-width:1120px;margin:0 auto;padding:22px 20px;font-size:13.5px;color:var(--muted);}
 
 /* Edición: portada y historias */
-.destacada{border:1px solid rgba(155,108,245,.45);background:var(--card);
-  border-radius:18px;padding:32px;box-shadow:0 0 60px -30px var(--violeta);}
-.et{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;
-  letter-spacing:.18em;color:var(--violeta);}
+.destacada{border-left:3px solid var(--violeta);padding:4px 0 4px 24px;}
+.et{font-family:var(--rotulo);font-size:14px;font-weight:600;color:var(--violeta);}
 .destacada h2{font-size:clamp(23px,3.6vw,30px);font-weight:700;margin:12px 0 0;}
-.destacada .prosa{color:var(--muted);margin:16px 0 0;}
-.latam{margin-top:22px;border-left:2px solid var(--azul);
-  background:rgba(38,35,56,.55);border-radius:12px;padding:16px 18px;}
-.latam .t{font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;
-  letter-spacing:.2em;color:var(--azul);margin:0;}
+.destacada .prosa{color:rgba(243,242,247,.86);font-size:17.5px;margin:16px 0 0;max-width:68ch;}
+.latam{margin-top:22px;background:var(--card2);border-radius:var(--radio);padding:16px 18px;}
+.latam .t{font-family:var(--rotulo);font-size:14px;font-weight:600;color:var(--azul);margin:0;}
 .latam p{margin:8px 0 0;font-size:14.5px;color:rgba(243,242,247,.88);line-height:1.65;}
 .leer{display:inline-block;margin-top:22px;font-size:14px;font-weight:500;
   color:var(--azul);text-decoration:none;}
 .leer:hover{color:var(--violeta);}
 .historia{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);
-  background:var(--card);border-radius:18px;padding:26px;}
+  background:var(--card);border-radius:var(--radio);padding:26px;}
 .historia h3{font-size:20px;font-weight:600;margin:12px 0 0;}
-.historia .prosa{font-size:14.5px;color:var(--muted);margin:12px 0 0;}
+.historia .prosa{font-size:15.5px;color:var(--muted);margin:12px 0 0;}
 .cifra{display:flex;flex-direction:column;justify-content:center;height:100%;
-  border:1px solid var(--line);background:var(--card);border-radius:18px;
-  padding:34px;text-align:center;}
-.cifra .n{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,8vw,60px);font-weight:700;}
+  border:1px solid var(--line);background:var(--card);border-radius:var(--radio);
+  padding:34px;}
+.cifra .n{font-family:'Space Grotesk',sans-serif;font-size:clamp(48px,8vw,68px);font-weight:700;
+  color:var(--violeta);line-height:1;margin:0;letter-spacing:-.03em;}
 .cifra p{font-size:14.5px;color:var(--muted);margin:16px 0 0;}
 .llevar{font-size:clamp(19px,3vw,25px);font-style:italic;line-height:1.55;
   color:rgba(243,242,247,.92);margin:20px 0 0;}
 .rejilla-tip{display:grid;gap:18px;}
 @media(min-width:1000px){.rejilla-tip{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}}
 
-/* Animación de entrada */
 /* Automatizacion: antes/despues y ahorro */
 .flujo{margin-top:18px;border-left:2px solid #7fe0a8;background:rgba(20,50,38,.35);
-  border-radius:12px;padding:14px 16px;}
-.flujo .t{font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;
-  letter-spacing:.2em;color:#7fe0a8;margin:0;}
+  border-radius:var(--radio);padding:14px 16px;}
+.flujo .t{font-family:var(--rotulo);font-size:14px;font-weight:600;color:#7fe0a8;margin:0;}
 .flujo p{margin:8px 0 0;font-size:14px;color:rgba(243,242,247,.88);line-height:1.6;}
 .ahorro{display:inline-flex;align-items:center;gap:7px;margin-top:14px;
   border:1px solid rgba(127,224,168,.4);background:rgba(20,50,38,.3);
   border-radius:999px;padding:6px 14px;font-size:13px;color:#a8ebc4;}
-.ahorro .et2{font-family:'JetBrains Mono',monospace;font-size:10px;
-  text-transform:uppercase;letter-spacing:.14em;color:#7fe0a8;}
+.ahorro .et2{font-family:var(--rotulo);font-size:13px;font-weight:600;color:#7fe0a8;}
 /* Movil: codigo mas compacto y menos padding lateral */
 @media(max-width:520px){
   .snip pre{font-size:11.5px;padding:14px;line-height:1.7;}
   .wrap,.wrap-sm{padding:0 16px;}
-  .tarjeta,.historia,.snip-top,.snip-pie{padding-left:20px;padding-right:20px;}
+  .historia,.snip-top,.snip-pie{padding-left:20px;padding-right:20px;}
   .destacada{padding:24px 20px;}
   .cifra{padding:28px 20px;}
   .bloque{padding:64px 0;}
-  .hero-in{padding:64px 16px;}
+  .hero-in{padding:48px 16px 56px;gap:36px;}
+  .semana{padding:20px;}
   .lista a{padding:14px 4px;gap:4px;}
   .lista.compacta a{padding:8px 4px;gap:2px;}
   .lista.compacta h3{font-size:15.5px;}
   .top{padding:16px 16px;}
 }
-.rev{opacity:0;transform:translateY(24px);
-  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
-.rev.vis{opacity:1;transform:none;}
-@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none;}}
 """
+
+# Cambia cuando cambie CSS para que el navegador no use una copia vieja
+VERSION_CSS = "6.1"
 
 JS_REVEAL = """
 (function(){
@@ -777,7 +788,7 @@ FUENTES_LINK = (
     'family=JetBrains+Mono:wght@400;500&display=swap">'
 )
 
-def cabeza(titulo, descripcion, url_canonica):
+def cabeza(titulo, descripcion, url_canonica, raiz=""):
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -792,12 +803,18 @@ def cabeza(titulo, descripcion, url_canonica):
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 {FUENTES_LINK}
-<style>{CSS}</style>
+<link rel="stylesheet" href="{raiz}assets/estilos.css?v={VERSION_CSS}">
 </head>
-<body>"""
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>"""
+
+def escribir_estilos():
+    """DT-1: una sola hoja de estilos para todo el sitio (docs/assets/estilos.css)."""
+    (DIR_DOCS / "assets").mkdir(parents=True, exist_ok=True)
+    (DIR_DOCS / "assets" / "estilos.css").write_text(CSS.strip() + "\n", encoding="utf-8")
 
 def pie_scripts():
-    return f"<script>{JS_REVEAL}{JS_FORM}</script>\n</body>\n</html>"
+    return f"<script>{JS_FORM}</script>\n</body>\n</html>"
 
 def formulario(idc, compacto=False):
     activo = "1" if URL_SUSCRIPCION else "0"
@@ -886,13 +903,12 @@ def html_snippets(indice):
     for i, s in enumerate(tips_para_landing(indice)):
         # Si el tip viene de una edición real, se enlaza a ella
         num = s.get("numero")
-        etiqueta = f"Tip · edición #{esc(num)}" if num else "Tip de la semana"
+        etiqueta = f"Tip de la edición {esc(num)}" if num else "Tip de la semana"
         pie = esc(s.get("cuerpo", ""))
         if num:
-            pie += (f' <a href="ediciones/{esc(num)}.html" '
-                    f'style="color:var(--azul);text-decoration:none">Ver edición →</a>')
+            pie += f' <a href="ediciones/{esc(num)}.html">Ver la edición {esc(num)}</a>'
         salida += f"""
-      <article class="snip rev" style="transition-delay:{i*100}ms">
+      <article class="snip">
         <header class="snip-top">
           <div style="min-width:0">
             <p class="snip-lbl">{etiqueta}</p>
@@ -907,12 +923,12 @@ def html_snippets(indice):
 
 def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
     if not indice:
-        return ('<div class="vacio rev">La primera edición se publica el próximo lunes. '
+        return ('<div class="vacio">La primera edición se publica el próximo lunes. '
                 'Suscríbete para no perdértela.</div>')
     filas = ""
     for i, e in enumerate(indice[:limite]):
         filas += f"""
-      <li class="rev" style="transition-delay:{min(i,6)*70}ms">
+      <li>
         <a href="ediciones/{esc(e['numero'])}.html">
           <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
           <div style="min-width:0">
@@ -924,9 +940,9 @@ def html_lista_ediciones(indice, limite=EDICIONES_EN_PORTADA):
     ver_todas = ""
     if len(indice) > limite:
         ver_todas = f"""
-      <div class="ver-todas rev">
+      <div class="ver-todas">
         <p>Mostrando las {limite} más recientes de {len(indice)} ediciones.</p>
-        <a class="btn-borde grande" href="archivo.html">Ver todas las ediciones ({len(indice)}) →</a>
+        <a class="btn-borde grande" href="archivo.html">Ver todas las ediciones ({len(indice)})</a>
       </div>"""
     return f'<ul class="lista">{filas}</ul>{ver_todas}'
 
@@ -975,14 +991,14 @@ def render_archivo(indice):
         )
         + f"""
 <header class="top">
-  <a class="marca" href="./">Código<span class="grad"> Abierto</span></a>
-  <a class="btn-borde" href="./">← Inicio</a>
+  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
+  <a class="btn-borde" href="./">Inicio</a>
 </header>
 
-<main>
+<main id="contenido">
   <section class="bloque" style="padding:48px 0 72px">
     <div class="wrap-sm">
-      <p class="kicker" style="letter-spacing:.2em">Archivo</p>
+      <p class="kicker">Archivo</p>
       <h1 class="h2" style="margin-top:14px">Todas las ediciones</h1>
       <p class="sub">{len(indice)} ediciones publicadas, agrupadas por mes. Toca un mes para verlo.</p>
       <div class="archivo">{bloques}
@@ -998,6 +1014,19 @@ def render_archivo(indice):
         + pie_scripts()
     )
 
+def html_semana(indice):
+    """Tarjeta del hero con la edición más reciente."""
+    if not indice:
+        return ""
+    e = indice[0]
+    return f"""
+      <a class="semana" href="ediciones/{esc(e['numero'])}.html">
+        <span class="meta"><span>Esta semana</span><span><span class="n">{esc(e['numero'])}</span> {esc(fecha_legible(e['fecha']))}</span></span>
+        <h2>{esc(e['titulo'])}</h2>
+        <p>{esc(e['resumen'])}</p>
+        <span class="ir">Leer la edición</span>
+      </a>"""
+
 def render_landing(indice):
     redes = "".join(
         f'<li><a href="{esc(h)}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{esc(l)}</a></li>'
@@ -1005,9 +1034,8 @@ def render_landing(indice):
     )
     temas = "".join(
         f"""
-      <div class="rev" style="transition-delay:{i*90}ms">
+      <div>
         <div class="tarjeta">
-          <span class="num">{n}</span>
           <h3>{esc(t)}</h3>
           <p>{esc(b)}</p>
         </div>
@@ -1023,31 +1051,29 @@ def render_landing(indice):
         )
         + f"""
 <header class="top">
-  <a class="marca" href="./">Código<span class="grad"> Abierto</span></a>
+  <a class="marca" href="./"><span class="cursor">Código Abierto</span></a>
   <nav class="nav-top" aria-label="Principal">
     <a href="archivo.html">Archivo</a>
     <a class="btn-borde" href="#suscribirse">Suscribirme</a>
   </nav>
 </header>
 
-<main>
+<main id="contenido">
   <section class="hero">
-    <div class="halo"></div>
     <div class="hero-in">
-      <div class="rev">
-        <p class="kicker">Newsletter semanal · LATAM</p>
-        <h1>Código <span class="grad">Abierto</span></h1>
-        <p class="lede">IA, datos y marketing, sin filtro, cada lunes.</p>
-      </div>
-      <div class="rev" style="transition-delay:120ms;max-width:28rem;margin:40px auto 0;text-align:left">
+      <div>
+        <p class="kicker">Newsletter semanal para LATAM</p>
+        <h1 class="cursor">Código Abierto</h1>
+        <p class="lede">IA, datos, automatización y marketing explicados por un analista de datos. Un correo cada lunes, sin relleno.</p>
         {formulario("email-hero")}
       </div>
+      {html_semana(indice)}
     </div>
   </section>
 
   <section class="bloque">
     <div class="wrap">
-      <div class="rev">
+      <div>
         <h2 class="h2">Qué encontrarás</h2>
         <p class="sub">Cuatro frentes, un solo correo. Corto, aplicable y en español.</p>
       </div>
@@ -1057,7 +1083,7 @@ def render_landing(indice):
 
   <section class="bloque bloque-alt">
     <div class="wrap">
-      <div class="rev">
+      <div>
         <h2 class="h2">Tips rápidos</h2>
         <p class="sub">Los últimos snippets publicados. Cópialos y úsalos hoy mismo.</p>
       </div>
@@ -1067,7 +1093,7 @@ def render_landing(indice):
 
   <section class="bloque" id="ediciones">
     <div class="wrap">
-      <div class="rev">
+      <div>
         <h2 class="h2">Ediciones recientes</h2>
         <p class="sub">Las últimas entregas publicadas cada lunes. Las anteriores están en el <a href="archivo.html" style="color:var(--azul)">archivo</a>.</p>
       </div>
@@ -1077,8 +1103,8 @@ def render_landing(indice):
 
   <section class="bloque bloque-alt">
     <div class="wrap dos-col">
-      <div class="rev"><h2 class="h2">Sobre mí</h2></div>
-      <div class="rev" style="transition-delay:100ms">
+      <div><h2 class="h2">Sobre mí</h2></div>
+      <div>
         <p class="prosa">Soy analista de datos y producto en el sector seguros. Trabajo todos los días con
           <strong>Oracle SQL</strong>, <strong>Power BI</strong> y <strong>Python</strong>,
           y me obsesiona automatizar lo que no debería hacerse a mano.</p>
@@ -1092,13 +1118,13 @@ def render_landing(indice):
 
 <footer id="suscribirse">
   <div class="wrap pie-grid">
-    <div class="rev">
-      <h2 class="h2" style="font-size:clamp(23px,3.6vw,30px)">Únete a <span class="grad">Código Abierto</span></h2>
+    <div>
+      <h2 class="h2" style="font-size:clamp(23px,3.6vw,30px)">Únete a Código Abierto</h2>
       <p class="sub">IA, datos y marketing en tu correo cada lunes por la mañana.</p>
       <div style="max-width:28rem;margin-top:24px">{formulario("email-pie", compacto=True)}</div>
     </div>
-    <div class="rev" style="transition-delay:120ms">
-      <p class="mono" style="font-size:11.5px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin:0">Sígueme</p>
+    <div>
+      <h3 class="rotulo">Sígueme</h3>
       <ul class="redes">{redes}</ul>
     </div>
   </div>
@@ -1131,10 +1157,10 @@ def html_historia(h, etiqueta, delay):
     if h.get("enlace") and h.get("fuente"):
         enlace = f"""
           <a class="leer" href="{esc(h['enlace'])}" target="_blank" rel="noopener">
-            Leer más en {esc(h['fuente'])} →</a>"""
+            Leer más en {esc(h['fuente'])}</a>"""
 
     return f"""
-      <div class="rev" style="transition-delay:{delay}ms">
+      <div>
         <article class="historia">
           <span class="et">{esc(etiqueta)}</span>
           <h3>{esc(h.get('titulo'))}</h3>
@@ -1159,7 +1185,7 @@ def html_seccion_historias(titulo, etiqueta, historias, alt=False):
     return f"""
   <section class="{clase}" style="padding:64px 0">
     <div class="wrap">
-      <div class="rev"><h2 class="h2" style="font-size:clamp(23px,3.6vw,30px)">{esc(titulo)}</h2></div>
+      <div><h2 class="h2" style="font-size:clamp(23px,3.6vw,30px)">{esc(titulo)}</h2></div>
       <div class="rejilla-2" style="margin-top:32px">{tarjetas}</div>
     </div>
   </section>"""
@@ -1175,7 +1201,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
     if otras:
         filas = "".join(
             f"""
-        <li class="rev">
+        <li>
           <a href="{esc(e['numero'])}.html">
             <div class="meta"><span class="n">#{esc(e['numero'])}</span><span class="f">{esc(fecha_legible(e['fecha']))}</span></div>
             <div style="min-width:0"><h3>{esc(e['titulo'])}</h3></div>
@@ -1186,7 +1212,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
         bloque_otras = f"""
   <section class="bloque" style="padding:64px 0">
     <div class="wrap">
-      <div class="rev"><h2 class="h2" style="font-size:clamp(21px,3.2vw,27px)">Otras ediciones</h2></div>
+      <div><h2 class="h2" style="font-size:clamp(21px,3.2vw,27px)">Otras ediciones</h2></div>
       <ul class="lista" style="margin-top:28px">{filas}</ul>
     </div>
   </section>"""
@@ -1202,7 +1228,7 @@ def render_edicion(c, numero_str, fecha_iso, indice):
             cuerpo_pre = f'<span style="white-space:pre-wrap">{esc(tip.get("cuerpo"))}</span>'
             pie_tip = ""
         bloque_tip = f"""
-        <div class="rev">
+        <div>
           <article class="snip">
             <header class="snip-top">
               <div style="min-width:0">
@@ -1219,9 +1245,9 @@ def render_edicion(c, numero_str, fecha_iso, indice):
     bloque_dato = ""
     if dato.get("cifra"):
         bloque_dato = f"""
-        <div class="rev" style="transition-delay:100ms">
+        <div>
           <div class="cifra">
-            <p class="n grad">{esc(dato.get('cifra'))}</p>
+            <p class="n">{esc(dato.get('cifra'))}</p>
             <p>{esc(dato.get('contexto'))}</p>
           </div>
         </div>"""
@@ -1238,10 +1264,10 @@ def render_edicion(c, numero_str, fecha_iso, indice):
         bloque_llevar = f"""
   <section class="bloque" style="padding:72px 0">
     <div class="wrap-sm" style="text-align:center">
-      <div class="rev">
+      <div>
         <p class="kicker">Para llevar</p>
         <p class="llevar">{esc(c['para_llevar'])}</p>
-        <p style="margin-top:36px"><a class="btn-borde" href="../archivo.html">← Todas las ediciones</a></p>
+        <p style="margin-top:36px"><a class="btn-borde" href="../archivo.html">Todas las ediciones</a></p>
       </div>
     </div>
   </section>"""
@@ -1250,19 +1276,18 @@ def render_edicion(c, numero_str, fecha_iso, indice):
     descripcion = resumen_corto(portada.get("cuerpo"), 150)
 
     return (
-        cabeza(titulo_pagina, descripcion, f"{URL_BASE}/ediciones/{numero_str}.html")
+        cabeza(titulo_pagina, descripcion, f"{URL_BASE}/ediciones/{numero_str}.html", raiz="../")
         + f"""
 <header class="top">
-  <a class="marca" href="../">Código<span class="grad"> Abierto</span></a>
-  <a class="btn-borde" href="../archivo.html">← Todas las ediciones</a>
+  <a class="marca" href="../"><span class="cursor">Código Abierto</span></a>
+  <a class="btn-borde" href="../archivo.html">Todas las ediciones</a>
 </header>
 
-<main>
+<main id="contenido">
   <section class="hero">
-    <div class="halo"></div>
-    <div class="hero-in" style="max-width:860px;padding:68px 20px;text-align:left">
-      <div class="rev">
-        <p class="kicker">Edición #{esc(numero_str)} · {esc(fecha_legible(fecha_iso))}</p>
+    <div class="hero-in" style="display:block;max-width:860px;padding:64px 20px">
+      <div>
+        <p class="kicker">Edición {esc(numero_str)}, {esc(fecha_legible(fecha_iso))}</p>
         <h1 style="font-size:clamp(32px,6vw,52px);margin-top:20px">{esc(portada.get('titulo'))}</h1>
       </div>
     </div>
@@ -1270,17 +1295,16 @@ def render_edicion(c, numero_str, fecha_iso, indice):
 
   <section class="bloque" style="padding:64px 0">
     <div class="wrap-sm" style="max-width:860px">
-      <div class="rev">
+      <div>
         <article class="destacada">
           <span class="et">Portada</span>
-          <h2>{esc(portada.get('titulo'))}</h2>
           {parrafos(portada.get('cuerpo'))}
           <div class="latam">
             <p class="t">Ángulo LATAM</p>
             <p>{esc(portada.get('angulo_latam'))}</p>
           </div>
           <a class="leer" href="{esc(portada.get('enlace',''))}" target="_blank" rel="noopener">
-            Leer más en {esc(portada.get('fuente',''))} →</a>
+            Leer más en {esc(portada.get('fuente',''))}</a>
         </article>
       </div>
     </div>
@@ -1296,8 +1320,8 @@ def render_edicion(c, numero_str, fecha_iso, indice):
 
 <footer>
   <div class="wrap pie-grid" style="padding:56px 0">
-    <div class="rev">
-      <h2 class="h2" style="font-size:clamp(21px,3.2vw,27px)">Únete a <span class="grad">Código Abierto</span></h2>
+    <div>
+      <h2 class="h2" style="font-size:clamp(21px,3.2vw,27px)">Únete a Código Abierto</h2>
       <p class="sub">IA, datos y marketing en tu correo cada lunes por la mañana.</p>
       <div style="max-width:28rem;margin-top:24px">{formulario("email-edicion", compacto=True)}</div>
     </div>
@@ -1355,6 +1379,7 @@ def main():
     print("Landing publicada: docs/index.html")
     (DIR_DOCS / "archivo.html").write_text(
         render_archivo(indice_actualizado), encoding="utf-8")
+    escribir_estilos()
 
     # --- b) Página de esta edición ---
     (DIR_EDICIONES / f"{numero_str}.html").write_text(
@@ -1403,6 +1428,7 @@ def regenerar_html():
     """Reconstruye landing, archivo y ediciones desde los JSON existentes,
     sin recolectar noticias ni llamar a Gemini. Uso: python generar.py --solo-html"""
     indice = cargar_indice()
+    escribir_estilos()
     (DIR_DOCS / "index.html").write_text(render_landing(indice), encoding="utf-8")
     (DIR_DOCS / "archivo.html").write_text(render_archivo(indice), encoding="utf-8")
     for e in indice:
