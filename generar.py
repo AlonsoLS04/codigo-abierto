@@ -900,11 +900,11 @@ def cabeza(titulo, descripcion, url_canonica, raiz=""):
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>"""
 
-# Favicon "CA_": ciruela, C clara, A lila y guion bajo mostaza (igual que el ícono de Buttondown).
+# Favicon "CA_" (HU-6.2): letras dibujadas como trazos, sin depender de fuentes; márgenes
+# iguales (7/64) y centrado óptico. Ciruela, C clara, A lila y guion bajo mostaza.
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="12" fill="#1C1322"/>
-<text x="7" y="45" font-family="'Space Grotesk',Arial,Helvetica,sans-serif" font-weight="700" font-size="34" letter-spacing="-1.5"><tspan fill="#F5EEF7">C</tspan><tspan fill="#C9A6E8">A</tspan></text>
-<rect x="48" y="40" width="10" height="5" fill="#F2B33D"/>
+<rect width="64" height="64" rx="14" fill="#1C1322"/>
+<g transform="translate(7.00 21.66) scale(0.9398)"><path d="M15.72,5.18 A7.70,8.70 0 1 0 15.72,16.82" fill="none" stroke="#F5EEF7" stroke-width="4.6" stroke-linecap="butt"/><path d="M22.20,22.00 L29.90,0.00 L35.50,0.00 L43.20,22.00 L37.80,22.00 L35.90,16.40 L29.50,16.40 L27.60,22.00 Z M30.30,11.6 L35.10,11.6 L32.70,4.9 Z" fill="#C9A6E8" fill-rule="evenodd"/><rect x="46.2" y="18.00" width="7" height="4.0" fill="#F2B33D"/></g>
 </svg>
 """
 
