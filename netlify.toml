@@ -1,0 +1,7 @@
+# Netlify publica solo la web de asesorías (carpeta sitio/).
+# El newsletter sigue en GitHub Pages desde docs/ y no pasa por Netlify.
+[build]
+  publish = "sitio"
+  # Sin build: es HTML estático. Si el commit no toca sitio/ ni este archivo,
+  # Netlify cancela la publicación y no gasta créditos (ediciones de cada lunes).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- sitio/ netlify.toml"

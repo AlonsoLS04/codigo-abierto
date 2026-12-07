@@ -17,6 +17,14 @@ y el sitio se actualiza solo. **Costo total: S/ 0.00.**
 
 Todo lo de `docs/` lo genera `generar.py`: no se edita a mano.
 
+## Web de asesorías (`sitio/`)
+
+`sitio/` es la web de asesorías **«Alonso Llaja.»** (HTML, CSS y JS sin dependencias). No la genera
+`generar.py` y no se publica en GitHub Pages: la publica **Netlify** según `netlify.toml`. Netlify solo
+vuelve a publicar cuando un commit toca `sitio/` o `netlify.toml`, así las ediciones semanales no gastan
+créditos. Datos editables en `sitio/app.js`: `WHATSAPP`, `PRECIOS` y `LINKS_PAGO`. Si cambias el script
+del `<head>` de `sitio/index.html`, recalcula su hash en la CSP de `sitio/_headers` y `sitio/vercel.json`.
+
 ## Cómo funciona
 
 1. `generar.py` lee los feeds de `FEEDS` y `FEEDS_AUTOMATIZACION`.
