@@ -75,7 +75,7 @@
     $$('[data-es-label]').forEach((el) => el.setAttribute('aria-label', el.dataset[lang + 'Label']));
     $$('.idioma button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     $('#imp-titulo').textContent = lang === 'es' ? 'Impacto' : 'Impact';
-    pintarRec(false); pintarPaquete(); pintarProyecto(false); pintarWa(); pintarTema();
+    pintarRec(false); pintarPaquete(); pintarProyecto(false); pintarWa(); pintarTema(); marcarExternos();
   }
   $$('.idioma button').forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; localStorage.setItem('al-lang', lang); aplicarIdioma(); }));
 
@@ -182,6 +182,17 @@
     io2.observe(imp);
   }
 
+  // Enlaces a otros sitios (newsletter, LinkedIn, GitHub): pestaña nueva, así esta web queda abierta detrás
+  function marcarExternos() {
+    $$('a[href^="http"]').forEach((a) => {
+      if (a.hostname === location.hostname || a.href.startsWith('https://wa.me/')) return;
+      a.target = '_blank'; a.rel = 'noopener';
+      let aviso = $('.aviso-pestana', a);
+      if (!aviso) { aviso = document.createElement('span'); aviso.className = 'oculto aviso-pestana'; a.appendChild(aviso); }
+      aviso.textContent = lang === 'es' ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)';
+    });
+  }
+
   // Últimas ediciones en vivo desde el newsletter (si falla, quedan las escritas en el HTML)
   fetch(NEWSLETTER + 'index.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : Promise.reject()).then((eds) => {
     if (!Array.isArray(eds) || !eds.length) return;
@@ -193,6 +204,7 @@
       const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
       a.href = e.url_html; s.textContent = '#' + e.numero; a.append(s, document.createTextNode(e.titulo)); li.appendChild(a); ul.appendChild(li);
     });
+    marcarExternos();
   }).catch(() => {});
 
   aplicarIdioma();
