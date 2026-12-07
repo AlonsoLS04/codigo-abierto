@@ -116,6 +116,7 @@ programas) con cobro por link de pago. El newsletter sigue gratis y sus URLs no 
 | HU-9.6 ([#73](https://github.com/AlonsoLS04/codigo-abierto/issues/73)) | Contacto y preguntas frecuentes. | S | 2 | Propuesta |
 | HU-9.7 ([#74](https://github.com/AlonsoLS04/codigo-abierto/issues/74)) | Términos del servicio, privacidad de pagos y Libro de Reclamaciones (si aplica). | M | 3 | Propuesta (Sprint 3) |
 | HU-9.8 ([#75](https://github.com/AlonsoLS04/codigo-abierto/issues/75)) | Medir clics en «Pagar» y «Agendar» sin cookies. | C | 2 | Propuesta |
+| HU-9.9 ([#78](https://github.com/AlonsoLS04/codigo-abierto/issues/78)) | Web de asesorías «Alonso Llaja.» en `sitio/`, publicada en Netlify desde GitHub sin gastar créditos con el newsletter. | S | 3 | Sprint 1 (cambio de alcance) |
 
 **Sprint 2 (21 dic → 3 ene), mixto aprobado por el PO el 2026-12-06 (17 pts):** HU-8.1 (3), HU-8.2 (5), SP-1 (2), DT-14 (3), HU-9.1 (3), BUG-3 (1). HU-8.3 vuelve al backlog.
 
