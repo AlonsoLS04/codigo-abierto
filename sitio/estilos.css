@@ -200,7 +200,7 @@ html[data-tema="oscuro"] .impacto-rayas{background:conic-gradient(from 20deg,#3a
 .ticket.listo .ticket-punto{background:var(--naranja);box-shadow:0 0 0 4px rgba(242,86,35,.25)}
 .ticket-vacio{margin:16px 0 0;color:var(--tx2)}
 .ticket-lleno{display:flex;flex-direction:column;gap:12px;padding-top:12px}
-.ticket-lleno[hidden]{display:none}
+.ticket-lleno[hidden],.btn-flecha[hidden]{display:none}
 .ticket.entra .ticket-lleno{animation:sube .35s ease}
 .fila{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
 .fila span{color:var(--tx2)}

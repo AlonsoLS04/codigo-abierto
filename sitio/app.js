@@ -65,6 +65,7 @@
     const pago = $('#pagar-link'), link = paquete && LINKS_PAGO[paquete];
     pago.href = link || waUrl(texto + (lang === 'es' ? '\nQuiero pagar con tarjeta, ¿me envías el link?' : '\nI want to pay by card, can you send me the link?'));
     pago.target = '_blank'; pago.rel = 'noopener';
+    pago.hidden = !link; // sin link de pago, solo WhatsApp
   }
   ['#brief-nombre', '#brief-caso'].forEach((s) => $(s).addEventListener('input', pintarWa));
 
