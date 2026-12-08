@@ -87,7 +87,7 @@ programas) con cobro por link de pago. El newsletter sigue gratis y sus URLs no 
 | BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python (`.pyc`) subidos al repo. | M | 1 | Sprint 2 |
 | DT-9 ([#34](https://github.com/AlonsoLS04/codigo-abierto/issues/34)) | Token del tablero con permisos mínimos y sin ejecutar código de ramas. | M | 2 | Pendiente |
 | HU-7.1 ([#37](https://github.com/AlonsoLS04/codigo-abierto/issues/37)) | Cabeceras de seguridad (CSP, referrer) en las páginas publicadas. | M | 2 | Pendiente |
-| HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción (Ley 29733). | M | 3 | Pendiente |
+| HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción (Ley 29733). | M | 3 | Sprint 2 |
 | HU-7.3 ([#40](https://github.com/AlonsoLS04/codigo-abierto/issues/40)) | Suscripción con consentimiento explícito, double opt-in, baja en un clic y sin correos en el repo. | M | 2 | Pendiente |
 | DT-10 ([#35](https://github.com/AlonsoLS04/codigo-abierto/issues/35)) | La clave de Gemini viaja en una cabecera, no en la URL. | S | 1 | Pendiente |
 | DT-11 ([#36](https://github.com/AlonsoLS04/codigo-abierto/issues/36)) | Solo enlaces http/https en el sitio generado. | S | 2 | Pendiente |
@@ -118,7 +118,7 @@ programas) con cobro por link de pago. El newsletter sigue gratis y sus URLs no 
 | HU-9.8 ([#75](https://github.com/AlonsoLS04/codigo-abierto/issues/75)) | Medir clics en «Pagar» y «Agendar» sin cookies. | C | 2 | Propuesta |
 | HU-9.9 ([#78](https://github.com/AlonsoLS04/codigo-abierto/issues/78)) | Web de asesorías «Alonso Llaja.» en `sitio/`, publicada en Netlify desde GitHub sin gastar créditos con el newsletter. | S | 3 | Sprint 1 (cambio de alcance) |
 
-**Sprint 2 (21 dic → 3 ene), mixto aprobado por el PO el 2026-12-06 (17 pts):** HU-8.1 (3), HU-8.2 (5), SP-1 (2), DT-14 (3), HU-9.1 (3), BUG-3 (1). HU-8.3 vuelve al backlog.
+**Sprint 2 (8 → 20 dic, adelantado), mixto aprobado por el PO el 2026-12-06 (17 pts) + HU-7.2 (3) aprobada el 2026-12-08 = 20 pts:** HU-8.1 (3), HU-8.2 (5), SP-1 (2), DT-14 (3), HU-9.1 (3), BUG-3 (1), HU-7.2 (3). HU-8.3 vuelve al backlog.
 
 ## Deuda técnica
 | ID | Historia | Prioridad | Pts | Estado |

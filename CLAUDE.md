@@ -44,3 +44,6 @@ $env:GEMINI_API_KEY="..."; python generar.py   # genera una edición en local (n
 
 ## Aprendizajes de retrospectivas
 - (Heredado de Vuelto) Versionar todo en git, commits con referencia a la historia y leer los comentarios de cada issue.
+- Capacidad de 20 puntos y un pedido nuevo al backlog salvo urgencia (si entra, sale algo de igual tamaño): el Sprint 1 pasó de 22 a 50 puntos con siete cambios de alcance (Sprint 1).
+- Cada PR de una historia actualiza `gestion/sprint_actual.md`: con varios hilos a la vez, el `.md` quedó atrasado respecto a `main` (Sprint 1).
+- No lanzar la edición a mano cerca del cron del domingo; desde DT-15 la segunda espera a la primera (Sprint 1).
