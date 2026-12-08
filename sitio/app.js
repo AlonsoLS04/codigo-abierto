@@ -16,9 +16,9 @@
 
   const P = (id) => PRECIOS[id];
   const paquetes = {
-    diag: { es: ['Diagnóstico de datos', P('diag') ? P('diag') + ' (pago único)' : 'A cotizar por WhatsApp'], en: ['Data diagnosis', P('diag') ? P('diag') + ' (one-time)' : 'Quoted on WhatsApp'] },
-    guiado: { es: ['Proyecto guiado', P('guiado') ? '50 % de ' + P('guiado') : 'A cotizar por WhatsApp'], en: ['Guided project', P('guiado') ? '50% of ' + P('guiado') : 'Quoted on WhatsApp'] },
-    mensual: { es: ['Acompañamiento mensual', P('mensual') ? P('mensual') + ' el primer mes' : 'A cotizar por WhatsApp'], en: ['Monthly advisory', P('mensual') ? P('mensual') + ' for the first month' : 'Quoted on WhatsApp'] }
+    diag: { es: ['Diagnóstico de datos', P('diag') ? P('diag') + ' (pago único)' : 'A cotizar'], en: ['Data diagnosis', P('diag') ? P('diag') + ' (one-time)' : 'To be quoted'] },
+    guiado: { es: ['Proyecto guiado', P('guiado') ? P('guiado') + ' (50 % al inicio)' : 'A cotizar'], en: ['Guided project', P('guiado') ? P('guiado') + ' (50% upfront)' : 'To be quoted'] },
+    mensual: { es: ['Acompañamiento mensual', P('mensual') ? P('mensual') + ' el primer mes' : 'A cotizar'], en: ['Monthly advisory', P('mensual') ? P('mensual') + ' for the first month' : 'To be quoted'] }
   };
   const precioCarta = (id) => P(id) ? P(id) + (id === 'mensual' ? (lang === 'es' ? ' / mes' : ' / mo') : '') : (lang === 'es' ? 'A cotizar' : 'Quote');
   const recs = {
@@ -65,6 +65,7 @@
     const pago = $('#pagar-link'), link = paquete && LINKS_PAGO[paquete];
     pago.href = link || waUrl(texto + (lang === 'es' ? '\nQuiero pagar con tarjeta, ¿me envías el link?' : '\nI want to pay by card, can you send me the link?'));
     pago.target = '_blank'; pago.rel = 'noopener';
+    pago.hidden = !link; // sin link de pago, solo WhatsApp
   }
   ['#brief-nombre', '#brief-caso'].forEach((s) => $(s).addEventListener('input', pintarWa));
 
@@ -138,11 +139,19 @@
   }
   function elegir(id, enfocar) {
     paquete = id; const t = $('#ticket');
-    if ($('#ticket-lleno').hidden) { $('#ticket-lleno').hidden = false; $('#ticket-vacio').hidden = true; t.classList.add('listo', 'entra'); }
+    if ($('#ticket-lleno').hidden) { $('#ticket-lleno').hidden = false; $('#ticket-vacio').hidden = true; $('#ticket-cerrar').hidden = false; t.classList.add('listo', 'entra'); }
     pintarPaquete(); pintarWa();
     if (enfocar && matchMedia('(max-width: 960px)').matches) setTimeout(() => { t.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' }); $('#brief-nombre').focus({ preventScroll: true }); }, 60);
   }
-  $$('.opcion').forEach((o) => o.addEventListener('click', () => elegir(o.dataset.id, true)));
+  function vaciar() {
+    paquete = null; const t = $('#ticket');
+    $('#ticket-lleno').hidden = true; $('#ticket-vacio').hidden = false; $('#ticket-cerrar').hidden = true;
+    t.classList.remove('listo', 'entra');
+    pintarPaquete(); $('.opcion').focus({ preventScroll: !matchMedia('(max-width: 960px)').matches });
+  }
+  $('#ticket-cerrar').addEventListener('click', vaciar);
+  // Clic en la asesoría ya elegida = quitarla
+  $$('.opcion').forEach((o) => o.addEventListener('click', () => (o.dataset.id === paquete ? vaciar() : elegir(o.dataset.id, true))));
   $('.carta').addEventListener('keydown', (e) => {
     const ops = $$('.opcion'), i = ops.indexOf(document.activeElement); if (i < 0) return;
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
