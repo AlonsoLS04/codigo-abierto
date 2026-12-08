@@ -3,7 +3,7 @@
 - **Objetivo del sprint:** que Código Abierto se gestione con el kit ágil de Vuelto, que no se pierda ninguna edición
   semanal aunque Gemini falle un rato, y que la portada se lea cómoda en el celular.
 - **Fechas:** 2026-12-07 → **2026-12-20** · **Versión objetivo:** v1.1.0
-- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 49 puntos (22 al planificar + 27 por cambios de alcance aprobados por el PO el 2026-12-06)
+- **Capacidad:** por definir en la retro (primer sprint) · **Compromiso:** 50 puntos (22 al planificar + 28 por cambios de alcance aprobados por el PO el 2026-12-06)
 - **Milestone:** [Sprint 1](https://github.com/AlonsoLS04/codigo-abierto/milestone/1)
 
 ## Regla del sprint
@@ -33,7 +33,8 @@
 | HU-6.2 ([#59](https://github.com/AlonsoLS04/codigo-abierto/issues/59)) | Portada con «Últimas ediciones» y número #15 | 1 | ✅ Hecha (PR #54) |
 | HU-4.2 ([#21](https://github.com/AlonsoLS04/codigo-abierto/issues/21)) | Redes sociales reales o fuera (solo LinkedIn y GitHub) | 1 | ✅ Hecha (PR #61) |
 | HU-9.9 ([#78](https://github.com/AlonsoLS04/codigo-abierto/issues/78)) | Web «Alonso Llaja.» en `sitio/` publicada en Netlify desde GitHub | 3 | ✅ Hecha (PR #79 y #80; Netlify conectado a GitHub: comenta en cada PR y salta los que no tocan `sitio/`) |
-| | **Total** | **49** · **hechos 49** | |
+| DT-15 ([#82](https://github.com/AlonsoLS04/codigo-abierto/issues/82)) | Una sola edición del newsletter a la vez (`concurrency`) | 1 | 🔄 PR #83 |
+| | **Total** | **50** · hechos 49 · en curso 1 | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -105,8 +106,8 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 - **2026-12-08 · Descubierto en T9 (sin cambio de alcance todavía):** a la misma hora del cron del domingo se lanzó la
   edición a mano. Las dos corrieron a la vez: la manual tuvo un timeout de Gemini (el reintento funcionó), pero falló al
   hacer push porque la otra ya había publicado, y abrió el issue #77 "Edición no publicada" (falsa alarma, ya cerrado).
-  Arreglo propuesto: `concurrency` en `newsletter.yml` para que dos ejecuciones nunca corran juntas (DT, 1 pt). El PO
-  decide si entra.
+  Arreglo: `concurrency` en `newsletter.yml` para que dos ejecuciones nunca corran juntas.
+- **2026-12-08 · Cambio de alcance aprobado por el PO:** DT-15 (#82, 1 pt) entra al sprint. Sprint: **50 puntos**.
 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |
@@ -119,7 +120,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 | 2026-12-06 | Web «Alonso Llaja.» elegida, auditada y probada en Netlify con zips. Cambio de alcance: HU-9.9 (#78) entra (49 pts); PR con `sitio/` | El PO conecta Netlify a GitHub; T9 y T11 | — |
 | 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`), PR #61 (HU-4.2: LinkedIn y GitHub) y PR #54 (HU-6.2) en `main` con OK del PO; #21 cerrado | T9 (martes 8) y T11 (cierre) | — |
 | 2026-12-06 | PR #62 (favicon CA_), #63 (correo con una noticia por sección y especiales en la web) y #65 (un solo formulario en la portada, sin "Hecho desde LATAM") en `main` con OK del PO, dentro de HU-6.2 y sin cambio de puntos | T9 | — |
-| 2026-12-08 | T9: edición #016 publicada el domingo y programada en Buttondown; el respaldo del lunes no duplicó. BUG-2, DT-3 y HU-5.4 hechas (el PO confirmó el correo de las 7:00). Descubierto: dos ejecuciones a la vez generaron el issue #77 (falsa alarma) | T11: cierre del sprint con el PO | — |
+| 2026-12-08 | T9: edición #016 publicada el domingo y programada en Buttondown; el respaldo del lunes no duplicó. BUG-2, DT-3 y HU-5.4 hechas (el PO confirmó el correo de las 7:00). Descubierto: dos ejecuciones a la vez generaron el issue #77 (falsa alarma) | DT-15 (PR #83); T11: cierre del sprint con el PO | — |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
