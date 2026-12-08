@@ -198,6 +198,11 @@ html[data-tema="oscuro"] .impacto-rayas{background:conic-gradient(from 20deg,#3a
 .ticket{border:var(--borde-g) solid var(--borde);border-radius:var(--radio);background:var(--sup);padding:24px}
 .ticket-cab{display:flex;justify-content:space-between;align-items:center;font:700 20px var(--f-titulo);letter-spacing:-.03em;padding-bottom:16px;border-bottom:2px dashed var(--div)}
 .ticket-punto{width:12px;height:12px;border-radius:50%;background:var(--div)}
+.ticket-acciones{display:flex;align-items:center;gap:12px}
+.ticket-cerrar{width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--borde);border-radius:50%;background:transparent;color:var(--tx);font:500 22px/1 var(--f-titulo);cursor:pointer;transition:background .15s ease,color .15s ease}
+.ticket-cerrar:hover{background:var(--naranja);color:var(--negro);border-color:var(--negro)}
+.ticket-cerrar:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+.ticket-cerrar[hidden]{display:none}
 .ticket.listo .ticket-punto{background:var(--naranja);box-shadow:0 0 0 4px rgba(242,86,35,.25)}
 .ticket-vacio{margin:16px 0 0;color:var(--tx2)}
 .ticket-lleno{display:flex;flex-direction:column;gap:12px;padding-top:12px}

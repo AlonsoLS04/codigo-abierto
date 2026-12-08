@@ -139,11 +139,19 @@
   }
   function elegir(id, enfocar) {
     paquete = id; const t = $('#ticket');
-    if ($('#ticket-lleno').hidden) { $('#ticket-lleno').hidden = false; $('#ticket-vacio').hidden = true; t.classList.add('listo', 'entra'); }
+    if ($('#ticket-lleno').hidden) { $('#ticket-lleno').hidden = false; $('#ticket-vacio').hidden = true; $('#ticket-cerrar').hidden = false; t.classList.add('listo', 'entra'); }
     pintarPaquete(); pintarWa();
     if (enfocar && matchMedia('(max-width: 960px)').matches) setTimeout(() => { t.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' }); $('#brief-nombre').focus({ preventScroll: true }); }, 60);
   }
-  $$('.opcion').forEach((o) => o.addEventListener('click', () => elegir(o.dataset.id, true)));
+  function vaciar() {
+    paquete = null; const t = $('#ticket');
+    $('#ticket-lleno').hidden = true; $('#ticket-vacio').hidden = false; $('#ticket-cerrar').hidden = true;
+    t.classList.remove('listo', 'entra');
+    pintarPaquete(); $('.opcion').focus({ preventScroll: !matchMedia('(max-width: 960px)').matches });
+  }
+  $('#ticket-cerrar').addEventListener('click', vaciar);
+  // Clic en la asesoría ya elegida = quitarla
+  $$('.opcion').forEach((o) => o.addEventListener('click', () => (o.dataset.id === paquete ? vaciar() : elegir(o.dataset.id, true))));
   $('.carta').addEventListener('keydown', (e) => {
     const ops = $$('.opcion'), i = ops.indexOf(document.activeElement); if (i < 0) return;
     const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
