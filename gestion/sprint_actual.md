@@ -32,8 +32,8 @@
 | HU-5.6 ([#58](https://github.com/AlonsoLS04/codigo-abierto/issues/58)) | Modo prueba: la edición queda como borrador en Buttondown hasta que el PO active el envío | 2 | ✅ Hecha (PR #50) |
 | HU-6.2 ([#59](https://github.com/AlonsoLS04/codigo-abierto/issues/59)) | Portada con «Últimas ediciones» y número #15 | 1 | ✅ Hecha (PR #54) |
 | HU-4.2 ([#21](https://github.com/AlonsoLS04/codigo-abierto/issues/21)) | Redes sociales reales o fuera (solo LinkedIn y GitHub) | 1 | ✅ Hecha (PR #61) |
-| HU-9.9 ([#78](https://github.com/AlonsoLS04/codigo-abierto/issues/78)) | Web «Alonso Llaja.» en `sitio/` publicada en Netlify desde GitHub | 3 | 🔄 En `main` (PR #79); falta que el PO conecte Netlify a GitHub y valide el sitio |
-| | **Total** | **49** · hechos 46 · en curso 3 | |
+| HU-9.9 ([#78](https://github.com/AlonsoLS04/codigo-abierto/issues/78)) | Web «Alonso Llaja.» en `sitio/` publicada en Netlify desde GitHub | 3 | ✅ Hecha (PR #79 y #80; Netlify conectado a GitHub: comenta en cada PR y salta los que no tocan `sitio/`) |
+| | **Total** | **49** · **hechos 49** | |
 
 Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3 lleguen con tests.
 
@@ -51,7 +51,7 @@ Orden: HU-0.1 y DT-5 primero (documentación); luego DT-4, para que BUG-2 y DT-3
 
 | T9 | Validar en Actions la edición del lunes 7 (Gemini, reintento del martes) y el envío de Buttondown a las 7:00 | BUG-2, DT-3, HU-5.4 | ✅ | Revisado el 2026-12-08: ver registro diario. El PO confirmó el correo |
 | T10 | Merge del PR #54 con OK del PO | HU-6.2 | ✅ | En `main` |
-| T12 | Web «Alonso Llaja.» en `sitio/`, `netlify.toml` con `ignore` y cabeceras de seguridad; el PO conecta Netlify a GitHub | HU-9.9 | 🔄 | PR #79 en `main` (merge del PO); falta conectar Netlify |
+| T12 | Web «Alonso Llaja.» en `sitio/`, `netlify.toml` con `ignore` y cabeceras de seguridad; el PO conecta Netlify a GitHub | HU-9.9 | ✅ | PR #79 en `main`; Netlify conectado (#78 cerrado) |
 | T11 | Cierre del sprint: revisión, retro, CHANGELOG v1.1.0, `sprints/sprint-01.md`, cerrar milestone | Todas | ⏳ | Tras T9 |
 
 Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ Hecha · ⛔ Bloqueada
@@ -119,7 +119,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 | 2026-12-06 | Web «Alonso Llaja.» elegida, auditada y probada en Netlify con zips. Cambio de alcance: HU-9.9 (#78) entra (49 pts); PR con `sitio/` | El PO conecta Netlify a GitHub; T9 y T11 | — |
 | 2026-12-06 | PR #60 (sprint al día y ceremonias de Vuelto en `CLAUDE.md`), PR #61 (HU-4.2: LinkedIn y GitHub) y PR #54 (HU-6.2) en `main` con OK del PO; #21 cerrado | T9 (martes 8) y T11 (cierre) | — |
 | 2026-12-06 | PR #62 (favicon CA_), #63 (correo con una noticia por sección y especiales en la web) y #65 (un solo formulario en la portada, sin "Hecho desde LATAM") en `main` con OK del PO, dentro de HU-6.2 y sin cambio de puntos | T9 | — |
-| 2026-12-08 | T9: edición #016 publicada el domingo y programada en Buttondown; el respaldo del lunes no duplicó. BUG-2, DT-3 y HU-5.4 hechas (el PO confirmó el correo de las 7:00). Descubierto: dos ejecuciones a la vez generaron el issue #77 (falsa alarma) | El PO valida el sitio en Netlify (HU-9.9); T11 (cierre) | — |
+| 2026-12-08 | T9: edición #016 publicada el domingo y programada en Buttondown; el respaldo del lunes no duplicó. BUG-2, DT-3 y HU-5.4 hechas (el PO confirmó el correo de las 7:00). Descubierto: dos ejecuciones a la vez generaron el issue #77 (falsa alarma) | T11: cierre del sprint con el PO | — | — |
 
 ## Riesgos
 - **Gemini gratuito saturado o con modelos retirados:** BUG-2 y DT-3 lo mitigan; se revisa Actions al cerrar.
