@@ -16,9 +16,9 @@
 
   const P = (id) => PRECIOS[id];
   const paquetes = {
-    diag: { es: ['Diagnóstico de datos', P('diag') ? P('diag') + ' (pago único)' : 'A cotizar por WhatsApp'], en: ['Data diagnosis', P('diag') ? P('diag') + ' (one-time)' : 'Quoted on WhatsApp'] },
-    guiado: { es: ['Proyecto guiado', P('guiado') ? '50 % de ' + P('guiado') : 'A cotizar por WhatsApp'], en: ['Guided project', P('guiado') ? '50% of ' + P('guiado') : 'Quoted on WhatsApp'] },
-    mensual: { es: ['Acompañamiento mensual', P('mensual') ? P('mensual') + ' el primer mes' : 'A cotizar por WhatsApp'], en: ['Monthly advisory', P('mensual') ? P('mensual') + ' for the first month' : 'Quoted on WhatsApp'] }
+    diag: { es: ['Diagnóstico de datos', P('diag') ? P('diag') + ' (pago único)' : 'A cotizar'], en: ['Data diagnosis', P('diag') ? P('diag') + ' (one-time)' : 'To be quoted'] },
+    guiado: { es: ['Proyecto guiado', P('guiado') ? P('guiado') + ' (50 % al inicio)' : 'A cotizar'], en: ['Guided project', P('guiado') ? P('guiado') + ' (50% upfront)' : 'To be quoted'] },
+    mensual: { es: ['Acompañamiento mensual', P('mensual') ? P('mensual') + ' el primer mes' : 'A cotizar'], en: ['Monthly advisory', P('mensual') ? P('mensual') + ' for the first month' : 'To be quoted'] }
   };
   const precioCarta = (id) => P(id) ? P(id) + (id === 'mensual' ? (lang === 'es' ? ' / mes' : ' / mo') : '') : (lang === 'es' ? 'A cotizar' : 'Quote');
   const recs = {
