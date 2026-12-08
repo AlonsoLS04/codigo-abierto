@@ -14,8 +14,10 @@
   igual tamaño (primero en salir: HU-8.2, que pasaría al Sprint 3).
 - Cada PR de una historia actualiza este archivo (estado, tarea y registro diario).
 - **El newsletter no se toca:** DT-14 va antes que HU-9.1 para que el test de URLs proteja las ediciones ya enviadas.
-- **Cuota de Gemini:** pendiente que el PO la pase desde AI Studio (Usage → Rate limits). Si un modelo pasa del 80 %, se
-  decide antes de empezar HU-8.1 (más fuentes = prompt más largo).
+- **Cuota de Gemini (revisada con el PO el 2026-12-08, AI Studio, 28 días):** 28 solicitudes en total, como máximo 7 en
+  un día (el domingo de la edición); ningún modelo se acerca al 80 % del límite diario. Errores: 404 semanales hasta el
+  30 de noviembre (`gemini-3-flash`, retirado en BUG-2) y un 503 el 6 de diciembre que el reintento resolvió. Sin 429.
+  HU-8.1 puede empezar; se vuelve a mirar al cerrar el sprint porque más fuentes alargan el prompt.
 
 ## Historias comprometidas
 | ID | Historia | Puntos | Estado |
@@ -51,7 +53,8 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 ## Registro diario
 | Fecha | Hecho | Siguiente | Bloqueos |
 |-------|-------|-----------|----------|
-| 2026-12-08 | Sprint 1 cerrado (50/50, v1.1.0). Sprint 2 planificado: 17 pts del mixto + HU-7.2 = 20 pts, aprobado por el PO | T1 (BUG-3) | Cuota de Gemini (la pasa el PO) |
+| 2026-12-08 | Sprint 1 cerrado (50/50, v1.1.0). Sprint 2 planificado: 17 pts del mixto + HU-7.2 = 20 pts, aprobado por el PO | T1 (BUG-3) | — |
+| 2026-12-08 | Cuota de Gemini revisada con el PO: bien (máximo 7 solicitudes en un día, sin 429) | T1 (BUG-3) | — |
 
 ## Riesgos
 - **Gemini gratuito:** más fuentes en HU-8.1 alargan el prompt; se mide la cuota antes de empezar.
