@@ -188,7 +188,7 @@ html[data-tema="oscuro"] .impacto-rayas{background:conic-gradient(from 20deg,#3a
 .opcion-precio{font:700 20px var(--f-titulo);letter-spacing:-.03em;white-space:nowrap}
 .opcion[aria-checked="true"]{background:var(--naranja);color:var(--negro)}
 .opcion[aria-checked="true"] .opcion-dur,.opcion[aria-checked="true"] .opcion-cuerpo span{color:var(--negro)}
-.ticket{position:sticky;top:92px;border:var(--borde-g) solid var(--borde);border-radius:var(--radio);background:var(--sup);padding:24px}
+.ticket{border:var(--borde-g) solid var(--borde);border-radius:var(--radio);background:var(--sup);padding:24px}
 .ticket-cab{display:flex;justify-content:space-between;align-items:center;font:700 20px var(--f-titulo);letter-spacing:-.03em;padding-bottom:16px;border-bottom:2px dashed var(--div)}
 .ticket-punto{width:12px;height:12px;border-radius:50%;background:var(--div)}
 .ticket.listo .ticket-punto{background:var(--naranja);box-shadow:0 0 0 4px rgba(242,86,35,.25)}
@@ -278,7 +278,6 @@ html[data-tema="claro"] .fila.total b{color:#C2410C}
   .indice-ico{grid-column:3;grid-row:1}
   .impacto-bento{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-areas:"titulo cuadro" "cifra info"}
   .reserva{grid-template-columns:1fr}
-  .ticket{position:static}
   .news{grid-template-columns:1fr}
   .news-dato{padding-top:0}
   .contacto{grid-template-columns:1fr}
