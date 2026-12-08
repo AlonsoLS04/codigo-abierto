@@ -22,11 +22,11 @@
 ## Historias comprometidas
 | ID | Historia | Puntos | Estado |
 |----|----------|--------|--------|
-| BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python subidos al repositorio | 1 | 🔄 PR en curso |
+| BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python subidos al repositorio | 1 | ✅ Hecha (PR #87, 2026-12-08) |
 | DT-14 ([#67](https://github.com/AlonsoLS04/codigo-abierto/issues/67)) | Plantillas separadas y test que protege las URLs del newsletter | 3 | ⏳ Pendiente |
 | HU-9.1 ([#68](https://github.com/AlonsoLS04/codigo-abierto/issues/68)) | Portada de servicios con el newsletter integrado | 3 | ⏳ Pendiente |
 | SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú | 2 | ⏳ Pendiente |
-| HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción | 3 | ⏳ Pendiente |
+| HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción | 3 | 🔄 PR en curso, falta la revisión del PO |
 | HU-8.1 ([#47](https://github.com/AlonsoLS04/codigo-abierto/issues/47)) | Fuentes de noticias de Latinoamérica y Centroamérica | 3 | ⏳ Pendiente |
 | HU-8.2 ([#48](https://github.com/AlonsoLS04/codigo-abierto/issues/48)) | Sección «LATAM en acción» con casos reales de empresas de la región | 5 | ⏳ Pendiente |
 | | **Total** | **20** | |
@@ -37,11 +37,11 @@ decide el PO con la comparación); HU-7.2 antes de cualquier cobro; HU-8.1 antes
 ## Tareas
 | ID | Tarea | HU | Estado | Notas |
 |----|-------|----|--------|-------|
-| T1 | Quitar `__pycache__/` del repo y agregarlo a `.gitignore` | BUG-3 | 🔄 | 3 `.pyc` fuera del repo (ya estaban en `.gitignore`); `tests/test_repo.py` hace fallar la CI si vuelve a entrar uno |
+| T1 | Quitar `__pycache__/` del repo y agregarlo a `.gitignore` | BUG-3 | ✅ | 3 `.pyc` fuera del repo (ya estaban en `.gitignore`); `tests/test_repo.py` hace fallar la CI si vuelve a entrar uno |
 | T2 | Plantillas separadas en `generar.py` y test en CI con la lista de URLs del newsletter | DT-14 | ⏳ | Lo planificó el hilo de la web de servicios |
 | T3 | Portada de servicios; la portada actual pasa a `/newsletter.html` (ADR-002) | HU-9.1 | ⏳ | Tras T2 |
 | T4 | Comparar Mercado Pago, Culqi, Izipay y PayPal (comisión, tarjetas internacionales, Yape, comprobantes); el PO elige | SP-1 | ⏳ | Stripe y Link no aceptan comerciantes en Perú |
-| T5 | `privacidad.html` generada por `generar.py` (Ley 29733 y DS 016-2024-JUS), enlazada desde el pie y el formulario; el PO la revisa antes de publicar | HU-7.2 | ⏳ | Decidir con el PO si también la enlaza la web de `sitio/` |
+| T5 | `privacidad.html` generada por `generar.py` (Ley 29733 y DS 016-2024-JUS), enlazada desde el pie y el formulario; el PO la revisa antes de publicar | HU-7.2 | 🔄 | `render_privacidad()`, enlace en todos los pies y en la casilla del formulario; 3 tests. Pendiente del PO: correo de contacto (`CONTACTO_PRIVACIDAD`; vacío = LinkedIn), mayores de 18 y si `sitio/` también la enlaza |
 | T6 | Feeds LATAM probados desde Actions (Google News por país, Bloomberg Línea, Infobae, Expansión, etc.) | HU-8.1 | ⏳ | Revisar también el feed vacío de VentureBeat |
 | T7 | Sección «LATAM en acción» con casos reales y enlace a la fuente | HU-8.2 | ⏳ | Tras T6 |
 
@@ -55,6 +55,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 |-------|-------|-----------|----------|
 | 2026-12-08 | Sprint 1 cerrado (50/50, v1.1.0). Sprint 2 planificado: 17 pts del mixto + HU-7.2 = 20 pts, aprobado por el PO | T1 (BUG-3) | — |
 | 2026-12-08 | Cuota de Gemini revisada con el PO: bien (máximo 7 solicitudes en un día, sin 429) | T1 (BUG-3) | — |
+| 2026-12-08 | T1 ✅ y **BUG-3 Hecha**: PR #87 en `main` con OK del PO, CI en verde, #33 cerrado. T5 (HU-7.2): `privacidad.html` generada y enlazada; PR abierto para revisión del PO | Revisión de la política por el PO → merge | El PO decide el correo de contacto |
 
 ## Riesgos
 - **Gemini gratuito:** más fuentes en HU-8.1 alargan el prompt; se mide la cuota antes de empezar.
