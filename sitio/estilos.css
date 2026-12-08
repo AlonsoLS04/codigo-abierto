@@ -19,6 +19,7 @@ a{color:inherit}
 .caja{max-width:var(--max);margin:0 auto;padding-left:24px;padding-right:24px}
 h1,h2,h3{font-family:var(--f-titulo);font-weight:700;letter-spacing:-.035em;margin:0;line-height:1.04}
 h1 i,h2 i,h3 i,.marca i,.pie-firma i,.hero-firma i,.impacto-titulo i{font-style:normal;color:var(--naranja)}
+.wa-glifo{fill:currentColor;stroke:none}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sobre{margin:0 0 18px;font-family:var(--f-titulo);font-weight:600;font-size:14px;letter-spacing:-.005em;color:var(--tx2);display:flex;align-items:center;gap:10px}
 .sobre::before{content:"";width:28px;height:3px;background:var(--naranja);border-radius:2px}
