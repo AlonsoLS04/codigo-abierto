@@ -81,7 +81,13 @@ h1 i,h2 i,h3 i,.marca i,.pie-firma i,.hero-firma i,.impacto-titulo i{font-style:
 .lede{margin:22px 0 0;font-size:18.5px;color:var(--tx2);max-width:40ch}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-rec{grid-area:rec;background:var(--naranja);color:var(--negro);display:flex;flex-direction:column}
-.hero-rec > .rayas{flex:1 0 56px;border-bottom:var(--borde-g) solid var(--negro)}
+.hero-rec > .rayas{flex:0 0 56px;border-bottom:var(--borde-g) solid var(--negro)}
+.hero-pasos{flex:1 0 140px;background:var(--negro);color:var(--blanco);padding:20px clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero-pasos b{font:600 14px var(--f-titulo);color:#A3A3A3}
+.hero-pasos ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hero-pasos li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;font:700 clamp(14px,1.25vw,17px) var(--f-titulo);letter-spacing:-.02em}
+.hero-pasos li span{width:32px;height:32px;flex:none;border-radius:50%;background:var(--naranja);color:var(--negro);display:grid;place-items:center;font-size:14px}
+.hero-pasos em{font-style:normal;white-space:nowrap}
 .rec{padding:24px clamp(20px,3vw,32px) 28px;display:flex;flex-direction:column}
 .codigo{margin-bottom:8px}
 .rec-cab{display:flex;justify-content:space-between;align-items:baseline;font:700 20px var(--f-titulo);letter-spacing:-.03em}
@@ -290,6 +296,7 @@ html[data-tema="claro"] .fila.total b{color:#C2410C}
   .marca-nombre{display:none}
   .hero{padding-top:16px}
   .hero-rec > .rayas{flex:0 0 36px}
+  .hero-pasos{display:none}
   .acciones .btn-flecha,.acciones .btn-linea{width:100%;justify-content:space-between}
   .seccion{padding-top:72px}
   .cab-seccion{gap:12px;margin-bottom:24px}
