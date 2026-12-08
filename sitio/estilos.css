@@ -81,8 +81,8 @@ h1 i,h2 i,h3 i,.marca i,.pie-firma i,.hero-firma i,.impacto-titulo i{font-style:
 .lede{margin:22px 0 0;font-size:18.5px;color:var(--tx2);max-width:40ch}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-rec{grid-area:rec;background:var(--naranja);color:var(--negro);display:flex;flex-direction:column}
-.hero-rec > .rayas{height:56px;border-bottom:var(--borde-g) solid var(--negro)}
-.rec{padding:24px clamp(20px,3vw,32px) 28px;display:flex;flex-direction:column;flex:1}
+.hero-rec > .rayas{flex:1 0 56px;border-bottom:var(--borde-g) solid var(--negro)}
+.rec{padding:24px clamp(20px,3vw,32px) 28px;display:flex;flex-direction:column}
 .codigo{margin-bottom:8px}
 .rec-cab{display:flex;justify-content:space-between;align-items:baseline;font:700 20px var(--f-titulo);letter-spacing:-.03em}
 .rec-pos{font:600 14px var(--f-titulo)}
@@ -99,7 +99,7 @@ h1 i,h2 i,h3 i,.marca i,.pie-firma i,.hero-firma i,.impacto-titulo i{font-style:
 .kw{color:#A3A3A3} .str{color:#FFB08F} .fn{color:var(--naranja2)}
 .codigo.cambia .str,.codigo.cambia .fn{animation:destella .5s ease}
 @keyframes destella{from{background:rgba(242,86,35,.35)}to{background:transparent}}
-.rec-dato{margin-top:auto;padding-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-top:2px solid var(--negro);margin-top:auto}
+.rec-dato{margin-top:24px;padding-top:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-top:2px solid var(--negro)}
 .rec-dur{font:700 clamp(40px,4.4vw,56px)/1 var(--f-titulo);letter-spacing:-.05em}
 .rec-nombre{font:600 16px var(--f-titulo)}
 .rec-ir{padding-top:14px;align-self:flex-start;font:600 16px var(--f-titulo);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -289,7 +289,7 @@ html[data-tema="claro"] .fila.total b{color:#C2410C}
   .cabecera-fila{min-height:64px;gap:12px}
   .marca-nombre{display:none}
   .hero{padding-top:16px}
-  .hero-rec > .rayas{height:36px}
+  .hero-rec > .rayas{flex:0 0 36px}
   .acciones .btn-flecha,.acciones .btn-linea{width:100%;justify-content:space-between}
   .seccion{padding-top:72px}
   .cab-seccion{gap:12px;margin-bottom:24px}
