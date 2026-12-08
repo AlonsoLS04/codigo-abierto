@@ -218,6 +218,13 @@ footer{border-top:1px solid var(--line);}
 .redes a:hover{color:var(--violeta);}
 .copy{border-top:1px solid var(--line);}
 .copy p{max-width:1120px;margin:0 auto;padding:22px 20px;font-size:var(--t-xs);color:var(--muted);}
+.copy a,.form-acepto a{color:var(--fg);text-underline-offset:3px;}
+.legal h2{font-size:var(--t-2xl);margin:40px 0 0;}
+.legal p,.legal li{font-family:var(--f-lectura);font-size:var(--t-base);line-height:1.65;color:var(--muted);}
+.legal p{margin:12px 0 0;max-width:68ch;}
+.legal ul{margin:12px 0 0;padding-left:1.2em;max-width:68ch;}
+.legal li{margin-bottom:8px;}
+.legal strong{color:var(--fg);font-weight:500;}
 
 /* Edición: portada y historias */
 .destacada{border-left:3px solid var(--violeta);padding:4px 0 4px 24px;}

@@ -42,6 +42,12 @@ URL_SUSCRIPCION = (f"https://buttondown.com/api/emails/embed-subscribe/{BUTTONDO
                    if BUTTONDOWN_USUARIO else "")
 API_BUTTONDOWN = "https://api.buttondown.com/v1/emails"
 
+# Política de privacidad (HU-7.2, Ley 29733 y DS 016-2024-JUS). El correo de contacto lo decide
+# el PO: mientras esté vacío, la página indica escribir por LinkedIn para ejercer los derechos.
+RESPONSABLE = "Alonso Llaja"
+CONTACTO_PRIVACIDAD = ""
+PRIVACIDAD_VIGENTE = "2026-12-08"
+
 # Tus redes (HU-4.2: solo LinkedIn y GitHub; una red con "#" no se muestra)
 REDES = [
     ("LinkedIn", "https://www.linkedin.com/in/alonsollaja"),
@@ -736,6 +742,13 @@ footer{border-top:1px solid var(--line);}
 .redes a:hover{color:var(--violeta);}
 .copy{border-top:1px solid var(--line);}
 .copy p{max-width:1120px;margin:0 auto;padding:22px 20px;font-size:var(--t-xs);color:var(--muted);}
+.copy a,.form-acepto a{color:var(--fg);text-underline-offset:3px;}
+.legal h2{font-size:var(--t-2xl);margin:40px 0 0;}
+.legal p,.legal li{font-family:var(--f-lectura);font-size:var(--t-base);line-height:1.65;color:var(--muted);}
+.legal p{margin:12px 0 0;max-width:68ch;}
+.legal ul{margin:12px 0 0;padding-left:1.2em;max-width:68ch;}
+.legal li{margin-bottom:8px;}
+.legal strong{color:var(--fg);font-weight:500;}
 
 /* Edición: portada y historias */
 .destacada{border-left:3px solid var(--violeta);padding:4px 0 4px 24px;}
@@ -946,7 +959,7 @@ def escribir_estilos():
 def pie_scripts():
     return f"<script>{JS_FORM}</script>\n</body>\n</html>"
 
-def formulario(idc, compacto=False):
+def formulario(idc, compacto=False, raiz=""):
     activo = "1" if URL_SUSCRIPCION else "0"
     accion = f' action="{esc(URL_SUSCRIPCION)}" method="post"' if URL_SUSCRIPCION else ""
     nota = ("Sin spam. Cancela cuando quieras." if compacto
@@ -960,7 +973,7 @@ def formulario(idc, compacto=False):
     <button type="submit">Suscribirme</button>
   </div>
   <label class="form-acepto"><input type="checkbox" name="acepto" value="1">
-    <span>Acepto recibir el boletín de Código Abierto cada lunes. Puedo darme de baja con un clic.</span></label>
+    <span>Acepto recibir el boletín de Código Abierto cada lunes y la <a href="{raiz}privacidad.html">política de privacidad</a>. Puedo darme de baja con un clic.</span></label>
   <p class="form-nota" id="{idc}-nota" role="status" aria-live="polite">{nota}</p>
 </form>"""
 
@@ -1103,6 +1116,101 @@ def agrupar_por_mes(indice):
             grupos.append((nombre, [e]))
     return grupos
 
+def pie_copy(raiz="", extra=""):
+    """Línea final del pie, con el enlace a la política de privacidad (HU-7.2)."""
+    return (f'<div class="copy"><p>© {datetime.date.today().year} Código Abierto.{extra} '
+            f'<a href="{raiz}privacidad.html">Privacidad</a></p></div>')
+
+def contacto_privacidad():
+    """Canal para ejercer los derechos: el correo si el PO lo definió; si no, LinkedIn."""
+    if CONTACTO_PRIVACIDAD:
+        c = esc(CONTACTO_PRIVACIDAD)
+        return f'escríbeme a <a href="mailto:{c}">{c}</a>'
+    linkedin = dict(REDES).get("LinkedIn", "")
+    return f'escríbeme por <a href="{esc(linkedin)}" target=_blank rel=noopener>LinkedIn</a>'
+
+def render_privacidad():
+    """Política de privacidad y términos de suscripción (HU-7.2)."""
+    contacto = contacto_privacidad()
+    return (
+        cabeza("Política de privacidad | Código Abierto",
+               "Qué datos guarda Código Abierto, para qué, dónde y cómo ejercer tus derechos "
+               "según la Ley 29733 de Protección de Datos Personales del Perú.",
+               f"{URL_BASE}/privacidad.html")
+        + f"""
+<header class="top">
+  <a class="marca" href="./"><span class="cursor">Código <span class="lila">Abierto</span></span></a>
+  <a class="btn-borde" href="./">Inicio</a>
+</header>
+
+<main id="contenido">
+  <section class="bloque" style="padding:48px 0 72px">
+    <div class="wrap-sm legal">
+      <p class="kicker">Privacidad</p>
+      <h1 class="h2" style="margin-top:14px">Política de privacidad y términos de suscripción</h1>
+      <p>Última actualización: {esc(fecha_legible(PRIVACIDAD_VIGENTE))}. En corto: solo guardo tu correo, solo lo uso
+        para enviarte Código Abierto cada lunes y te puedes ir cuando quieras con un clic.</p>
+
+      <h2>Quién es el responsable</h2>
+      <p>El responsable del tratamiento de tus datos es <strong>{esc(RESPONSABLE)}</strong>, autor de Código Abierto,
+        en Perú. Para cualquier consulta sobre tus datos, {contacto}.</p>
+
+      <h2>Qué dato guardo</h2>
+      <p>Solo tu <strong>correo electrónico</strong>, que tú escribes en el formulario de suscripción. No pido tu nombre,
+        teléfono ni ningún dato sensible. El servicio de envío registra además la fecha de suscripción y, como
+        cualquier herramienta de correo, si se abre un correo o se hace clic en sus enlaces, para medir los envíos.</p>
+
+      <h2>Para qué lo uso</h2>
+      <p>Para enviarte la edición semanal de Código Abierto (cada lunes) y, de vez en cuando, una edición especial del
+        mismo boletín. Nunca lo vendo, lo alquilo ni lo comparto para publicidad de terceros.</p>
+
+      <h2>Con qué permiso</h2>
+      <p>Con tu <strong>consentimiento</strong>: marcas la casilla del formulario (nunca viene marcada) y confirmas la
+        suscripción desde el correo que te llega (doble confirmación). Puedes retirar tu consentimiento cuando quieras.</p>
+
+      <h2>Dónde se guarda</h2>
+      <p>Tu correo se guarda en <strong>Buttondown</strong>, el servicio que envía el boletín, con servidores en
+        <strong>Estados Unidos</strong>. Eso es una transferencia internacional de datos, que aceptas al suscribirte y
+        que se hace solo para enviarte el boletín. Tu correo nunca se guarda en el código ni en las páginas de este sitio.</p>
+      <p>El sitio se publica en GitHub Pages y usa las fuentes de Google Fonts: como en cualquier web, esos servicios
+        reciben tu dirección IP al cargar la página. Este sitio no usa cookies ni herramientas de analítica.</p>
+
+      <h2>Cuánto tiempo</h2>
+      <p>Mientras sigas suscrito. Si te das de baja, dejas de recibir correos de inmediato. Si además me pides
+        borrar tu correo, lo elimino de Buttondown y te confirmo cuando esté hecho.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Según la Ley 29733 de Protección de Datos Personales y su reglamento (Decreto Supremo 016-2024-JUS),
+        tienes derecho a:</p>
+      <ul>
+        <li><strong>Acceso:</strong> saber qué datos tuyos tengo.</li>
+        <li><strong>Rectificación:</strong> corregir tu correo si está mal.</li>
+        <li><strong>Cancelación:</strong> pedir que lo borre.</li>
+        <li><strong>Oposición:</strong> pedir que deje de usarlo.</li>
+      </ul>
+      <p>Para darte de baja basta el enlace que trae cada correo. Para los demás derechos, {contacto}
+        indicando el correo suscrito, y te respondo dentro de los plazos que fija la ley. Si no quedas conforme,
+        puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales (ANPD) del Ministerio de
+        Justicia y Derechos Humanos.</p>
+
+      <h2>Términos de la suscripción</h2>
+      <ul>
+        <li>La suscripción es gratuita y solo para mayores de 18 años.</li>
+        <li>El contenido es informativo: no es asesoría profesional, legal ni financiera.</li>
+        <li>Los enlaces llevan a sitios de terceros con sus propias políticas.</li>
+        <li>Si esta política cambia, actualizo la fecha de arriba y lo aviso en el boletín.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  {pie_copy()}
+</footer>
+"""
+        + pie_scripts()
+    )
+
 def render_archivo(indice):
     bloques = ""
     for i, (mes, eds) in enumerate(agrupar_por_mes(indice)):
@@ -1150,7 +1258,7 @@ def render_archivo(indice):
 </main>
 
 <footer>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto.</p></div>
+  {pie_copy()}
 </footer>
 """
         + pie_scripts()
@@ -1263,7 +1371,7 @@ def render_landing(indice):
       <ul class="redes">{redes}</ul>
     </div>
   </div>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto.</p></div>
+  {pie_copy()}
 </footer>
 """
         + pie_scripts()
@@ -1305,7 +1413,7 @@ def render_gracias(indice):
 </main>
 
 <footer>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto. Te das de baja con un clic desde cualquier correo.</p></div>
+  {pie_copy(extra=" Te das de baja con un clic desde cualquier correo.")}
 </footer>
 """
         + pie_scripts()
@@ -1501,10 +1609,10 @@ def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
     <div>
       <h2 class="h2" style="font-size:var(--t-3xl)">Únete a Código Abierto</h2>
       <p class="sub">IA, datos y marketing en tu correo cada lunes por la mañana.</p>
-      <div style="max-width:28rem;margin-top:24px">{formulario("email-edicion", compacto=True)}</div>
+      <div style="max-width:28rem;margin-top:24px">{formulario("email-edicion", compacto=True, raiz="../")}</div>
     </div>
   </div>
-  <div class="copy"><p>© {datetime.date.today().year} Código Abierto.</p></div>
+  {pie_copy("../")}
 </footer>
 """
         + pie_scripts()
@@ -1785,6 +1893,7 @@ def main():
     (DIR_DOCS / "archivo.html").write_text(
         render_archivo(indice_publico(indice_actualizado)), encoding="utf-8")
     (DIR_DOCS / "gracias.html").write_text(render_gracias(indice_actualizado), encoding="utf-8")
+    (DIR_DOCS / "privacidad.html").write_text(render_privacidad(), encoding="utf-8")
     escribir_estilos()
 
     # --- b) Página de esta edición ---
@@ -1838,6 +1947,7 @@ def regenerar_html():
     (DIR_DOCS / "index.html").write_text(render_landing(indice_publico(indice)), encoding="utf-8")
     (DIR_DOCS / "archivo.html").write_text(render_archivo(indice_publico(indice)), encoding="utf-8")
     (DIR_DOCS / "gracias.html").write_text(render_gracias(indice), encoding="utf-8")
+    (DIR_DOCS / "privacidad.html").write_text(render_privacidad(), encoding="utf-8")
     for e in indice:
         ruta_json = DIR_EDICIONES / f"{e['numero']}.json"
         if ruta_json.exists():
