@@ -25,7 +25,7 @@
 | BUG-3 ([#33](https://github.com/AlonsoLS04/codigo-abierto/issues/33)) | Archivos de caché de Python subidos al repositorio | 1 | 🔄 PR en curso |
 | DT-14 ([#67](https://github.com/AlonsoLS04/codigo-abierto/issues/67)) | Plantillas separadas y test que protege las URLs del newsletter | 3 | ⏳ Pendiente |
 | HU-9.1 ([#68](https://github.com/AlonsoLS04/codigo-abierto/issues/68)) | Portada de servicios con el newsletter integrado | 3 | ⏳ Pendiente |
-| SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú | 2 | ⏳ Pendiente |
+| SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú | 2 | 🔄 Comparación lista (ADR-003), falta que el PO elija |
 | HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción | 3 | ⏳ Pendiente |
 | HU-8.1 ([#47](https://github.com/AlonsoLS04/codigo-abierto/issues/47)) | Fuentes de noticias de Latinoamérica y Centroamérica | 3 | ⏳ Pendiente |
 | HU-8.2 ([#48](https://github.com/AlonsoLS04/codigo-abierto/issues/48)) | Sección «LATAM en acción» con casos reales de empresas de la región | 5 | ⏳ Pendiente |
@@ -40,7 +40,7 @@ decide el PO con la comparación); HU-7.2 antes de cualquier cobro; HU-8.1 antes
 | T1 | Quitar `__pycache__/` del repo y agregarlo a `.gitignore` | BUG-3 | 🔄 | 3 `.pyc` fuera del repo (ya estaban en `.gitignore`); `tests/test_repo.py` hace fallar la CI si vuelve a entrar uno |
 | T2 | Plantillas separadas en `generar.py` y test en CI con la lista de URLs del newsletter | DT-14 | ⏳ | Lo planificó el hilo de la web de servicios |
 | T3 | Portada de servicios; la portada actual pasa a `/newsletter.html` (ADR-002) | HU-9.1 | ⏳ | Tras T2 |
-| T4 | Comparar Mercado Pago, Culqi, Izipay y PayPal (comisión, tarjetas internacionales, Yape, comprobantes); el PO elige | SP-1 | ⏳ | Stripe y Link no aceptan comerciantes en Perú |
+| T4 | Comparar Mercado Pago, Culqi, Izipay y PayPal (comisión, tarjetas internacionales, Yape, comprobantes); el PO elige | SP-1 | 🔄 | ADR-003: recomendada Culqi (CulqiLink), plan B Mercado Pago. Falta: el PO elige y abre la cuenta |
 | T5 | `privacidad.html` generada por `generar.py` (Ley 29733 y DS 016-2024-JUS), enlazada desde el pie y el formulario; el PO la revisa antes de publicar | HU-7.2 | ⏳ | Decidir con el PO si también la enlaza la web de `sitio/` |
 | T6 | Feeds LATAM probados desde Actions (Google News por país, Bloomberg Línea, Infobae, Expansión, etc.) | HU-8.1 | ⏳ | Revisar también el feed vacío de VentureBeat |
 | T7 | Sección «LATAM en acción» con casos reales y enlace a la fuente | HU-8.2 | ⏳ | Tras T6 |
