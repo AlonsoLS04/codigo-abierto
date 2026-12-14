@@ -41,7 +41,7 @@ decide el PO con la comparación); HU-7.2 antes de cualquier cobro; HU-8.1 antes
 | T2 | Plantillas separadas en `generar.py` y test en CI con la lista de URLs del newsletter | DT-14 | ⏳ | Lo planificó el hilo de la web de servicios |
 | T3 | Portada de servicios; la portada actual pasa a `/newsletter.html` (ADR-002) | HU-9.1 | ⏳ | Tras T2 |
 | T4 | Comparar Mercado Pago, Culqi, Izipay y PayPal (comisión, tarjetas internacionales, Yape, comprobantes); el PO elige | SP-1 | ⏳ | Stripe y Link no aceptan comerciantes en Perú |
-| T5 | `privacidad.html` generada por `generar.py` (Ley 29733 y DS 016-2024-JUS), enlazada desde el pie y el formulario; el PO la revisa antes de publicar | HU-7.2 | 🔄 | `render_privacidad()`, enlace en todos los pies y en la casilla del formulario; 3 tests. Pendiente del PO: correo de contacto (`CONTACTO_PRIVACIDAD`; vacío = LinkedIn), mayores de 18 y si `sitio/` también la enlaza |
+| T5 | `privacidad.html` generada por `generar.py` (Ley 29733 y DS 016-2024-JUS), enlazada desde el pie y el formulario; el PO la revisa antes de publicar | HU-7.2 | 🔄 | `render_privacidad()`, enlace en todos los pies y en la casilla del formulario; 3 tests. Decidido por Claude el 2026-12-14 (el PO pidió avanzar solo): contacto por LinkedIn (`CONTACTO_PRIVACIDAD` vacío; no se publica ningún correo), se mantiene «mayores de 18» y `sitio/` no la enlaza todavía (no recoge datos; su privacidad va en HU-9.7). El PO puede cambiar cualquiera con una línea |
 | T6 | Feeds LATAM probados desde Actions (Google News por país, Bloomberg Línea, Infobae, Expansión, etc.) | HU-8.1 | ⏳ | Revisar también el feed vacío de VentureBeat |
 | T7 | Sección «LATAM en acción» con casos reales y enlace a la fuente | HU-8.2 | ⏳ | Tras T6 |
 
@@ -56,6 +56,7 @@ Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ 
 | 2026-12-08 | Sprint 1 cerrado (50/50, v1.1.0). Sprint 2 planificado: 17 pts del mixto + HU-7.2 = 20 pts, aprobado por el PO | T1 (BUG-3) | — |
 | 2026-12-08 | Cuota de Gemini revisada con el PO: bien (máximo 7 solicitudes en un día, sin 429) | T1 (BUG-3) | — |
 | 2026-12-08 | T1 ✅ y **BUG-3 Hecha**: PR #87 en `main` con OK del PO, CI en verde, #33 cerrado. T5 (HU-7.2): `privacidad.html` generada y enlazada; PR abierto para revisión del PO | Revisión de la política por el PO → merge | El PO decide el correo de contacto |
+| 2026-12-14 | Edición 017 publicada sola el domingo. El PO pidió avanzar el Sprint 2 por cuenta de Claude y avisar solo las decisiones suyas. HU-7.2: decisiones menores tomadas (ver T5) y PR #88 al día con `main` | Merge de HU-7.2 → SP-1 y HU-8.1 | HU-9.1 y DT-14 se planificaron antes de que la web de servicios pasara a `sitio/` (HU-9.9): el PO decide su nuevo alcance |
 
 ## Riesgos
 - **Gemini gratuito:** más fuentes en HU-8.1 alargan el prompt; se mide la cuota antes de empezar.
