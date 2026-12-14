@@ -50,6 +50,16 @@
       <h2 class="h2">Últimas ediciones</h2>
       <ol class="lunes">
       <li class="hoy">
+        <a href="ediciones/017.html">
+          <time datetime="2026-12-14">14 dic</time>
+          <div style="min-width:0">
+            <span class="n">Edición #17</span>
+            <h3>El fin de las licencias fijas: la IA obliga a cambiar el cobro de software</h3>
+            <p>Microsoft y otros gigantes de la industria están ajustando sus esquemas comerciales ante el despliegue masivo de agentes de IA. El modelo tradicional de pago por usuario…</p>
+          </div>
+        </a>
+      </li>
+      <li>
         <a href="ediciones/016.html">
           <time datetime="2026-12-07">7 dic</time>
           <div style="min-width:0">
@@ -65,7 +75,7 @@
           <div style="min-width:0">
             <span class="n">Edición especial</span>
             <h3>La IA roza los límites de la criptografía actual</h3>
-            <p>OpenAI y Anthropic publicaron una declaración conjunta tras descubrir vulnerabilidades teóricas en los algoritmos de encriptación estándar que sostienen la seguridad de…</p>
+            
           </div>
         </a>
       </li>
@@ -78,19 +88,9 @@
             
           </div>
         </a>
-      </li>
-      <li>
-        <a href="ediciones/014.html">
-          <time datetime="2026-11-23">23 nov</time>
-          <div style="min-width:0">
-            <span class="n">Edición #14</span>
-            <h3>El regreso de Jensen Huang: una lección de resiliencia y poder político</h3>
-            
-          </div>
-        </a>
       </li></ol>
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver las 17 ediciones</a>
+        <a class="btn-borde grande" href="archivo.html">Ver las 18 ediciones</a>
       </div>
     </div>
   </section>
@@ -139,6 +139,21 @@
       <article class="snip">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip de la edición 017</p>
+            <h3>Cálculo acumulado YTD en DAX</h3>
+          </div>
+          <span class="chip">DAX</span>
+        </header>
+        <pre><code>Ventas_YTD = 
+<span class="fn">CALCULATE</span>(
+    <span class="fn">SUM</span>(Ventas<span class="str">[Monto]</span>),
+    <span class="fn">DATESYTD</span>(Calendario<span class="str">[Fecha]</span>)
+)</code></pre>
+        <p class="snip-pie">Usa esta medida para calcular el acumulado del año a la fecha sin necesidad de agregar columnas calculadas al modelo de datos. <a href="ediciones/017.html">Ver la edición 017</a></p>
+      </article>
+      <article class="snip">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip de la edición 016</p>
             <h3>Filtrado rápido de outliers con el rango intercuartílico (IQR)</h3>
           </div>
@@ -168,21 +183,6 @@ df_limpio = df<span class="str">[(df[&#x27;ventas&#x27;]</span> &gt;= q1 - <span
     <span class="kw">return</span> <span class="fn">abs</span>(z_score) &gt; <span class="nm">3</span> <span class="cm"># Alerta si el sesgo es significativo</span>
 <span class="cm"># Usar para comparar resultados de benchmark vs test aleatorio</span></code></pre>
         <p class="snip-pie">Utiliza esta prueba estadística simple para identificar si tu LLM está memorizando las respuestas del benchmark en lugar de razonar. Si el Z-score supera 3, tu modelo está &#x27;haciendo trampa&#x27;. <a href="ediciones/015.html">Ver la edición 015</a></p>
-      </article>
-      <article class="snip">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip de la edición 014</p>
-            <h3>Calcula el sesgo de selección</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">import</span> statsmodels.api <span class="kw">as</span> sm
-<span class="cm"># Ajuste de modelo Tobit para datos truncados</span>
-model = sm.<span class="fn">Tobit</span>(y, X)
-results = model.<span class="fn">fit</span>()
-<span class="fn">print</span>(results.<span class="fn">summary</span>()) <span class="cm"># Identifica el sesgo real en salarios</span></code></pre>
-        <p class="snip-pie">Usa regresiones truncadas o Tobit cuando tus datos de análisis tengan límites (como salarios máximos o ventas mínimas) para evitar subestimar los efectos reales. <a href="ediciones/014.html">Ver la edición 014</a></p>
       </article></div>
     </div>
   </section>

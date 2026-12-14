@@ -1,5 +1,20 @@
 [
   {
+    "numero": "017",
+    "fecha": "2026-12-14",
+    "titulo": "El fin de las licencias fijas: la IA obliga a cambiar el cobro de software",
+    "resumen": "Microsoft y otros gigantes de la industria están ajustando sus esquemas comerciales ante el despliegue masivo de agentes de IA. El modelo tradicional de pago por usuario…",
+    "tip": {
+      "titulo": "Cálculo acumulado YTD en DAX",
+      "herramienta": "DAX",
+      "codigo": "Ventas_YTD = \nCALCULATE(\n    SUM(Ventas[Monto]),\n    DATESYTD(Calendario[Fecha])\n)",
+      "cuerpo": "Usa esta medida para calcular el acumulado del año a la fecha sin necesidad de agregar columnas calculadas al modelo de datos."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/017.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/017.html",
+    "correo": "programado"
+  },
+  {
     "numero": "016",
     "fecha": "2026-12-07",
     "titulo": "El fin de Anything y la resaca del 'vibe-coding'",
