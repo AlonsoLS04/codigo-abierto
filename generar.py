@@ -70,11 +70,34 @@ FEEDS_AUTOMATIZACION = [
     "https://www.uipath.com/blog/rss.xml",
     "https://devblogs.microsoft.com/powerplatform/feed/",
     "https://www.cio.com/feed/",
-    "https://venturebeat.com/category/automation/feed/",
     "https://www.computerweekly.com/rss/IT-management.xml",
 ]
 
 MAX_ITEMS_AUTOMATIZACION = 12
+
+# Fuentes de Latinoamérica y Centroamérica (HU-8.1), probadas desde GitHub Actions el
+# 2026-12-06 (PR #46). Google News trae hasta 100 entradas por país: se leen pocas de cada
+# una para no inflar el prompt. Sus noticias llegan a Gemini marcadas con [LATAM].
+_GOOGLE_NEWS = ("https://news.google.com/rss/search?hl=es-419&gl={pais}&ceid={pais}:es-419&q="
+                "(%22inteligencia+artificial%22+OR+IA)+(empresa+OR+banco+OR+implementa+OR+startup)"
+                "+when:7d")
+PAISES_LATAM = ["PE", "EC", "CO", "CL", "MX", "AR",      # Sudamérica y México
+                "GT", "CR", "PA", "SV", "HN", "DO"]      # Centroamérica y el Caribe
+FEEDS_LATAM = [_GOOGLE_NEWS.format(pais=p) for p in PAISES_LATAM] + [
+    "https://www.bloomberglinea.com/arc/outboundfeeds/rss/category/tecnologia/?outputType=xml",
+    "https://www.infobae.com/arc/outboundfeeds/rss/category/tecno/?outputType=xml",
+    "https://expansion.mx/rss/tecnologia",
+    "https://www.xataka.com.mx/feedburner.xml",
+    "https://elcomercio.pe/arc/outboundfeeds/rss/category/tecnologia/?outputType=xml",
+    "https://dplnews.com/feed/",
+    "https://iupana.com/feed/",
+    "https://latamlist.com/feed/",
+    "https://ecosistemastartup.com/feed/",
+    "https://www.portafolio.co/rss/innovacion",
+]
+MAX_ITEMS_LATAM = 4
+# Algunos medios (Google News, Arc) responden vacío sin un User-Agent de navegador
+AGENTE_FEEDS = "Mozilla/5.0 (CodigoAbierto feed check)"
 
 MAX_ITEMS_POR_FEED = 8
 # Cuántas ediciones se muestran en la portada; el resto vive en archivo.html
@@ -98,23 +121,38 @@ MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 def recolectar_noticias():
     """Lee todos los feeds e informa en el log cuántas entradas dio cada uno.
     Si un feed aparece con 0 durante varias semanas, quítalo de FEEDS."""
-    items, mudos = [], []
-    plan = ([(u, MAX_ITEMS_POR_FEED, False) for u in FEEDS]
-            + [(u, MAX_ITEMS_AUTOMATIZACION, True) for u in FEEDS_AUTOMATIZACION])
-    for url, tope, es_auto in plan:
+    items, mudos, vistos = [], [], set()
+    plan = ([(u, MAX_ITEMS_POR_FEED, "") for u in FEEDS]
+            + [(u, MAX_ITEMS_AUTOMATIZACION, "auto") for u in FEEDS_AUTOMATIZACION]
+            + [(u, MAX_ITEMS_LATAM, "latam") for u in FEEDS_LATAM])
+    for url, tope, tipo in plan:
         try:
-            feed = feedparser.parse(url)
+            feed = feedparser.parse(url, agent=AGENTE_FEEDS)
             entradas = feed.entries[:tope]
             for e in entradas:
+                titulo = e.get("title", "").strip()
+                fuente = feed.feed.get("title", url)
+                if tipo == "latam" and "news.google." in url:
+                    # Google News: el medio real viene en <source> y al final del título
+                    medio = (e.get("source") or {}).get("title", "")
+                    if medio:
+                        fuente = medio
+                        if titulo.endswith(f" - {medio}"):
+                            titulo = titulo[: -len(medio) - 3].strip()
+                clave = titulo.lower()
+                if tipo == "latam" and clave in vistos:
+                    continue   # la misma noticia aparece en varios países
+                vistos.add(clave)
                 resumen = re.sub(r"<[^>]+>", "", e.get("summary", ""))[:300]
                 items.append({
-                    "titulo": e.get("title", "").strip(),
+                    "titulo": titulo,
                     "resumen": resumen.strip(),
                     "enlace": e.get("link", ""),
-                    "fuente": feed.feed.get("title", url),
-                    "automatizacion": es_auto,
+                    "fuente": fuente,
+                    "automatizacion": tipo == "auto",
+                    "latam": tipo == "latam",
                 })
-            etq = " [auto]" if es_auto else ""
+            etq = f" [{tipo}]" if tipo else ""
             print(f"  {len(entradas):2} entradas ·{etq} {url}")
             if not entradas:
                 mudos.append(url)
@@ -122,7 +160,9 @@ def recolectar_noticias():
             print(f"  [aviso] feed falló {url}: {ex}")
             mudos.append(url)
     n_auto = sum(1 for i in items if i.get("automatizacion"))
-    print(f"Noticias recolectadas: {len(items)} (de fuentes de automatización: {n_auto})")
+    n_latam = sum(1 for i in items if i.get("latam"))
+    print(f"Noticias recolectadas: {len(items)} (de fuentes de automatización: {n_auto}; "
+          f"de Latinoamérica: {n_latam})")
     if mudos:
         print("Feeds sin resultados (revísalos si se repite):")
         for u in mudos:
@@ -186,6 +226,10 @@ código. El campo "herramienta" debe coincidir con el lenguaje del snippet. El c
 "cuerpo" es una nota breve (1-2 frases) sobre cuándo o por qué usarlo, no repite el
 código. Varía la herramienta entre semanas: no uses siempre la misma.
 
+Las noticias marcadas con [LATAM] vienen de medios de Latinoamérica y Centroamérica:
+cuando califiquen, prefiérelas para cualquier sección, y úsalas para escribir el
+"angulo_latam" con hechos reales de la región en lugar de suposiciones.
+
 Usa los enlaces reales
 de las noticias dadas. No inventes noticias que no estén en la lista.
 
@@ -223,7 +267,7 @@ def generar_contenido(noticias):
     # El marcador [AUTO] señala noticias de fuentes de automatización, para que
     # el modelo sepa dónde buscar casos de la sección "automatizacion".
     cuerpo_noticias = "\n".join(
-        f"- {'[AUTO] ' if n.get('automatizacion') else ''}"
+        f"- {'[AUTO] ' if n.get('automatizacion') else ''}{'[LATAM] ' if n.get('latam') else ''}"
         f"[{n['fuente']}] {n['titulo']} :: {n['resumen']} :: {n['enlace']}"
         for n in noticias
     )
