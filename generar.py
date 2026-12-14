@@ -186,6 +186,7 @@ Responde ÚNICAMENTE con un JSON válido, sin markdown, sin ```, con esta forma:
   "marketing": [{"titulo": "...", "cuerpo": "...", "angulo_latam": "...", "enlace": "url", "fuente": "..."}],
   "datos": [{"titulo": "...", "cuerpo": "1-2 párrafos", "angulo_latam": "...", "enlace": "url", "fuente": "..."}],
   "automatizacion": [{"titulo": "...", "cuerpo": "1-2 párrafos", "antes_despues": "el proceso manual que se reemplaza y con qué queda reemplazado", "ahorro": "estimación corta del tiempo o esfuerzo que se recupera, ej: 6 horas al mes", "angulo_latam": "...", "enlace": "url", "fuente": "..."}],
+  "latam_en_accion": [{"empresa": "nombre de la empresa o proyecto", "pais": "país", "titulo": "...", "que_hizo": "1-2 frases: qué hizo con IA, datos o automatización", "que_mejoro": "1 frase: qué mejoró, según la noticia", "enlace": "url", "fuente": "..."}],
   "tip_analista": {"titulo": "nombre corto del tip", "codigo": "el snippet de codigo real, con saltos de linea reales, max 8 lineas", "cuerpo": "explicación práctica en 1-2 frases", "herramienta": "Oracle SQL | DAX | Python | Power Query | Excel"},
   "dato": {"cifra": "ej: 73%", "contexto": "una frase que explica la cifra"},
   "para_llevar": "una reflexión final de 2-3 frases, accionable"
@@ -225,6 +226,13 @@ markdown y sin backticks. Puede incluir un comentario corto explicativo dentro d
 código. El campo "herramienta" debe coincidir con el lenguaje del snippet. El campo
 "cuerpo" es una nota breve (1-2 frases) sobre cuándo o por qué usarlo, no repite el
 código. Varía la herramienta entre semanas: no uses siempre la misma.
+
+"latam_en_accion" lleva hasta 3 casos de empresas, bancos, gobiernos o startups de
+Latinoamérica o Centroamérica que estén usando IA, datos o automatización. Misma
+REGLA CRÍTICA que automatización: prohibido inventar. Cada caso sale de UNA noticia
+marcada con [LATAM], con su "enlace" y "fuente" copiados textualmente, y "que_mejoro"
+solo dice lo que dice la noticia (sin cifras inventadas). Varía los países: como
+máximo 2 casos del mismo país. Si no hay ningún caso real, devuelve [].
 
 Las noticias marcadas con [LATAM] vienen de medios de Latinoamérica y Centroamérica:
 cuando califiquen, prefiérelas para cualquier sección, y úsalas para escribir el
@@ -476,7 +484,34 @@ def validar_enlaces(contenido, noticias):
               "la sección no aparecerá en esta edición.")
     else:
         print(f"Automatización: {len(filtradas)} de {len(originales)} historias verificadas.")
+
+    contenido["latam_en_accion"] = validar_latam(contenido.get("latam_en_accion"), noticias)
     return contenido
+
+MAX_CASOS_LATAM = 3
+MAX_CASOS_POR_PAIS = 2
+
+def validar_latam(casos, noticias):
+    """«LATAM en acción» (HU-8.2): solo casos de una noticia [LATAM] real de la lista.
+    Descarta enlaces inventados o de otras fuentes, más de 2 casos por país y más de 3 en total."""
+    validos = {_normalizar_url(n["enlace"]) for n in noticias if n.get("latam") and n.get("enlace")}
+    aceptados, por_pais = [], {}
+    for caso in casos or []:
+        nombre = (caso.get("empresa") or caso.get("titulo") or "")[:60]
+        url = _normalizar_url(caso.get("enlace", ""))
+        if not url or url not in validos:
+            print(f"  [descartado, sin noticia LATAM real] latam_en_accion: {nombre}")
+            continue
+        pais = (caso.get("pais") or "").strip().lower()
+        if por_pais.get(pais, 0) >= MAX_CASOS_POR_PAIS:
+            print(f"  [descartado, ya hay {MAX_CASOS_POR_PAIS} de {pais}] latam_en_accion: {nombre}")
+            continue
+        if len(aceptados) >= MAX_CASOS_LATAM:
+            break
+        por_pais[pais] = por_pais.get(pais, 0) + 1
+        aceptados.append(caso)
+    print(f"LATAM en acción: {len(aceptados)} de {len(casos or [])} casos verificados.")
+    return aceptados
 
 # ------------------------------------------------- RESALTADO DE SINTAXIS ----
 KW_SQL = {
@@ -1396,6 +1431,45 @@ def html_historia(h, etiqueta, delay):
         </article>
       </div>"""
 
+def html_seccion_latam(casos, alt=True):
+    """Sección «LATAM en acción» (HU-8.2). Sin casos verificados, no aparece."""
+    if not casos:
+        return ""
+    tarjetas = ""
+    for caso in casos:
+        quien = " · ".join(x for x in (caso.get("empresa"), caso.get("pais")) if x)
+        mejora = ""
+        if caso.get("que_mejoro"):
+            mejora = f"""
+          <div class="flujo">
+            <p class="t">Qué mejoró</p>
+            <p>{esc(caso['que_mejoro'])}</p>
+          </div>"""
+        enlace = ""
+        if caso.get("enlace") and caso.get("fuente"):
+            enlace = f"""
+          <a class="leer" href="{esc(caso['enlace'])}" target="_blank" rel="noopener">
+            Leer más en {esc(caso['fuente'])}</a>"""
+        tarjetas += f"""
+      <div>
+        <article class="historia">
+          <span class="et">{esc(quien or "LATAM")}</span>
+          <h3>{esc(caso.get('titulo'))}</h3>
+          {parrafos(caso.get('que_hizo'))}
+          {mejora}
+          {enlace}
+        </article>
+      </div>"""
+    clase = "bloque bloque-alt" if alt else "bloque"
+    return f"""
+  <section class="{clase}" style="padding:64px 0">
+    <div class="wrap">
+      <div><h2 class="h2" style="font-size:var(--t-4xl)">LATAM en acción</h2>
+        <p class="sub">Empresas de la región que ya usan IA, datos o automatización.</p></div>
+      <div class="rejilla-2" style="margin-top:32px">{tarjetas}</div>
+    </div>
+  </section>"""
+
 def html_seccion_historias(titulo, etiqueta, historias, alt=False):
     if not historias:
         return ""
@@ -1535,6 +1609,7 @@ def render_edicion(c, numero_str, fecha_iso, indice, especial=False):
 {html_seccion_historias("Marketing", "Marketing", c.get("marketing", []))}
 {html_seccion_historias("Datos", "Datos", c.get("datos", []), alt=True)}
 {html_seccion_historias("Automatización", "Automatización", c.get("automatizacion", []))}
+{html_seccion_latam(c.get("latam_en_accion", []))}
 {fila_tip}
 {bloque_llevar}
 {bloque_otras}
@@ -1565,7 +1640,8 @@ F_UI = "'DM Sans',Arial,Helvetica,sans-serif"
 F_CITA = "Georgia,'Times New Roman',serif"
 
 SECCIONES_CORREO = [("ia", "IA aplicada"), ("datos", "Datos"),
-                    ("automatizacion", "Automatización"), ("marketing", "Marketing")]
+                    ("automatizacion", "Automatización"), ("latam_en_accion", "LATAM en acción"),
+                    ("marketing", "Marketing")]
 
 def _frase(texto, limite):
     """Hasta la primera frase completa si cabe; si no, corta en palabra."""
@@ -1737,7 +1813,7 @@ def publicar_especial(c, fecha_iso):
     portada = c.get("portada") or {}
     datos = {"numero": ide, "fecha": fecha_iso, "titulo": portada.get("titulo", ""), "especial": True,
              **{k: c.get(k) for k in ("portada", "ia", "marketing", "datos", "automatizacion",
-                                       "tip_analista", "dato", "para_llevar")}}
+                                       "latam_en_accion", "tip_analista", "dato", "para_llevar")}}
     DIR_EDICIONES.mkdir(parents=True, exist_ok=True)
     (DIR_EDICIONES / f"{ide}.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
     especiales = [e for e in cargar_especiales() if e["numero"] != ide]
@@ -1847,6 +1923,7 @@ def main():
             "marketing": contenido.get("marketing", []),
             "datos": contenido.get("datos", []),
             "automatizacion": contenido.get("automatizacion", []),
+            "latam_en_accion": contenido.get("latam_en_accion", []),
             "tip_analista": contenido.get("tip_analista", {}),
             "dato": contenido.get("dato", {}),
             "para_llevar": contenido.get("para_llevar", ""),

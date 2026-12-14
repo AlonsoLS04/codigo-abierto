@@ -28,7 +28,7 @@
 | SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú | 2 | ⏳ Pendiente |
 | HU-7.2 ([#39](https://github.com/AlonsoLS04/codigo-abierto/issues/39)) | Política de privacidad y términos de suscripción | 3 | ⏳ Pendiente |
 | HU-8.1 ([#47](https://github.com/AlonsoLS04/codigo-abierto/issues/47)) | Fuentes de noticias de Latinoamérica y Centroamérica | 3 | 🔄 PR en curso |
-| HU-8.2 ([#48](https://github.com/AlonsoLS04/codigo-abierto/issues/48)) | Sección «LATAM en acción» con casos reales de empresas de la región | 5 | ⏳ Pendiente |
+| HU-8.2 ([#48](https://github.com/AlonsoLS04/codigo-abierto/issues/48)) | Sección «LATAM en acción» con casos reales de empresas de la región | 5 | 🔄 PR en curso (apilado sobre HU-8.1) |
 | | **Total** | **20** | |
 
 Orden: BUG-3 primero (1 punto, limpia el repo); DT-14 antes de HU-9.1 (protege el newsletter); SP-1 en paralelo (lo
@@ -43,7 +43,7 @@ decide el PO con la comparación); HU-7.2 antes de cualquier cobro; HU-8.1 antes
 | T4 | Comparar Mercado Pago, Culqi, Izipay y PayPal (comisión, tarjetas internacionales, Yape, comprobantes); el PO elige | SP-1 | ⏳ | Stripe y Link no aceptan comerciantes en Perú |
 | T5 | `privacidad.html` generada por `generar.py` (Ley 29733 y DS 016-2024-JUS), enlazada desde el pie y el formulario; el PO la revisa antes de publicar | HU-7.2 | ⏳ | Decidir con el PO si también la enlaza la web de `sitio/` |
 | T6 | Feeds LATAM probados desde Actions (Google News por país, Bloomberg Línea, Infobae, Expansión, etc.) | HU-8.1 | 🔄 | `FEEDS_LATAM`: Google News de 12 países (6 de Sudamérica y México, 6 de Centroamérica y el Caribe) + 10 medios, 4 entradas por feed, marca `[LATAM]`, medio real de Google News y sin repetidos entre países. VentureBeat fuera (0 entradas en las ediciones 016 y 017). 4 tests |
-| T7 | Sección «LATAM en acción» con casos reales y enlace a la fuente | HU-8.2 | ⏳ | Tras T6 |
+| T7 | Sección «LATAM en acción» con casos reales y enlace a la fuente | HU-8.2 | 🔄 | `latam_en_accion` en el prompt (hasta 3 casos, solo de noticias `[LATAM]`), `validar_latam` descarta enlaces que no son `[LATAM]` y más de 2 por país; sección en la web y una línea en el correo; vacía no aparece. 5 tests |
 
 Estados: ⏳ Pendiente · 🔄 En curso · 🧪 En `main`, falta validar · ✅ Hecha · ⛔ Bloqueada
 
