@@ -1,0 +1,91 @@
+{
+  "numero": "017",
+  "fecha": "2026-12-14",
+  "titulo": "El fin de las licencias fijas: la IA obliga a cambiar el cobro de software",
+  "portada": {
+    "titulo": "El fin de las licencias fijas: la IA obliga a cambiar el cobro de software",
+    "cuerpo": "Microsoft y otros gigantes de la industria están ajustando sus esquemas comerciales ante el despliegue masivo de agentes de IA. El modelo tradicional de pago por usuario deja de ser viable cuando un solo agente realiza el volumen de trabajo de varios empleados. En su lugar, el consumo comenzará a medirse según la complejidad de las tareas ejecutadas por los agentes.\n\nEste cambio representa una transformación financiera importante para los departamentos de TI. Obligará a las organizaciones a replantear cómo presupuestan el software empresarial, migrando de cuotas fijas previsibles a modelos de consumo variable vinculados directamente al valor y esfuerzo operativo que asumen los sistemas autónomos.",
+    "angulo_latam": "En Latinoamérica, donde la optimización de presupuestos de tecnología es prioritaria, este esquema de cobro variable exigirá un monitoreo continuo de la eficiencia de los agentes para evitar desviaciones presupuestarias no planificadas.",
+    "enlace": "https://www.cio.com/article/4258893/ai-agents-are-breaking-the-software-pricing-model-microsoft-is-adjusting-its-meter.html",
+    "fuente": "CIO"
+  },
+  "ia": [
+    {
+      "titulo": "Seguridad y fiabilidad: la demanda prioritaria de los usuarios de IA",
+      "cuerpo": "Anthropic encuestó a casi medio millón de usuarios de Claude para evaluar el impacto de la inteligencia artificial en sus rutinas y sus expectativas hacia el proveedor. La conclusión fue contundente: los usuarios prefieren avances en seguridad, control y confiabilidad antes que lanzamientos apresurados de nuevas funciones.",
+      "angulo_latam": "Para los equipos técnicos en la región que implementan asistentes de IA, esta tendencia confirma que reducir alucinaciones y proteger los datos de los usuarios ofrece más valor estratégico que incorporar múltiples funciones sin validar.",
+      "enlace": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "fuente": "TechCrunch"
+    },
+    {
+      "titulo": "El desafío del contexto en los agentes basados en MCP",
+      "cuerpo": "Conectar agentes de IA a herramientas externas mediante el protocolo MCP facilita la integración, pero genera un consumo significativo de tokens en la ventana de contexto. Como ejemplo, exponer la API completa de Cloudflare como herramientas MCP requeriría alrededor de 1.17 millones de tokens. Enfoques como 'Code Mode' buscan reducir esta carga a cerca de 1,000 tokens.",
+      "angulo_latam": "Los desarrolladores de la región que construyen integraciones sobre APIs extensas deben optimizar la gestión de contexto para contener los costos de inferencia en moneda extranjera.",
+      "enlace": "https://www.analyticsvidhya.com/blog/2026/12/mcp-code-mode-context-window/",
+      "fuente": "Analytics Vidhya"
+    }
+  ],
+  "marketing": [
+    {
+      "titulo": "El formato 'Wrapped' se consolida en las campañas de cierre de año",
+      "cuerpo": "Diversas marcas están adaptando el concepto de resumen anual popularizado por Spotify para presentar sus métricas de interacción a los usuarios. La estrategia busca transformar la analítica operativa de consumo en contenido atractivo y compartible en redes sociales.",
+      "angulo_latam": "Las marcas en Latinoamérica pueden adoptar este formato para incrementar la retención, visibilizando ante los usuarios el valor acumulado por el uso del servicio durante el año.",
+      "enlace": "https://www.marketingdirecto.com/anunciantes-general/efecto-wrapped-marcas-resumen-2026-spotify",
+      "fuente": "Marketing Directo"
+    },
+    {
+      "titulo": "La recomendación humana como diferencial frente a los algoritmos",
+      "cuerpo": "Casa del Libro enfoca su campaña de temporada en poner en valor el criterio de sus libreros por encima de los motores de recomendación automatizados. La propuesta destaca la relevancia de la empatía y la experiencia personal para la elección de productos.",
+      "angulo_latam": "En un mercado donde el comercio conversacional tiene alto peso, resaltar la atención personalizada humana permite construir diferenciación frente a ofertas basadas exclusivamente en automatización.",
+      "enlace": "https://www.marketingdirecto.com/campanas-navidenas/casa-libro-reivindica-criterio-humano-algoritmos-nueva-campana-navidad",
+      "fuente": "Marketing Directo"
+    }
+  ],
+  "datos": [
+    {
+      "titulo": "DuckDB frente a Athena v3 en consultas analíticas sobre Parquet",
+      "cuerpo": "Un análisis comparativo evaluó el comportamiento de DuckDB frente a AWS Athena v3 procesando 316 GB de datos en formato Parquet. Las pruebas confirman que herramientas analíticas embebidas pueden alcanzar altos niveles de rendimiento sin depender de infraestructura gestionada costosa.",
+      "angulo_latam": "Para equipos de datos en la región que buscan reducir costos de infraestructura en la nube, DuckDB surge como una opción eficiente para procesar volúmenes medianos sin incurrir en costos de consulta gestionada.",
+      "enlace": "https://towardsdatascience.com/duckdb-scales-vs-athena-v3-on-316-gb-of-tpc-ds-parquet-tested/",
+      "fuente": "Towards Data Science"
+    },
+    {
+      "titulo": "Modelos de IA en evaluaciones técnicas versus entornos reales de datos",
+      "cuerpo": "Pruebas recientes demuestran que varios modelos de lenguaje superan con facilidad evaluaciones técnicas teóricas de ciencia de datos, pero muestran limitaciones al enfrentarse a problemas con requisitos de negocio ambiguos o datos no estructurados.",
+      "angulo_latam": "Las empresas que contratan talento de datos en Latinoamérica deben actualizar sus procesos de selección, pasando de preguntas teóricas a evaluaciones basadas en la resolución de problemas de negocio reales.",
+      "enlace": "https://www.kdnuggets.com/can-ai-pass-a-data-science-interview-but-fail-the-actual-job",
+      "fuente": "KDnuggets"
+    }
+  ],
+  "automatizacion": [
+    {
+      "titulo": "Automatización de seguimiento de prospectos en el sector inmobiliario",
+      "cuerpo": "The Fine Living Group implementó un laboratorio interno respaldado por Zapier para centralizar y responder interacciones pendientes con clientes, evitando que las solicitudes queden sin atención.",
+      "antes_despues": "seguimiento manual inconexo a prospectos inmobiliarios → flujos automáticos con Zapier y agentes de IA para cerrar tareas abiertas",
+      "ahorro": "",
+      "angulo_latam": "Reducir los tiempos de respuesta en la atención inmobiliaria en LATAM impacta directamente en la tasa de conversión de clientes potenciales.",
+      "enlace": "https://zapier.com/blog/fine-living-group-next-gen-zaps",
+      "fuente": "The Zapier Blog"
+    },
+    {
+      "titulo": "Sincronización de habilidades para agentes desde repositorios de código",
+      "cuerpo": "La función Skill Sync en n8n permite actualizar las habilidades de los agentes de IA de forma automática en los entornos operativos una vez aprobados los cambios en GitHub.",
+      "antes_despues": "copiar y cargar manualmente las instrucciones de los agentes en cada herramienta → actualización automática en n8n al integrar un cambio en GitHub",
+      "ahorro": "",
+      "angulo_latam": "Facilita a los equipos de desarrollo latinoamericanos mantener la consistencia operativa en sus flujos de trabajo sin agregar pasos manuales.",
+      "enlace": "https://blog.n8n.io/skill-sync-in-n8n/",
+      "fuente": "n8n Blog"
+    }
+  ],
+  "tip_analista": {
+    "titulo": "Cálculo acumulado YTD en DAX",
+    "codigo": "Ventas_YTD = \nCALCULATE(\n    SUM(Ventas[Monto]),\n    DATESYTD(Calendario[Fecha])\n)",
+    "cuerpo": "Usa esta medida para calcular el acumulado del año a la fecha sin necesidad de agregar columnas calculadas al modelo de datos.",
+    "herramienta": "DAX"
+  },
+  "dato": {
+    "cifra": "490.074",
+    "contexto": "usuarios de Claude participando en la consulta de Anthropic sobre prioridades y seguridad en IA."
+  },
+  "para_llevar": "La transición hacia costos basados en el consumo real de los agentes exige un control financiero más riguroso sobre las llamadas a APIs. Al mismo tiempo, el valor de la analítica seguirá dependiendo de la capacidad de traducir datos en decisiones claras de negocio, complementando la automatización con criterio humano."
+}
