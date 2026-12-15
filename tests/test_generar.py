@@ -454,3 +454,75 @@ def test_privacidad_enlazada_desde_el_pie_y_el_formulario():
     edicion = generar.render_edicion(_edicion_publicada(), "015", "2026-11-30", indice)
     assert 'href="../privacidad.html">Privacidad</a>' in edicion
     assert 'href="../privacidad.html">política de privacidad</a>' in edicion
+
+
+# ------------------------------------------------------- HU-8.1 fuentes LATAM ---
+
+from types import SimpleNamespace
+
+
+def _feed_falso(monkeypatch, por_url):
+    """feedparser simulado: por_url = {fragmento de URL: (título del feed, [entradas])}."""
+    pedidos = []
+
+    def parse(url, agent=None):
+        pedidos.append((url, agent))
+        for fragmento, (titulo, entradas) in por_url.items():
+            if fragmento in url:
+                return SimpleNamespace(feed={"title": titulo}, entries=entradas)
+        return SimpleNamespace(feed={}, entries=[])
+
+    monkeypatch.setattr(generar.feedparser, "parse", parse)
+    return pedidos
+
+
+def test_fuentes_latam_marcadas_con_tope_y_medio_real(monkeypatch, capsys):
+    monkeypatch.setattr(generar, "FEEDS", [])
+    monkeypatch.setattr(generar, "FEEDS_AUTOMATIZACION", [])
+    gn = [{"title": f"Banco {i} usa IA - Gestión", "link": f"https://news.google.com/rss/articles/A{i}?oc=5",
+           "summary": "s", "source": {"title": "Gestión"}} for i in range(10)]
+    pedidos = _feed_falso(monkeypatch, {
+        "gl=PE": ("Google News", gn),
+        "gl=CO": ("Google News", gn[:2]),            # la misma noticia en otro país
+        "iupana": ("iupana", [{"title": "Fintech chilena", "link": "https://iupana.com/x", "summary": ""}]),
+    })
+    items = generar.recolectar_noticias()
+    peru = [i for i in items if i["enlace"].startswith("https://news.google.com")]
+    assert len(peru) == generar.MAX_ITEMS_LATAM                  # tope por feed
+    assert all(i["latam"] and not i["automatizacion"] for i in items)
+    assert peru[0]["fuente"] == "Gestión" and peru[0]["titulo"] == "Banco 0 usa IA"
+    assert [i["titulo"] for i in items].count("Banco 0 usa IA") == 1   # sin repetidos entre países
+    assert all(agente == generar.AGENTE_FEEDS for _, agente in pedidos)
+    log = capsys.readouterr().out
+    assert "de Latinoamérica: 5" in log
+    assert "Feeds sin resultados" in log and "gl=EC" in log         # avisa los que quedan en 0
+
+
+def test_lista_latam_cubre_sudamerica_y_centroamerica():
+    for pais in ("PE", "EC", "CO", "CL", "MX", "AR", "GT", "CR", "PA", "SV", "HN", "DO"):
+        assert any(f"gl={pais}&" in u for u in generar.FEEDS_LATAM), pais
+    assert not any("venturebeat" in u for u in generar.FEEDS_AUTOMATIZACION)   # vacío varias semanas
+
+
+def test_prompt_marca_las_noticias_latam(monkeypatch):
+    enviado = {}
+
+    def post(url, json=None, timeout=None):
+        enviado.update(json)
+        return _ok({"portada": {"titulo": "ok"}})
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(generar.requests, "post", post)
+    generar.generar_contenido([{"fuente": "Gestión", "titulo": "Banco usa IA", "resumen": "R",
+                                "enlace": "https://news.google.com/rss/articles/A?oc=5",
+                                "automatizacion": False, "latam": True}])
+    texto = enviado["contents"][0]["parts"][0]["text"]
+    assert "- [LATAM] [Gestión] Banco usa IA" in texto
+
+
+def test_enlace_de_google_news_pasa_la_validacion():
+    noticias = [{"enlace": "https://news.google.com/rss/articles/CBMiABC?oc=5"}]
+    contenido = {"ia": [{"titulo": "t", "enlace": "https://news.google.com/rss/articles/CBMiABC?oc=5",
+                         "fuente": "Gestión"}], "marketing": [], "datos": [], "automatizacion": []}
+    out = generar.validar_enlaces(contenido, noticias)
+    assert out["ia"][0]["enlace"].startswith("https://news.google.com")
