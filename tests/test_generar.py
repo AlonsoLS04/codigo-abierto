@@ -526,3 +526,57 @@ def test_enlace_de_google_news_pasa_la_validacion():
                          "fuente": "Gestión"}], "marketing": [], "datos": [], "automatizacion": []}
     out = generar.validar_enlaces(contenido, noticias)
     assert out["ia"][0]["enlace"].startswith("https://news.google.com")
+
+
+# ------------------------------------------------------ HU-8.2 LATAM en acción ---
+
+def _noticias_latam():
+    return [{"enlace": "https://news.google.com/rss/articles/PE1?oc=5", "latam": True},
+            {"enlace": "https://iupana.com/caso-cl", "latam": True},
+            {"enlace": "https://techcrunch.com/no-latam", "latam": False}]
+
+
+def _caso(enlace, pais="Perú", empresa="Interbank"):
+    return {"empresa": empresa, "pais": pais, "titulo": f"{empresa} usa IA", "que_hizo": "Atiende con un agente.",
+            "que_mejoro": "Responde más rápido.", "enlace": enlace, "fuente": "Gestión"}
+
+
+def test_latam_acepta_solo_casos_de_noticias_latam_reales():
+    casos = [_caso("https://news.google.com/rss/articles/PE1?oc=5"),
+             _caso("https://inventado.com/caso", empresa="Falsa"),
+             _caso("https://techcrunch.com/no-latam", empresa="Gringa"),     # existe, pero no es [LATAM]
+             _caso("", empresa="SinEnlace")]
+    out = generar.validar_latam(casos, _noticias_latam())
+    assert [c["empresa"] for c in out] == ["Interbank"]
+
+
+def test_latam_maximo_dos_por_pais_y_tres_en_total():
+    url = "https://news.google.com/rss/articles/PE1?oc=5"
+    casos = [_caso(url, empresa=f"E{i}") for i in range(3)] + [
+        _caso("https://iupana.com/caso-cl", pais="Chile", empresa="C1"),
+        _caso("https://iupana.com/caso-cl", pais="Chile", empresa="C2")]
+    out = generar.validar_latam(casos, _noticias_latam())
+    assert [c["empresa"] for c in out] == ["E0", "E1", "C1"]
+
+
+def test_validar_enlaces_filtra_la_seccion_latam():
+    contenido = {"ia": [], "marketing": [], "datos": [], "automatizacion": [],
+                 "latam_en_accion": [_caso("https://inventado.com/x")]}
+    assert generar.validar_enlaces(contenido, _noticias_latam())["latam_en_accion"] == []
+
+
+def test_seccion_latam_en_la_web_y_el_correo_y_vacia_no_aparece():
+    e = _edicion_publicada()
+    indice = [{"numero": e["numero"], "fecha": e["fecha"], "titulo": e["titulo"], "resumen": "r"}]
+    sin = generar.render_edicion({**e, "latam_en_accion": []}, e["numero"], e["fecha"], indice)
+    assert "LATAM en acción" not in sin
+    caso = _caso("https://news.google.com/rss/articles/PE1?oc=5")
+    con = generar.render_edicion({**e, "latam_en_accion": [caso]}, e["numero"], e["fecha"], indice)
+    assert "LATAM en acción" in con and "Interbank · Perú" in con and "Qué mejoró" in con
+    assert 'href="https://news.google.com/rss/articles/PE1?oc=5"' in con
+    correo = generar.render_correo({**e, "latam_en_accion": [caso]}, e["numero"], e["fecha"])
+    assert "LATAM en acción" in correo and "Interbank usa IA" in correo
+
+
+def test_prompt_pide_latam_en_accion_sin_inventar():
+    assert '"latam_en_accion"' in generar.PROMPT and "prohibido inventar" in generar.PROMPT
