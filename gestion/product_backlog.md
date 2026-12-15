@@ -106,7 +106,7 @@ programas) con cobro por link de pago. El newsletter sigue gratis y sus URLs no 
 ## Épica 9 — Web de servicios *(aprobada por el PO el 2026-12-06; mockup: https://claude.ai/artifact/4wJRAHYLoTMsQNZXUuZtZC)*
 | ID | Historia | Prioridad | Pts | Estado |
 |----|----------|-----------|-----|--------|
-| SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú (Stripe y Link no aceptan comerciantes peruanos). | M | 2 | Sprint 2 |
+| SP-1 ([#66](https://github.com/AlonsoLS04/codigo-abierto/issues/66)) | Elegir la pasarela de pago que funciona desde Perú (Stripe y Link no aceptan comerciantes peruanos). | M | 2 | Backlog (salió del Sprint 2 el 2026-12-15; comparación en ADR-003, PR #89) |
 | DT-14 ([#67](https://github.com/AlonsoLS04/codigo-abierto/issues/67)) | Plantillas separadas en `generar.py` y test en CI que protege las URLs del newsletter. | M | 3 | Sprint 2 |
 | HU-9.1 ([#68](https://github.com/AlonsoLS04/codigo-abierto/issues/68)) | Portada de servicios con el newsletter integrado; la portada actual pasa a `/newsletter.html` (ADR-002). | M | 3 | Sprint 2 |
 | HU-9.2 ([#69](https://github.com/AlonsoLS04/codigo-abierto/issues/69)) | Recomendador «¿Qué necesitas?» que lleva al paquete. | S | 2 | Propuesta (Sprint 3) |
@@ -118,7 +118,7 @@ programas) con cobro por link de pago. El newsletter sigue gratis y sus URLs no 
 | HU-9.8 ([#75](https://github.com/AlonsoLS04/codigo-abierto/issues/75)) | Medir clics en «Pagar» y «Agendar» sin cookies. | C | 2 | Propuesta |
 | HU-9.9 ([#78](https://github.com/AlonsoLS04/codigo-abierto/issues/78)) | Web de asesorías «Alonso Llaja.» en `sitio/`, publicada en Netlify desde GitHub sin gastar créditos con el newsletter. | S | 3 | Sprint 1 (cambio de alcance) |
 
-**Sprint 2 (8 → 20 dic, adelantado), mixto aprobado por el PO el 2026-12-06 (17 pts) + HU-7.2 (3) aprobada el 2026-12-08 = 20 pts:** HU-8.1 (3), HU-8.2 (5), SP-1 (2), DT-14 (3), HU-9.1 (3), BUG-3 (1), HU-7.2 (3). HU-8.3 vuelve al backlog.
+**Sprint 2 (8 → 20 dic, adelantado), mixto aprobado por el PO el 2026-12-06 (17 pts) + HU-7.2 (3) aprobada el 2026-12-08 = 20 pts (18 desde el 2026-12-15: SP-1 volvió al backlog por decisión del PO):** HU-8.1 (3), HU-8.2 (5), DT-14 (3), HU-9.1 (3), BUG-3 (1), HU-7.2 (3). HU-8.3 vuelve al backlog.
 
 ## Deuda técnica
 | ID | Historia | Prioridad | Pts | Estado |
