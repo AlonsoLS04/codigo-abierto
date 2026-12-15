@@ -425,3 +425,32 @@ def test_redes_solo_con_url_real(monkeypatch):
     assert "X / Twitter" not in nombres and "YouTube" not in nombres
     monkeypatch.setattr(generar, "REDES", [("LinkedIn", "#"), ("GitHub", "https://github.com/x")])
     assert generar.redes_visibles() == [("GitHub", "https://github.com/x")]
+
+
+def test_privacidad_cubre_lo_que_pide_la_ley(monkeypatch):
+    """HU-7.2: responsable, dato, finalidad, dónde (transferencia), plazo y derechos ARCO."""
+    monkeypatch.setattr(generar, "CONTACTO_PRIVACIDAD", "")
+    html = generar.render_privacidad()
+    for texto in ("Quién es el responsable", generar.RESPONSABLE, "correo electrónico",
+                  "edición semanal", "Buttondown", "Estados Unidos", "transferencia internacional",
+                  "Mientras sigas suscrito", "Acceso", "Rectificación", "Cancelación", "Oposición",
+                  "Ley 29733", "016-2024-JUS", "ANPD"):
+        assert texto in html, texto
+    assert "linkedin.com/in/alonsollaja" in html   # sin correo definido, el contacto es LinkedIn
+    assert "@" not in html.split("<main")[1].split("</main>")[0]   # ningún correo publicado
+
+
+def test_privacidad_usa_el_correo_de_contacto_si_existe(monkeypatch):
+    monkeypatch.setattr(generar, "CONTACTO_PRIVACIDAD", "hola@ejemplo.com")
+    assert 'href="mailto:hola@ejemplo.com"' in generar.render_privacidad()
+
+
+def test_privacidad_enlazada_desde_el_pie_y_el_formulario():
+    indice = [{"numero": "015", "fecha": "2026-11-30", "titulo": "t", "resumen": "r"}]
+    for html in (generar.render_landing(indice), generar.render_archivo(indice),
+                 generar.render_gracias(indice)):
+        assert 'href="privacidad.html">Privacidad</a>' in html
+    assert 'href="privacidad.html">política de privacidad</a>' in generar.formulario("x")
+    edicion = generar.render_edicion(_edicion_publicada(), "015", "2026-11-30", indice)
+    assert 'href="../privacidad.html">Privacidad</a>' in edicion
+    assert 'href="../privacidad.html">política de privacidad</a>' in edicion
