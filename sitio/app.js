@@ -206,12 +206,12 @@
   fetch(NEWSLETTER + 'index.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : Promise.reject()).then((eds) => {
     if (!Array.isArray(eds) || !eds.length) return;
     const ultima = eds[0];
-    $('#hero-ed').href = ultima.url_html; $('#hero-ed-num').textContent = '#' + ultima.numero; $('#hero-ed-tit').textContent = ultima.titulo;
+    $('#hero-ed').href = ultima.url_html; $('#hero-ed-num').textContent = '#' + Number(ultima.numero); $('#hero-ed-tit').textContent = ultima.titulo;
     const total = $('#news-total'); total.dataset.contar = eds.length; if (reducido || total.textContent !== '0') total.textContent = eds.length;
     const ul = $('#news-lista'); ul.innerHTML = '';
     eds.slice(0, 3).forEach((e) => {
       const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
-      a.href = e.url_html; s.textContent = '#' + e.numero; a.append(s, document.createTextNode(e.titulo)); li.appendChild(a); ul.appendChild(li);
+      a.href = e.url_html; s.textContent = '#' + Number(e.numero); a.append(s, document.createTextNode(e.titulo)); li.appendChild(a); ul.appendChild(li);
     });
     marcarExternos();
   }).catch(() => {});
