@@ -1,5 +1,19 @@
 [
   {
+    "numero": "018",
+    "fecha": "2026-12-21",
+    "titulo": "La trampa de la burocracia sintética: Anthropic revela el impacto de operar 43.000 agentes de IA",
+    "resumen": "Un informe interno de Anthropic encendió las alarmas en el sector al revelar que la compañía llegó a mantener más de 43.000 agentes de inteligencia artificial activos de…",
+    "tip": {
+      "titulo": "Detección rápida de outliers con IQR",
+      "herramienta": "Python",
+      "codigo": "import pandas as pd\n\ndef limpiar_outliers(df, columna):\n    q1 = df[columna].quantile(0.25)\n    q3 = df[columna].quantile(0.75)\n    iqr = q3 - q1\n    filtro = (df[columna] >= q1 - 1.5 * iqr) & (df[columna] <= q3 + 1.5 * iqr)\n    return df[filtro]\n\ndf_limpio = limpiar_outliers(df_ventas, 'monto')",
+      "cuerpo": "Usa este filtro estadístico en Pandas para eliminar valores atípicos que sesgan los promedios y reportes de negocio antes de presentarlos a dirección."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/018.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/018.html"
+  },
+  {
     "numero": "017",
     "fecha": "2026-12-14",
     "titulo": "El fin de las licencias fijas: la IA obliga a cambiar el cobro de software",

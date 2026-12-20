@@ -50,6 +50,16 @@
       <h2 class="h2">Últimas ediciones</h2>
       <ol class="lunes">
       <li class="hoy">
+        <a href="ediciones/018.html">
+          <time datetime="2026-12-21">21 dic</time>
+          <div style="min-width:0">
+            <span class="n">Edición #18</span>
+            <h3>La trampa de la burocracia sintética: Anthropic revela el impacto de operar 43.000 agentes de IA</h3>
+            <p>Un informe interno de Anthropic encendió las alarmas en el sector al revelar que la compañía llegó a mantener más de 43.000 agentes de inteligencia artificial activos de…</p>
+          </div>
+        </a>
+      </li>
+      <li>
         <a href="ediciones/017.html">
           <time datetime="2026-12-14">14 dic</time>
           <div style="min-width:0">
@@ -65,7 +75,7 @@
           <div style="min-width:0">
             <span class="n">Edición #16</span>
             <h3>El fin de Anything y la resaca del &#x27;vibe-coding&#x27;</h3>
-            <p>La startup de creación de aplicaciones mediante IA, Anything, ha anunciado el cierre definitivo de sus operaciones apenas un año después de haber alcanzado una…</p>
+            
           </div>
         </a>
       </li>
@@ -78,19 +88,9 @@
             
           </div>
         </a>
-      </li>
-      <li>
-        <a href="ediciones/015.html">
-          <time datetime="2026-11-30">30 nov</time>
-          <div style="min-width:0">
-            <span class="n">Edición #15</span>
-            <h3>La carrera armamentista de la IA llega a la infraestructura crítica</h3>
-            
-          </div>
-        </a>
       </li></ol>
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver las 18 ediciones</a>
+        <a class="btn-borde grande" href="archivo.html">Ver las 19 ediciones</a>
       </div>
     </div>
   </section>
@@ -139,6 +139,26 @@
       <article class="snip">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip de la edición 018</p>
+            <h3>Detección rápida de outliers con IQR</h3>
+          </div>
+          <span class="chip">Python</span>
+        </header>
+        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="kw">def</span> <span class="fn">limpiar_outliers</span>(df, columna):
+    q1 = df<span class="str">[columna]</span>.<span class="fn">quantile</span>(<span class="nm">0.25</span>)
+    q3 = df<span class="str">[columna]</span>.<span class="fn">quantile</span>(<span class="nm">0.75</span>)
+    iqr = q3 - q1
+    filtro = (df<span class="str">[columna]</span> &gt;= q1 - <span class="nm">1.5</span> * iqr) &amp; (df<span class="str">[columna]</span> &lt;= q3 + <span class="nm">1.5</span> * iqr)
+    <span class="kw">return</span> df<span class="str">[filtro]</span>
+
+df_limpio = <span class="fn">limpiar_outliers</span>(df_ventas, <span class="str">&#x27;monto&#x27;</span>)</code></pre>
+        <p class="snip-pie">Usa este filtro estadístico en Pandas para eliminar valores atípicos que sesgan los promedios y reportes de negocio antes de presentarlos a dirección. <a href="ediciones/018.html">Ver la edición 018</a></p>
+      </article>
+      <article class="snip">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip de la edición 017</p>
             <h3>Cálculo acumulado YTD en DAX</h3>
           </div>
@@ -167,22 +187,6 @@ q3 = df<span class="str">[&#x27;ventas&#x27;]</span>.<span class="fn">quantile</
 iqr = q3 - q1
 df_limpio = df<span class="str">[(df[&#x27;ventas&#x27;]</span> &gt;= q1 - <span class="nm">1.5</span> * iqr) &amp; (df<span class="str">[&#x27;ventas&#x27;]</span> &lt;= q3 + <span class="nm">1.5</span> * iqr)]</code></pre>
         <p class="snip-pie">Utiliza este método en la fase de exploración de datos en Python para remover valores atípicos que puedan sesgar tus promedios o el entrenamiento de modelos. <a href="ediciones/016.html">Ver la edición 016</a></p>
-      </article>
-      <article class="snip">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip de la edición 015</p>
-            <h3>Detección rápida de sesgo en modelos</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-<span class="kw">from</span> scipy <span class="kw">import</span> stats
-<span class="kw">def</span> <span class="fn">check_memorization</span>(scores_a, scores_b):
-    z_score, _ = stats.<span class="fn">ttest_ind</span>(scores_a, scores_b)
-    <span class="kw">return</span> <span class="fn">abs</span>(z_score) &gt; <span class="nm">3</span> <span class="cm"># Alerta si el sesgo es significativo</span>
-<span class="cm"># Usar para comparar resultados de benchmark vs test aleatorio</span></code></pre>
-        <p class="snip-pie">Utiliza esta prueba estadística simple para identificar si tu LLM está memorizando las respuestas del benchmark en lugar de razonar. Si el Z-score supera 3, tu modelo está &#x27;haciendo trampa&#x27;. <a href="ediciones/015.html">Ver la edición 015</a></p>
       </article></div>
     </div>
   </section>
