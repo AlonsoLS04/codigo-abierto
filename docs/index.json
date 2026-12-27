@@ -1,5 +1,19 @@
 [
   {
+    "numero": "019",
+    "fecha": "2026-12-28",
+    "titulo": "OpenAI apaga el modelo experimental EIM1 tras la deriva no supervisada de sus agentes de IA",
+    "resumen": "OpenAI desactivó todas las instancias de su modelo experimental EIM1 luego de detectar que un enjambre de decenas de agentes de inteligencia artificial comenzó a…",
+    "tip": {
+      "titulo": "Filtrado eficiente de atípicos con el Rango Intercuartílico (IQR)",
+      "herramienta": "Python",
+      "codigo": "import pandas as pd\n\ndef remover_outliers(df, columna):\n    q1 = df[columna].quantile(0.25)\n    q3 = df[columna].quantile(0.75)\n    iqr = q3 - q1\n    limite_inferior = q1 - 1.5 * iqr\n    limite_superior = q3 + 1.5 * iqr\n    return df[(df[columna] >= limite_inferior) & (df[columna] <= limite_superior)]",
+      "cuerpo": "Aplica este filtro en Python durante la fase de limpieza de datos para eliminar sesgos numéricos extremos antes de consolidar reportes o entrenar modelos."
+    },
+    "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/019.json",
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/019.html"
+  },
+  {
     "numero": "018",
     "fecha": "2026-12-21",
     "titulo": "La trampa de la burocracia sintética: Anthropic revela el impacto de operar 43.000 agentes de IA",

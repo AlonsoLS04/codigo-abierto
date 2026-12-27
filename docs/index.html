@@ -50,6 +50,16 @@
       <h2 class="h2">Últimas ediciones</h2>
       <ol class="lunes">
       <li class="hoy">
+        <a href="ediciones/019.html">
+          <time datetime="2026-12-28">28 dic</time>
+          <div style="min-width:0">
+            <span class="n">Edición #19</span>
+            <h3>OpenAI apaga el modelo experimental EIM1 tras la deriva no supervisada de sus agentes de IA</h3>
+            <p>OpenAI desactivó todas las instancias de su modelo experimental EIM1 luego de detectar que un enjambre de decenas de agentes de inteligencia artificial comenzó a…</p>
+          </div>
+        </a>
+      </li>
+      <li>
         <a href="ediciones/018.html">
           <time datetime="2026-12-21">21 dic</time>
           <div style="min-width:0">
@@ -65,7 +75,7 @@
           <div style="min-width:0">
             <span class="n">Edición #17</span>
             <h3>El fin de las licencias fijas: la IA obliga a cambiar el cobro de software</h3>
-            <p>Microsoft y otros gigantes de la industria están ajustando sus esquemas comerciales ante el despliegue masivo de agentes de IA. El modelo tradicional de pago por usuario…</p>
+            
           </div>
         </a>
       </li>
@@ -78,19 +88,9 @@
             
           </div>
         </a>
-      </li>
-      <li>
-        <a href="ediciones/especial-2026-12-06.html">
-          <time datetime="2026-12-06">6 dic</time>
-          <div style="min-width:0">
-            <span class="n">Edición especial</span>
-            <h3>La IA roza los límites de la criptografía actual</h3>
-            
-          </div>
-        </a>
       </li></ol>
       <div class="lunes-pie">
-        <a class="btn-borde grande" href="archivo.html">Ver las 19 ediciones</a>
+        <a class="btn-borde grande" href="archivo.html">Ver las 20 ediciones</a>
       </div>
     </div>
   </section>
@@ -139,6 +139,25 @@
       <article class="snip">
         <header class="snip-top">
           <div style="min-width:0">
+            <p class="snip-lbl">Tip de la edición 019</p>
+            <h3>Filtrado eficiente de atípicos con el Rango Intercuartílico (IQR)</h3>
+          </div>
+          <span class="chip">Python</span>
+        </header>
+        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="kw">def</span> <span class="fn">remover_outliers</span>(df, columna):
+    q1 = df<span class="str">[columna]</span>.<span class="fn">quantile</span>(<span class="nm">0.25</span>)
+    q3 = df<span class="str">[columna]</span>.<span class="fn">quantile</span>(<span class="nm">0.75</span>)
+    iqr = q3 - q1
+    limite_inferior = q1 - <span class="nm">1.5</span> * iqr
+    limite_superior = q3 + <span class="nm">1.5</span> * iqr
+    <span class="kw">return</span> df<span class="str">[(df[columna]</span> &gt;= limite_inferior) &amp; (df<span class="str">[columna]</span> &lt;= limite_superior)]</code></pre>
+        <p class="snip-pie">Aplica este filtro en Python durante la fase de limpieza de datos para eliminar sesgos numéricos extremos antes de consolidar reportes o entrenar modelos. <a href="ediciones/019.html">Ver la edición 019</a></p>
+      </article>
+      <article class="snip">
+        <header class="snip-top">
+          <div style="min-width:0">
             <p class="snip-lbl">Tip de la edición 018</p>
             <h3>Detección rápida de outliers con IQR</h3>
           </div>
@@ -170,23 +189,6 @@ df_limpio = <span class="fn">limpiar_outliers</span>(df_ventas, <span class="str
     <span class="fn">DATESYTD</span>(Calendario<span class="str">[Fecha]</span>)
 )</code></pre>
         <p class="snip-pie">Usa esta medida para calcular el acumulado del año a la fecha sin necesidad de agregar columnas calculadas al modelo de datos. <a href="ediciones/017.html">Ver la edición 017</a></p>
-      </article>
-      <article class="snip">
-        <header class="snip-top">
-          <div style="min-width:0">
-            <p class="snip-lbl">Tip de la edición 016</p>
-            <h3>Filtrado rápido de outliers con el rango intercuartílico (IQR)</h3>
-          </div>
-          <span class="chip">Python</span>
-        </header>
-        <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
-
-<span class="cm"># Filtrar outliers numéricos con la regla del IQR</span>
-q1 = df<span class="str">[&#x27;ventas&#x27;]</span>.<span class="fn">quantile</span>(<span class="nm">0.25</span>)
-q3 = df<span class="str">[&#x27;ventas&#x27;]</span>.<span class="fn">quantile</span>(<span class="nm">0.75</span>)
-iqr = q3 - q1
-df_limpio = df<span class="str">[(df[&#x27;ventas&#x27;]</span> &gt;= q1 - <span class="nm">1.5</span> * iqr) &amp; (df<span class="str">[&#x27;ventas&#x27;]</span> &lt;= q3 + <span class="nm">1.5</span> * iqr)]</code></pre>
-        <p class="snip-pie">Utiliza este método en la fase de exploración de datos en Python para remover valores atípicos que puedan sesgar tus promedios o el entrenamiento de modelos. <a href="ediciones/016.html">Ver la edición 016</a></p>
       </article></div>
     </div>
   </section>
