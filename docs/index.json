@@ -11,7 +11,8 @@
       "cuerpo": "Aplica este filtro en Python durante la fase de limpieza de datos para eliminar sesgos numéricos extremos antes de consolidar reportes o entrenar modelos."
     },
     "url_json": "https://alonsols04.github.io/codigo-abierto/ediciones/019.json",
-    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/019.html"
+    "url_html": "https://alonsols04.github.io/codigo-abierto/ediciones/019.html",
+    "correo": "programado"
   },
   {
     "numero": "018",
